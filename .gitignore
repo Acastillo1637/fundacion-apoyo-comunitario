@@ -18,3 +18,4 @@ backups/
 *.key
 .coverage
 htmlcov/
+.vercel/

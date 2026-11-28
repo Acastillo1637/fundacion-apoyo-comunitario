@@ -101,3 +101,43 @@ La prueba local realizada restauró 49 tablas con contenido idéntico y un archi
 `/api/health/live/` comprueba proceso; `/api/health/ready/` comprueba PostgreSQL. Respuestas mínimas y sin secretos. Con HTTPS obligatorio, el monitor debe usar HTTPS o una cabecera del proxy confiable. Alertar por 503, errores 5xx, latencias, conexiones, almacenamiento, antivirus y fallos SMTP. No registrar contraseñas, tokens, cuerpos de formularios ni documentos en logs.
 
 Los historiales guardan cambios administrativos, asignaciones, contactos y privacidad. Las notificaciones son internas: no equivalen a correo entregado ni WhatsApp leído. Preservar la clave Django durante despliegues regulares; rotarla requiere un procedimiento separado porque afecta sesiones y firmas.
+
+## Vercel para React y servidor para Django
+
+Arquitectura elegida el 28-11-2026:
+
+| Servicio | Responsabilidad |
+|---|---|
+| Vercel | Compilar React/Vite, servir la web por HTTPS y reenviar rutas de Django |
+| Servidor Linux | Django/Gunicorn, Nginx, ClamAV, documentos privados persistentes y copias |
+| Supabase | PostgreSQL definitivo; no se usa Supabase Auth |
+
+El backend actual utiliza almacenamiento en disco privado y análisis mediante ClamAV. No está adaptado al disco efímero de funciones de Vercel. Alojar Django allí requeriría cambiar almacenamiento y análisis; no es la ruta preparada en este repositorio. No se ha contratado ni activado ningún servicio.
+
+### Preparar el backend
+
+Usar un servidor Linux con procesos persistentes, acceso para configurar Nginx/systemd, disco persistente y memoria suficiente para Django y ClamAV. ClamAV recomienda alrededor de 4 GB para su contenedor; no asumir que un plan mínimo compartido o gratuito lo soporta. La selección del proveedor/plan y cualquier gasto requieren autorización. Los archivos existentes `deploy/fundacion.service.example` y `deploy/nginx.conf.example` preparan esta instalación; las instrucciones de producción y respaldo de este documento siguen vigentes.
+
+1. Asignar un nombre HTTPS al servidor, por ejemplo `api.tu-dominio.cl` (ejemplo, no dominio configurado). Instalar dependencias del lock de producción y ClamAV, manteniendo Gunicorn en `127.0.0.1:8000` y el antivirus fuera de internet.
+2. Completar `/etc/fundacion/backend.env` desde `.env.example`, con permisos 600. Conservar la clave Django y la conexión Supabase existentes. Configurar correo real, antivirus, directorio privado y política de conservación aprobada. No copiar `.env.shared` al directorio público.
+3. Configurar `PUBLIC_APP_URL=https://TU-PROYECTO.vercel.app` con la URL real estable del frontend. Añadir ese origen completo a `DJANGO_CSRF_TRUSTED_ORIGINS`; `DJANGO_ALLOWED_HOSTS` debe incluir los hosts reales de Django y del frontend autorizado, sin esquema ni comodines. `DJANGO_DEBUG=false` y `DJANGO_TRUST_PROXY=true` solo detrás de nuestro Nginx con Gunicorn no expuesto.
+4. Aplicar Nginx con dominio/certificado reales. `/api/`, `/accounts/`, `/admin/` y `/static/` deben conservar sus prefijos. En este esquema Vercel sirve React: sustituir el último `location / { try_files $uri /index.html; }` de la plantilla por `location / { return 404; }` y retirar los bloques de `/assets/`, `/index.html` y `root` del frontend. Mantener `/static/` para Django. Nunca exponer `PRIVATE_DOCUMENT_ROOT` mediante Nginx.
+5. Ejecutar `check --deploy`, revisar migraciones con respaldo, ejecutar `collectstatic` y arrancar el servicio según esta guía. Comprobar salud y conexiones de SMTP/ClamAV antes de permitir cargas reales. No se ejecutan migraciones desde el build de Vercel.
+
+### Importar el frontend en Vercel
+
+1. En Vercel, importar el repositorio privado `fundacion-apoyo-comunitario` desde GitHub con acceso solo al repositorio necesario.
+2. Mantener **Root Directory en la raíz del repositorio**, no `frontend`. `vercel.mjs` configura Vite, `npm --prefix frontend ci`, el build y la salida `frontend/dist`.
+3. Crear **BACKEND_ORIGIN** con el origen HTTPS real del backend, sin ruta, usuario ni contraseña: `https://api.tu-dominio.cl`. No es un secreto de base de datos. La configuración rechaza un origen ausente, HTTP, localhost, credenciales o parámetros.
+4. No cargar claves Supabase, contraseñas PostgreSQL, `DJANGO_SECRET_KEY`, SMTP ni Geoapify en Vercel. Esos valores pertenecen al servidor Django. No crear variables `VITE_` con secretos.
+5. Desplegar y configurar en Django la URL estable resultante como se indicó arriba. Si se usa dominio propio, añadirlo explícitamente y actualizar `PUBLIC_APP_URL`. No autorizar todos los dominios `*.vercel.app` ni conectar previews no confiables con datos reales.
+
+Las reescrituras reservan `/api/`, `/accounts/`, `/admin/` y `/static/` para Django antes del fallback de React. Las llamadas siguen siendo del mismo origen en el navegador: no se incorpora CORS permisivo ni se cambian autenticación y cookies. No se habilita caché de CDN para la API. `.vercelignore` excluye entornos, respaldos, claves y archivos locales; no subir archivos privados por CLI.
+
+### Comprobar la publicación
+
+Verificar desde la URL de Vercel: salud de API, registro, login/logout, CSRF, recuperación real, navegación directa y F5, matching/mapa, carga y descarga autorizada de documentos, historial y apertura manual de WhatsApp. Verificar que una persona sin permisos no obtiene documentos ni datos administrativos. Confirmar que las cookies seguras quedan en el dominio de la web y que las respuestas privadas no se cachean. Si hay redirecciones al dominio del backend o errores de origen/cookies, corregir proxy y hosts; no desactivar CSRF.
+
+Preparado y probado localmente: generación de rutas, rechazo de orígenes inválidos, pruebas frontend y build. La cuenta Vercel, el servidor, DNS, certificados y servicios reales aún no están configurados desde este chat, por lo que no se declara publicación realizada ni prueba integral de estos proxies.
+
+Referencias: [Vite en Vercel](https://vercel.com/docs/frameworks/frontend/vite), [configuración programática](https://vercel.com/docs/project-configuration/vercel-ts), [reescrituras externas](https://vercel.com/docs/routing/rewrites), [runtime y disco de funciones](https://vercel.com/docs/functions/runtimes), [requisitos de ClamAV](https://docs.clamav.net/manual/Installing/Docker.html).
