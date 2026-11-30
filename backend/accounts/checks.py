@@ -39,10 +39,18 @@ def production_readiness(app_configs, **kwargs):
         issues.append(Error('La conexión PostgreSQL de producción debe exigir TLS.',id='pro12.E011'))
     if options.get('sslmode')!='verify-full':
         issues.append(Warning('En producción verifica identidad del servidor PostgreSQL con sslmode=verify-full y su CA.',id='pro12.W001'))
-    private=Path(settings.PRIVATE_DOCUMENT_ROOT).resolve()
-    roots=[Path(settings.STATIC_ROOT).resolve(),(settings.BASE_DIR.parent/'frontend'/'dist').resolve()]
-    if any(private==root or private.is_relative_to(root) for root in roots):
-        issues.append(Error('PRIVATE_DOCUMENT_ROOT no puede estar dentro de un directorio público.',id='pro12.E005'))
-    if not Path(settings.PRIVATE_DOCUMENT_ROOT).is_absolute():
-        issues.append(Error('Configura PRIVATE_DOCUMENT_ROOT como ruta absoluta privada y persistente.',id='pro12.E009'))
+    if settings.DOCUMENT_STORAGE_BACKEND == 'supabase':
+        from django.core.exceptions import ImproperlyConfigured
+        from documents.supabase_storage import SupabasePrivateStorage
+        try:
+            SupabasePrivateStorage()
+        except (ImproperlyConfigured, ValueError):
+            issues.append(Error('Configura origen HTTPS, bucket privado y credencial de Supabase Storage solo en Django.', id='pro12.E012'))
+    else:
+        private=Path(settings.PRIVATE_DOCUMENT_ROOT).resolve()
+        roots=[Path(settings.STATIC_ROOT).resolve(),(settings.BASE_DIR.parent/'frontend'/'dist').resolve()]
+        if any(private==root or private.is_relative_to(root) for root in roots):
+            issues.append(Error('PRIVATE_DOCUMENT_ROOT no puede estar dentro de un directorio público.',id='pro12.E005'))
+        if not Path(settings.PRIVATE_DOCUMENT_ROOT).is_absolute():
+            issues.append(Error('Configura PRIVATE_DOCUMENT_ROOT como ruta absoluta privada y persistente.',id='pro12.E009'))
     return issues

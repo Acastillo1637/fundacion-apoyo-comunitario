@@ -249,6 +249,17 @@ class DocumentTests(TestCase):
         self.assertEqual(self.upload().status_code, 503)
         self.assertFalse(VolunteerDocument.objects.exists())
 
+    @override_settings(DEPLOYMENT_TARGET='vercel')
+    def test_vercel_reports_and_enforces_upload_block_without_losing_history(self):
+        info = self.client.get('/api/documents/').json()
+        self.assertFalse(info['upload_available'])
+        self.assertIn('temporalmente bloqueada', info['upload_unavailable_reason'])
+        with patch('documents.views.validate_upload') as validate, patch('documents.views.save_file') as save:
+            self.assertEqual(self.upload().status_code, 503)
+            validate.assert_not_called()
+            save.assert_not_called()
+        self.assertFalse(VolunteerDocument.objects.exists())
+
     def test_scanner_detection_rejects_upload(self):
         from rest_framework.exceptions import ValidationError
         with patch('documents.storage.check_antimalware', side_effect=ValidationError('Archivo rechazado.')):

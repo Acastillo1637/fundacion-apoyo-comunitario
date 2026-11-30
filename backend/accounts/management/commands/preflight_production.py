@@ -32,14 +32,27 @@ class Command(BaseCommand):
             if issue.level >= WARNING:
                 record(issue.id, False, str(issue.msg), warning=issue.level < ERROR)
         frontend = options['frontend_dir'].resolve()
-        record('frontend', (frontend / 'index.html').is_file() and any((frontend / 'assets').glob('*.js')),
+        record('frontend', settings.DEPLOYMENT_TARGET == 'vercel' or ((frontend / 'index.html').is_file() and any((frontend / 'assets').glob('*.js'))),
                'Frontend compilado: se requieren index.html y assets; no usar Vite en producción.')
+        if settings.DEPLOYMENT_TARGET == 'vercel':
+            record('frontend_deployment', True, 'Frontend en otro proyecto Vercel: comprobar su URL y las reescrituras antes de publicar.', warning=True)
         static = Path(settings.STATIC_ROOT)
         record('static', (static / 'admin' / 'css' / 'base.css').is_file(),
                'Estáticos Django: ejecutar collectstatic antes de iniciar el servicio.')
         private = Path(settings.PRIVATE_DOCUMENT_ROOT)
-        record('private_storage', private.is_dir() and os.access(private, os.R_OK | os.W_OK | os.X_OK),
-               'El usuario del servicio debe acceder al directorio privado persistente; no se crean archivos durante esta prueba.')
+        if settings.DOCUMENT_STORAGE_BACKEND == 'supabase':
+            if options['services']:
+                from documents.storage import private_storage
+                try:
+                    private_storage().check_private_bucket()
+                    record('private_storage', True, 'Bucket privado de Supabase comprobado sin cargar ni descargar documentos.')
+                except Exception:
+                    record('private_storage', False, 'No se pudo comprobar el bucket privado de Supabase; no se modificaron archivos.')
+            else:
+                record('private_storage', True, 'Supabase Storage configurado, sin comprobar conexión ni privacidad: usa --services.', warning=True)
+        else:
+            record('private_storage', private.is_dir() and os.access(private, os.R_OK | os.W_OK | os.X_OK),
+                   'El usuario del servicio debe acceder al directorio privado persistente; no se crean archivos durante esta prueba.')
         ca = settings.DATABASES['default'].get('OPTIONS', {}).get('sslrootcert')
         if ca:
             record('database_ca', Path(ca).is_file() and os.access(ca, os.R_OK), 'El certificado raíz PostgreSQL debe existir y ser legible en el servidor.')

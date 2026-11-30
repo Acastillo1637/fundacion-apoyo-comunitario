@@ -23,6 +23,7 @@ export default function Documents() {
   async function upload(event) {
     event.preventDefault();
     const form = event.currentTarget;
+    if (data.upload_available === false) { setError(data.upload_unavailable_reason); return; }
     const payload = new FormData(form);
     const file = payload.get('file');
     setError(''); setMessage('');
@@ -63,7 +64,8 @@ export default function Documents() {
         <div className="upload-section"><h3 className="document-heading">Cargar documento o nueva versión</h3>
           <p className="help">PDF, JPEG o PNG · Hasta 10 MB · PDF sin cifrado y máximo 50 páginas. Cada nueva versión necesita revisión.</p>
           <p className="help">Espacio utilizado: {(data.used_bytes / 1024 / 1024).toFixed(1)} de {Math.round(data.quota_bytes / 1024 / 1024)} MB. Las versiones anteriores también ocupan espacio.</p>
-          <form onSubmit={upload}><fieldset disabled={busy} className="form-fieldset">
+          {data.upload_available === false && <p className="notice" role="status">{data.upload_unavailable_reason}</p>}
+          <form onSubmit={upload}><fieldset disabled={busy || data.upload_available === false} className="form-fieldset">
             <label className="field">Tipo documental<select name="document_type" required defaultValue=""><option value="" disabled>Selecciona un tipo</option>{data.types.filter(type => type.is_active).map(type => <option key={type.id} value={type.id}>{type.name}</option>)}</select></label>
             <label className="field">Archivo<input type="file" name="file" required accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg"/></label>
             <button className="button primary" disabled={busy || !data.types.some(type => type.is_active)}><Upload size={17}/>{busy ? 'Procesando…' : 'Cargar documento'}</button>

@@ -5,7 +5,7 @@ import {createRoot} from 'react-dom/client';
 import {JSDOM} from 'jsdom';
 import {createServer} from 'vite';
 
-let vite, dom, root, host, Operations, Participants, clear;
+let vite, dom, root, host, Operations, Participants, Documents, documentState, clear;
 const originalFetch=globalThis.fetch, originalFormData=globalThis.FormData;
 const event={id:'event-qa',title:'Actividad de prueba',status:'open',date:'2099-12-04',start_time:'10:00',end_time:'12:00',
   starts_at:'2099-12-04T13:00:00Z',ends_at:'2099-12-04T15:00:00Z',commune:'En línea',address:'Actividad remota',
@@ -18,6 +18,7 @@ before(async()=>{
   vite=await createServer({server:{middlewareMode:true,hmr:{port:24687}},appType:'custom'});
   Operations=(await vite.ssrLoadModule('/src/activities/Operations.jsx')).default;
   Participants=(await vite.ssrLoadModule('/src/activities/Participation.jsx')).default;
+  Documents=(await vite.ssrLoadModule('/src/volunteers/Documents.jsx')).default;
   clear=(await vite.ssrLoadModule('/src/api.js')).clearPrivateData;
   host=document.querySelector('#root');
 });
@@ -26,6 +27,7 @@ async function mount(Component,props={},writes=[]){
   if(root)await act(()=>root.unmount());clear();
   globalThis.fetch=async(url,options={})=>{
     if(url==='/api/session/')return Response.json({csrf_token:'test'});
+    if(url==='/api/documents/' && !options.body && documentState)return Response.json(documentState);
     if(options.body){writes.push({url,method:options.method,body:JSON.parse(options.body)});return Response.json(event);}
     if(url.includes('/options/'))return Response.json({skills:[],documents:[]});
     if(url.includes('/contacts/'))return Response.json({results:[],total:0});
@@ -71,4 +73,20 @@ test('reinvitación de respaldo conserva su función aunque otra sea la primera 
 test('seleccionar y cambiar convocatoria notifica al router para conservar el destino al recargar',async()=>{
   const selected=[];await mount(Participants,{onEventChange:id=>selected.push(id)});await click('Administrar participantes');assert.deepEqual(selected,[event.id]);
   await mount(Participants,{initialEventId:event.id,onEventChange:id=>selected.push(id)});await click('Cambiar evento');assert.deepEqual(selected,[event.id,null]);
+});
+test('el bloqueo seguro de cargas se explica y mantiene accesible el historial documental',async()=>{
+  documentState={upload_available:false,upload_unavailable_reason:'Carga bloqueada por seguridad.',antimalware_required:true,
+    required_type_ids:[],types:[{id:1,name:'Documento',is_active:true}],used_bytes:0,quota_bytes:52428800,max_file_bytes:10485760,
+    documents:[{id:'old-doc',document_type:1,type_name:'Documento anterior',version:1,status:'validated',scan_status:'clean',download_url:'/api/documents/old-doc/download/'}]};
+  const writes=[];
+  try{
+    await mount(Documents,{},writes);
+    assert.equal(host.querySelector('fieldset').disabled,true);
+    assert.match(host.textContent,/Carga bloqueada por seguridad/);
+    assert.match(host.textContent,/Documento anterior/);
+    assert.ok(host.querySelector('a[href="/api/documents/old-doc/download/"]'));
+    await act(async()=>host.querySelector('form').dispatchEvent(new dom.window.Event('submit',{bubbles:true,cancelable:true})));
+    assert.equal(writes.length,0);
+    assert.match(host.querySelector('[role="alert"]').textContent,/Carga bloqueada/);
+  }finally{documentState=null;}
 });

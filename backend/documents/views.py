@@ -16,7 +16,7 @@ from volunteers.models import DocumentType
 from .models import VolunteerDocument
 from .serializers import ReviewSerializer, UploadSerializer
 from .services import can_review, document_data, require_reviewer, review_document
-from .storage import private_storage, save_file, validate_upload
+from .storage import private_storage, save_file, validate_upload, upload_block_reason
 
 
 def requirements(profile):
@@ -45,7 +45,12 @@ def documents(request):
             'quota_bytes': settings.DOCUMENT_USER_QUOTA_BYTES,
             'used_bytes': profile.documents.aggregate(total=Sum('size'))['total'] or 0,
             'antimalware_required': settings.DOCUMENT_SCAN_REQUIRED or not settings.DEBUG,
+            'upload_available': not bool(upload_block_reason()),
+            'upload_unavailable_reason': upload_block_reason(),
         })
+    blocked = upload_block_reason()
+    if blocked:
+        return Response({'detail': blocked}, status=503)
     if limited(request, 'document-upload', 20):
         return Response({'detail': 'Demasiadas cargas. Intenta más tarde.'}, status=429)
     serializer = UploadSerializer(data=request.data)

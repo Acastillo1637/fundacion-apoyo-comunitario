@@ -7,7 +7,9 @@ Django lee variables del proceso, no carga archivos `.env` automáticamente. Nin
 | Uso | Plantilla versionada | Archivo privado / lector |
 |---|---|---|
 | Desarrollo compartido en Windows | `config/shared-database.env.example` | `.env.shared` en la raíz; scripts `load-shared-env.ps1`, inicio y administración compartidos |
-| Hosting | `.env.example` | Fuera de la web, p. ej. `/etc/fundacion/backend.env`; systemd/hosting o `scripts/production-manage.py --env-file` |
+| Vercel Django | `.env.example` | Variables privadas del proyecto Django, Root Directory `backend` |
+| Vercel React | No usa secretos del backend | Solo `BACKEND_ORIGIN`, origen HTTPS de Django |
+| Servidor Linux alternativo | `.env.example` adaptado a `DEPLOYMENT_TARGET=server` | Fuera de la web; systemd o `scripts/production-manage.py --env-file` |
 | Local/pruebas aisladas | No requiere archivo privado | `manage-local.ps1` configura SQLite temporalmente; CI configura PostgreSQL desechable |
 
 `.env.example` es la **única plantilla de producción**. No es un archivo de credenciales listo para arrancar y no se debe copiar a `.env.shared`. El lector compartido admite un conjunto acotado de claves y fija DEBUG, URL local y correo de consola; rechaza variables de producción no admitidas.
@@ -24,6 +26,9 @@ Completar las variables de `.env.example` y ejecutar los controles descritos en 
 
 | Variables | Propósito |
 |---|---|
+| `DEPLOYMENT_TARGET` | `vercel` para funciones; `server` para el servidor tradicional. En Vercel se rechaza almacenamiento en disco local. |
+| `DOCUMENT_STORAGE_BACKEND` | `supabase` usa un bucket privado. `filesystem` conserva el comportamiento local/tradicional. No hay cambio automático ni copia implícita de documentos. |
+| `SUPABASE_URL`, `SUPABASE_PRIVATE_BUCKET`, `SUPABASE_SERVICE_ROLE_KEY` | Origen HTTPS del proyecto, bucket privado y credencial legacy service_role, solo en Django. Esa clave omite RLS: nunca frontend, chat, logs ni Git. Los permisos por usuario se aplican antes de acceder a Storage. |
 | `DJANGO_DEBUG`, `DJANGO_SECRET_KEY` | DEBUG debe ser `false`; clave privada conservada si se mantiene la base actual. |
 | `FOUNDATION_NAME` | Nombre institucional; valor predeterminado de la aplicación. |
 | `DJANGO_ALLOWED_HOSTS` | Nombres de host explícitos, sin esquema, separados por coma; nunca `*`. |

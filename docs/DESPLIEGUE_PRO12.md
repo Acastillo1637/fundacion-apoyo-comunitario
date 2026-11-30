@@ -102,9 +102,9 @@ La prueba local realizada restauró 49 tablas con contenido idéntico y un archi
 
 Los historiales guardan cambios administrativos, asignaciones, contactos y privacidad. Las notificaciones son internas: no equivalen a correo entregado ni WhatsApp leído. Preservar la clave Django durante despliegues regulares; rotarla requiere un procedimiento separado porque afecta sesiones y firmas.
 
-## Vercel para React y servidor para Django
+## Alternativa anterior con servidor Linux
 
-Arquitectura elegida el 28-11-2026:
+Arquitectura preparada el 28-11-2026, sustituida por la [opción Vercel y Supabase](#vercel-y-supabase-sin-servidor-adicional) el 29-11-2026. Esta sección se conserva para despliegues tradicionales; no es la opción elegida actualmente:
 
 | Servicio | Responsabilidad |
 |---|---|
@@ -141,3 +141,50 @@ Verificar desde la URL de Vercel: salud de API, registro, login/logout, CSRF, re
 Preparado y probado localmente: generación de rutas, rechazo de orígenes inválidos, pruebas frontend y build. La cuenta Vercel, el servidor, DNS, certificados y servicios reales aún no están configurados desde este chat, por lo que no se declara publicación realizada ni prueba integral de estos proxies.
 
 Referencias: [Vite en Vercel](https://vercel.com/docs/frameworks/frontend/vite), [configuración programática](https://vercel.com/docs/project-configuration/vercel-ts), [reescrituras externas](https://vercel.com/docs/routing/rewrites), [runtime y disco de funciones](https://vercel.com/docs/functions/runtimes), [requisitos de ClamAV](https://docs.clamav.net/manual/Installing/Docker.html).
+
+## Vercel y Supabase sin servidor adicional
+
+Decisión vigente del 29-11-2026: conservar Django y sus usuarios/permisos; React y Django se publican en dos proyectos Vercel del mismo repositorio. Supabase mantiene PostgreSQL y añade un bucket privado. No se usa Supabase Auth, Oracle, Render ni un nuevo proveedor antivirus. No se contrata un servicio de pago.
+
+**Límite aceptado:** el usuario indicó mantener solo Vercel/Supabase y no quitar el bloqueo de seguridad. Por eso la carga de nuevos documentos en Vercel devuelve 503 antes de validar/almacenar y la web muestra el motivo con el formulario deshabilitado. Se conserva historial, descarga autorizada de originales con `scan_status=clean` y revisión/eligibilidad existentes. No se promueve un archivo `not_scanned` a limpio por copiarlo a Storage. No se declara que todas las funciones estén disponibles con este despliegue.
+
+Las funciones Hobby aceptan normalmente solicitudes de hasta 4,5 MB y tienen 2 GB de memoria; la carga existente de hasta 10 MB no se habilita mediante una subida directa sin validación. Para recuperarla haría falta una carga privada por partes con validación final y una solución real de antivirus. El parser de PDF/imágenes no reemplaza el antivirus. No se desactiva este requisito ni se aparenta un análisis.
+
+### Proyecto Django en Vercel
+
+1. Importar el repositorio privado desde GitHub en un proyecto nuevo, por ejemplo `fundacion-backend`, con **Root Directory = `backend`**. No contratar Pro ni activar extras.
+2. `backend/vercel.json` selecciona Django, instala `requirements.lock` y limita la función WSGI a 60 segundos. Python 3.13 se declara en `.python-version`. La integración Django de Vercel detecta `manage.py`, WSGI y recopila estáticos automáticamente. No se ejecutan migraciones durante el build.
+3. Cargar las variables privadas de `.env.example` en este proyecto: misma clave Django existente, PostgreSQL de Supabase con pooler transaccional 6543 y TLS, `DEPLOYMENT_TARGET=vercel`, `DOCUMENT_STORAGE_BACKEND=supabase` y credenciales Storage. No configurar estas variables en React.
+4. Usar la URL definitiva de React como `PUBLIC_APP_URL` y origen CSRF explícito. Incluir en `DJANGO_ALLOWED_HOSTS` los hosts reales del backend y frontend, sin comodines. Mantener DEBUG falso, cookies seguras y HTTPS detrás del proxy confiable. Los secretos nunca llevan prefijo `VITE_`.
+5. No configurar un `CLAMAV_HOST` ficticio para pasar comprobaciones. El preflight conserva el error de antivirus como bloqueo real de producción completa. Recuperación/cambio de correo y MFA también requieren SMTP seguro y entrega real comprobada; Vercel y PostgreSQL no sustituyen ese servicio.
+
+### Bucket privado de Supabase
+
+Crear un bucket **privado**, nuevo, llamado `volunteer-documents`, admitiendo PDF/PNG/JPEG con límite de 10 MB. No marcarlo público ni añadir políticas de lectura/escritura para `anon` o clientes de navegador. Revisar también políticas generales de Storage que pudieran afectar todos los buckets. La aplicación conserva la autenticación Django y solo su backend accede con la clave legacy `service_role` (API settings). No pegar esa clave en chat ni versionarla. Configurar `SUPABASE_URL`, `SUPABASE_PRIVATE_BUCKET` y `SUPABASE_SERVICE_ROLE_KEY` solo en Django.
+
+Cada operación comprueba que el bucket esté marcado privado. Se usan claves UUID, HTTPS, solicitudes sin redirecciones, límites de lectura y subidas sin sobrescritura. Las descargas pasan por los permisos de Django, sin URL pública ni URL firmada devuelta al cliente. La verificación de bucket no reemplaza revisar RLS y comprobar que un cliente anónimo no puede descargar un objeto conocido.
+
+### Conservar los documentos actuales
+
+Compartir PostgreSQL no copia archivos locales. Antes de cambiar el backend que atiende a los usuarios, respaldar DB y documentos y ejecutar desde un equipo que tenga **todos los originales privados**:
+
+```powershell
+# Archivo privado de producción completo y válido; no es .env.shared.
+.venv/Scripts/python.exe scripts/production-manage.py --env-file RUTA_PRIVADA/backend.env copy_documents_to_supabase --source-dir RUTA_PRIVADA/documentos
+# Tras revisar la simulación, copia explícita:
+.venv/Scripts/python.exe scripts/production-manage.py --env-file RUTA_PRIVADA/backend.env copy_documents_to_supabase --source-dir RUTA_PRIVADA/documentos --apply
+```
+
+La simulación no conecta a Storage. La copia comprueba tamaño y SHA-256, verifica la copia remota, no modifica filas, estados, usuarios o permisos y no borra originales. Admite reanudación si el destino existente coincide; rechaza diferencias. Si faltan originales en ese equipo, detenerse y recuperarlos del respaldo o equipo correspondiente. No se ejecutó esta copia sobre datos reales desde el chat. Conservar también respaldos de Storage: un dump de PostgreSQL no contiene los objetos. El procedimiento automático de respaldo local no respalda por sí solo el bucket remoto.
+
+### Proyecto React en Vercel
+
+Importar el mismo repositorio como segundo proyecto, manteniendo **Root Directory en la raíz**. Configurar solo `BACKEND_ORIGIN=https://URL-REAL-DEL-PROYECTO-DJANGO.vercel.app`. `vercel.mjs` compila React y dirige `/api/`, `/accounts/`, `/admin/` y `/static/` al proyecto Django antes del fallback SPA. No se cambia el cliente API ni se abre CORS. No conectar previews arbitrarias a la base real ni autorizar `*.vercel.app` en CSRF.
+
+### Gratuidad y pruebas pendientes
+
+Hobby y Supabase Free tienen cuotas y condiciones; el código no puede garantizar gratuidad ilimitada ni disponibilidad continua. Supabase Free incluye 500 MB de base y 1 GB de Storage; monitorizar uso y no activar facturación/Pro. Vercel limita Hobby a uso personal/no comercial según sus condiciones; la demostración académica y el uso institucional deben evaluarse según el uso real, no por el nombre del proyecto.
+
+La adaptación conserva matching, disponibilidad, cupos, mapas, WhatsApp manual, auditoría, roles, sesiones, CSRF y validación documental. Se comprueban con pruebas aisladas. Faltan credenciales/configuración de ambos proyectos, bucket y RLS reales, copia verificada de originales, pruebas de cookies/rutas y servicios en la URL publicada. Las cargas bloqueadas y el correo sin configurar impiden declarar finalizada la publicación completa. No se redujeron esos controles para aparentar un despliegue terminado.
+
+Fuentes oficiales consultadas: [Django en Vercel](https://vercel.com/docs/frameworks/full-stack/django), [límites de funciones](https://vercel.com/docs/functions/limitations), [Hobby](https://vercel.com/docs/plans/hobby), [condiciones](https://vercel.com/legal/terms), [precios Supabase](https://supabase.com/pricing) y [control de acceso de Storage](https://supabase.com/docs/guides/storage/security/access-control).

@@ -17,7 +17,18 @@ class ScannerUnavailable(APIException):
     default_detail = 'El análisis de archivos no está disponible. Intenta cargar el documento más tarde.'
 
 
+def upload_block_reason():
+    if settings.DEPLOYMENT_TARGET == 'vercel':
+        return 'La carga de documentos está temporalmente bloqueada. El equipo debe habilitar el servicio seguro de archivos. Tu historial se conserva.'
+    if not settings.CLAMAV_HOST and (settings.DOCUMENT_SCAN_REQUIRED or not settings.DEBUG):
+        return 'La carga de documentos está temporalmente bloqueada porque el análisis antimalware no está disponible.'
+    return ''
+
+
 def private_storage():
+    if settings.DOCUMENT_STORAGE_BACKEND == 'supabase':
+        from .supabase_storage import SupabasePrivateStorage
+        return SupabasePrivateStorage()
     return FileSystemStorage(location=settings.PRIVATE_DOCUMENT_ROOT, file_permissions_mode=0o600, directory_permissions_mode=0o700)
 
 

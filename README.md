@@ -4,7 +4,7 @@
 
 Sistema de gestión de voluntariados PRO-12: React/Vite, Django REST Framework y PostgreSQL en Supabase. La autenticación pertenece a Django; no se usa Supabase Auth. El código funciona en desarrollo y está preparado para instalarse, pero todavía no hay hosting contratado ni publicación verificada.
 
-Despliegue elegido: **React en Vercel**, Django en servidor Linux con documentos privados persistentes y antivirus, y PostgreSQL en Supabase. La configuración de Vercel está preparada; la publicación requiere la URL HTTPS del backend y acceso a los servicios. Consulta la [configuración Vercel + Django](docs/DESPLIEGUE_PRO12.md#vercel-para-react-y-servidor-para-django).
+Despliegue elegido: **React y Django en dos proyectos Vercel**, PostgreSQL y documentos privados en Supabase. No se necesita Oracle. La adaptación conserva los controles de acceso y antimalware: por decisión del usuario, las cargas documentales permanecen bloqueadas en Vercel mientras no exista una solución segura de análisis y carga. No se declara el sistema completo en producción ni gratuidad ilimitada. Consulta la [configuración vigente](docs/DESPLIEGUE_PRO12.md#vercel-y-supabase-sin-servidor-adicional).
 
 ## Ejecutar en Windows
 
@@ -50,7 +50,9 @@ Sin `.env.shared`, el inicio usa SQLite local y prepara sus tablas/roles. SQLite
 |---|---|---|
 | Desarrollo con Supabase | `.env.shared`, desde `config/shared-database.env.example` | Scripts `start-backend.ps1` o `manage-shared.ps1` |
 | Pruebas/local aislado | Variables temporales de `manage-local.ps1` | Siempre SQLite; nunca la base compartida |
-| Hosting | `.env.example` copiado fuera de la web, por ejemplo `/etc/fundacion/backend.env` | Servicio del hosting/systemd o `production-manage.py --env-file` |
+| Vercel Django | Valores de `.env.example` | Variables privadas del proyecto con Root Directory `backend` |
+| Vercel React | Solo `BACKEND_ORIGIN`, URL HTTPS del proyecto Django | Proyecto con Root Directory en la raíz del repositorio |
+| Alternativa servidor Linux | `.env.example`, cambiando destino a `server` y almacenamiento según guía | Servicio del hosting/systemd o `production-manage.py --env-file` |
 
 Django no carga automáticamente archivos `.env`. No copies la plantilla de producción a `.env.shared`: tienen propósitos y lectores diferentes. Las claves nunca llevan prefijo `VITE_` ni se suben a GitHub. [Variables, formatos y valores necesarios](docs/CONFIGURACION.md).
 
