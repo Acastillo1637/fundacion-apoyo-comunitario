@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Award, BookOpen, Check, RefreshCw } from 'lucide-react';
 import { api, readSnapshot } from '../api';
+import NotificationModal from '../components/NotificationModal';
 
 export default function Qualifications() {
   const [catalogs, setCatalogs] = useState(() => readSnapshot('volunteer/catalogs/'));
@@ -74,7 +75,7 @@ export default function Qualifications() {
     <div className="notice"><BookOpen size={19}/><p>La información es declarada por ti. Seleccionar una profesión o habilidad no la acredita: el equipo deberá revisar los documentos requeridos.</p></div>
     {busy && !selection && <p role="status">Cargando tu información…</p>}
     {error && <p role="alert" className="error">{error}</p>}
-    {message && <p role="status" className="success">{message}</p>}
+    {message && (<NotificationModal message={message} onClose={() => setMessage('')}/>)}
     {selection && catalogs && <form onSubmit={save}>
       <fieldset disabled={busy} className="form-fieldset">
         <CatalogChoices title="Habilidades" icon={<Award size={19}/>} group="skills" entries={catalogs.skills} selected={selection.skills} onToggle={toggle}/>

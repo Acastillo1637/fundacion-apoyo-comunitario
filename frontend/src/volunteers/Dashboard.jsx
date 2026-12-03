@@ -25,6 +25,7 @@ import VolunteerHome from '../design/VolunteerHome';
 import Directory from '../design/Directory';
 import Participants, { MyParticipations, Notifications } from '../activities/Participation';
 import { Catalogs, StaffProfile } from '../accounts/Workspace';
+import NotificationModal from '../components/NotificationModal';
 
 const tabs = [
   { id: 'overview', label: 'Resumen', icon: LayoutDashboard },
@@ -142,7 +143,7 @@ function Profile({ setUser }) {
   return <section className="panel profile-panel">
     <h2>Tu información</h2><p>Mantén tus datos actualizados para facilitar la coordinación.</p>
     {error && <p className="error" role="alert">{error}</p>}
-    {message && <p className="success" role="status">{message}</p>}
+    {message && (<NotificationModal message={message} onClose={() => setMessage('')}/>)}
     {!profile && !error && <p role="status">Cargando tu perfil…</p>}
     {profile && <form onSubmit={save}><fieldset disabled={busy} className="form-fieldset">
       <div className="form-row"><label className="field">Nombre<input name="first_name" required autoComplete="given-name" defaultValue={profile.first_name} maxLength={80}/></label><label className="field">Apellido<input name="last_name" required autoComplete="family-name" defaultValue={profile.last_name} maxLength={80}/></label></div>

@@ -7,6 +7,9 @@ import Contacts, { ContactCandidateButton } from './Contacts';
 import { EventLocation } from '../maps/LocationSettings';
 import ListFilters from './ListFilters';
 import { emptyFilters, eventStates, operationPath } from './list-filters';
+import NotificationModal from '../components/NotificationModal';
+import ConfirmationModal from '../components/ConfirmationModal';
+
 
 export const participationLabels = { applied: 'Postulación pendiente', invited: 'Invitación pendiente', confirmed: 'Confirmado', waitlisted: 'Lista de espera', declined: 'Invitación rechazada', cancelled: 'Cancelado', rejected: 'No seleccionado', expired: 'Invitación vencida' };
 export const participationTitle = item => `${item.assignment === 'backup' ? 'Respaldo' : 'Titular'} · ${participationLabels[item.status] || item.status}`;
@@ -14,16 +17,28 @@ const formatDate = value => new Date(value).toLocaleString('es-CL', { timeZone: 
 
 export function MyParticipations() {
   const [participationStatus, setParticipationStatus] = useState(null);
+  const [withdrawItem, setWithdrawItem] = useState(null);
   const [data, setData] = useState(() => readSnapshot('activities/participations/?page=1')), [page, setPage] = useState(1), [error, setError] = useState(''), [busy, setBusy] = useState(false);
   async function load() { setError(''); try { const [items, status] = await Promise.all([api(`activities/participations/?page=${page}`), api('activities/participation-status/')]); setData(items); setParticipationStatus(status); } catch (err) { setError(err.message); } }
   useEffect(() => { setData(readSnapshot(`activities/participations/?page=${page}`)); load(); }, [page]);
   async function decide(item, action) {
-    if (action === 'withdraw' && !window.confirm('¿Confirmas retirar tu participación de esta actividad?')) return;
     setBusy(true); setError('');
     try { await api(`activities/participations/${item.id}/decision/`, { method: 'POST', body: JSON.stringify({ revision: item.revision, action }) }); await load(); }
     catch (err) { setError(err.message); } finally { setBusy(false); }
   }
-  return <section className="panel"><RestrictionNotice status={participationStatus}/><div className="panel-heading"><h2>Mis participaciones e invitaciones</h2><button className="button secondary" onClick={load} disabled={busy}>Actualizar</button></div><p>Las invitaciones vencen en 48 horas o al inicio del evento. Los cupos se asignan al confirmar; si se completan, pasarás a lista de espera.</p>{error && <p className="error" role="alert">{error}</p>}{!data && !error && <p role="status">Cargando participaciones…</p>}{data?.results.length === 0 && <p>Aún no tienes postulaciones o invitaciones. Revisa las oportunidades abiertas.</p>}{data?.results.map(item => <article className="panel" key={item.id}><span className="pill">{participationTitle(item)}</span><h3>{item.title}</h3><p className="public-description">{item.public_description}</p>{item.assignment === 'backup' && <p className="help">Aceptar como respaldo no asigna un cupo titular. Si te activan, recibirás una nueva invitación para confirmar.</p>}<p>{item.position} · {formatDate(item.starts_at)} · {item.commune}</p>{item.address && <p>Dirección: {item.address}</p>}{item.event_status === 'cancelled' && <p className="error">El evento fue cancelado.</p>}{item.expires_at && item.status === 'invited' && <p>Responde antes de {formatDate(item.expires_at)}</p>}{item.attendance && <p>Asistencia: {item.attendance === 'present' ? 'Presente' : 'Ausente'}</p>}{item.event_status === 'open' && new Date(item.starts_at) > new Date() && <div className="actions">{item.status === 'invited' && <><button className="button primary" disabled={busy} onClick={() => decide(item, 'accept')}>{item.assignment === 'backup' ? 'Aceptar como respaldo' : 'Aceptar como titular'}</button><button className="button secondary" disabled={busy} onClick={() => decide(item, 'decline')}>Rechazar</button></>}{['applied', 'confirmed', 'waitlisted'].includes(item.status) && <button className="button secondary" disabled={busy} onClick={() => decide(item, 'withdraw')}>Retirar participación</button>}</div>}</article>)}<Pagination data={data} page={page} setPage={setPage}/></section>;
+  return <section className="panel">{withdrawItem && (
+      <ConfirmationModal
+        title="¿Retirar participación?"
+        message="¿Confirmas retirar tu participación de esta actividad?"
+        onClose={() => setWithdrawItem(null)}
+        onConfirm={() => {
+          const item = withdrawItem;
+          setWithdrawItem(null);
+          decide(item, 'withdraw');
+        }}
+      />
+    )}
+    <RestrictionNotice status={participationStatus}/><div className="panel-heading"><h2>Mis participaciones e invitaciones</h2><button className="button secondary" onClick={load} disabled={busy}>Actualizar</button></div><p>Las invitaciones vencen en 48 horas o al inicio del evento. Los cupos se asignan al confirmar; si se completan, pasarás a lista de espera.</p>{error && <p className="error" role="alert">{error}</p>}{!data && !error && <p role="status">Cargando participaciones…</p>}{data?.results.length === 0 && <p>Aún no tienes postulaciones o invitaciones. Revisa las oportunidades abiertas.</p>}{data?.results.map(item => <article className="panel" key={item.id}><span className="pill">{participationTitle(item)}</span><h3>{item.title}</h3><p className="public-description">{item.public_description}</p>{item.assignment === 'backup' && <p className="help">Aceptar como respaldo no asigna un cupo titular. Si te activan, recibirás una nueva invitación para confirmar.</p>}<p>{item.position} · {formatDate(item.starts_at)} · {item.commune}</p>{item.address && <p>Dirección: {item.address}</p>}{item.event_status === 'cancelled' && <p className="error">El evento fue cancelado.</p>}{item.expires_at && item.status === 'invited' && <p>Responde antes de {formatDate(item.expires_at)}</p>}{item.attendance && <p>Asistencia: {item.attendance === 'present' ? 'Presente' : 'Ausente'}</p>}{item.event_status === 'open' && new Date(item.starts_at) > new Date() && <div className="actions">{item.status === 'invited' && <><button className="button primary" disabled={busy} onClick={() => decide(item, 'accept')}>{item.assignment === 'backup' ? 'Aceptar como respaldo' : 'Aceptar como titular'}</button><button className="button secondary" disabled={busy} onClick={() => decide(item, 'decline')}>Rechazar</button></>}{['applied', 'confirmed', 'waitlisted'].includes(item.status) && <button className="button secondary" disabled={busy} onClick={() => setWithdrawItem(item)}>Retirar participación</button>}</div>}</article>)}<Pagination data={data} page={page} setPage={setPage}/></section>;
 }
 
 export function RestrictionNotice({ status }) {
@@ -35,6 +50,7 @@ export { default as Notifications } from './Notifications';
 
 export default function Participants({ mode = 'participants', initialEventId = null, onEventChange }) {
   const candidateRequest = useRef(0);
+  const [pendingDecision, setPendingDecision] = useState(null);
   const [eventFilters, setEventFilters] = useState(emptyFilters);
   const [candidatesLoading, setCandidatesLoading] = useState(false);
   const [eligibleOnly, setEligibleOnly] = useState(true), [previewName, setPreviewName] = useState('');
@@ -76,8 +92,11 @@ export default function Participants({ mode = 'participants', initialEventId = n
     try { await api(`activities/operations/events/${event.id}/participants/`, { method: 'POST', body: JSON.stringify({ profile_id: profileId, position_id: Number(positionId), assignment }) }); setMessage(`Invitación como ${assignment === 'backup' ? 'respaldo' : 'titular'} creada. La persona puede responder desde su cuenta.`); await load(); await loadCandidates(); }
     catch (err) { setError(err.message); } finally { setBusy(false); }
   }
-  async function decide(item, action) {
-    if (['cancel','reject'].includes(action) && !window.confirm('¿Confirmas retirar esta participación? El cambio quedará registrado.')) return;
+  async function decide(item, action, confirmed = false) {
+    if (['cancel', 'reject'].includes(action) && !confirmed) {
+  setPendingDecision({ item, action });
+  return;
+  }
     setBusy(true); setError(''); setMessage('');
     try { const result = await api(`activities/participations/${item.id}/decision/`, { method: 'POST', body: JSON.stringify({ revision: item.revision, action }) }); setMessage(['invite-backup', 'activate-backup'].includes(action) ? 'Invitación creada. La persona debe aceptarla desde su cuenta.' : `Participación actualizada: ${participationTitle(result)}.`); await load(); await loadCandidates(); }
     catch (err) { setError(err.message); } finally { setBusy(false); }
@@ -86,7 +105,20 @@ export default function Participants({ mode = 'participants', initialEventId = n
   function actions(item) {
     return <div className="participant-actions">{event.status === 'open' && new Date(item.starts_at) > new Date() && <>{['applied', 'waitlisted'].includes(item.status) && <><button className="button primary small" disabled={busy || !item.eligible} onClick={() => decide(item, 'confirm')}>Confirmar cupo</button><button className="button secondary small" disabled={busy || !item.eligible} onClick={() => decide(item, 'invite-backup')}>Proponer como respaldo</button><button className="text-button danger-text" disabled={busy} onClick={() => decide(item, 'reject')}>No seleccionar</button></>}{item.assignment === 'backup' && ['declined', 'cancelled', 'rejected', 'expired'].includes(item.status) && <button className="button secondary small" disabled={busy || !item.eligible} onClick={() => invite(item.profile_id, 'backup', item.position_id)}>Volver a invitar como respaldo</button>}{item.assignment === 'backup' && item.status === 'confirmed' && <button className="button primary small" disabled={busy || !item.eligible || !participants?.stats?.vacancies?.some(row => row.position_id === item.position_id)} onClick={() => decide(item, 'activate-backup')}>Activar respaldo: enviar invitación</button>}{['applied', 'invited', 'confirmed', 'waitlisted'].includes(item.status) && <button className="text-button danger-text" disabled={busy} onClick={() => decide(item, 'cancel')}>Cancelar</button>}{item.status === 'invited' && item.whatsapp_url && <ContactCandidateButton eventId={event.id} positionId={item.position_id} profileId={item.profile_id} disabled={!item.eligible} onChanged={() => setContactVersion(value => value+1)}/>}</>}{['open', 'finished'].includes(event.status) && item.status === 'confirmed' && item.assignment !== 'backup' && new Date(item.starts_at) <= new Date() && <><button className="button secondary small" disabled={busy} onClick={() => decide(item, 'present')}>Presente</button><button className="button secondary small" disabled={busy} onClick={() => decide(item, 'absent')}>Ausente</button></>}</div>;
   }
-  return <section className="coordination-page">{error && <p className="error" role="alert">{error}</p>}{message && <p className="success" role="status">{message}</p>}{!event ? <><section className="panel"><h2>{matching ? 'Selecciona una convocatoria' : 'Gestiona tus eventos y participantes'}</h2><p>{matching ? 'Compara habilidades, documentos y disponibilidad para encontrar candidatos.' : 'Revisa la dotación, las postulaciones y la asistencia de cada actividad.'}</p><ListFilters value={eventFilters} states={eventStates} busy={busy} onApply={value => { setEventFilters(value); setEventPage(1); }}/></section>{!events && !error && <p role="status">Cargando eventos…</p>}{events?.results.length === 0 && <p className="panel empty-state">No hay convocatorias que coincidan con estos filtros.</p>}<div className="event-selector-grid">{events?.results.map(item => <article className="panel event-selection" key={item.id}><span className="tile-icon"><CalendarDays size={24}/></span><span className="tag">{{ draft: 'Borrador', open: 'Convocatoria abierta', finished: 'Finalizado', cancelled: 'Cancelado' }[item.status]}</span><h3>{item.title}</h3><p><CalendarDays size={14}/>{item.date} · {item.start_time}–{item.end_time}</p><p><MapPin size={14}/>{item.commune}</p><button className="button primary" disabled={busy} onClick={() => open(item.id)}>{matching ? 'Encontrar candidatos' : 'Administrar participantes'}</button></article>)}</div>{events?.results.length === 0 && <div className="panel empty-state"><CalendarDays size={32}/><h3>Todavía no hay eventos</h3><p>Primero revisa una solicitud aprobada y planifica su convocatoria.</p></div>}<Pagination data={events} page={eventPage} setPage={setEventPage}/></> : <>
+  return <section className="coordination-page">
+  {pendingDecision && (
+    <ConfirmationModal
+      title="¿Retirar participación?"
+      message="¿Confirmas retirar esta participación? El cambio quedará registrado."
+      onClose={() => setPendingDecision(null)}
+      onConfirm={() => {
+        const { item, action } = pendingDecision;
+        setPendingDecision(null);
+        decide(item, action, true);
+      }}
+    />
+  )}
+  {error && <p className="error" role="alert">{error}</p>}{message && (<NotificationModal message={message} onClose={() => setMessage('')}/>)}{!event ? <><section className="panel"><h2>{matching ? 'Selecciona una convocatoria' : 'Gestiona tus eventos y participantes'}</h2><p>{matching ? 'Compara habilidades, documentos y disponibilidad para encontrar candidatos.' : 'Revisa la dotación, las postulaciones y la asistencia de cada actividad.'}</p><ListFilters value={eventFilters} states={eventStates} busy={busy} onApply={value => { setEventFilters(value); setEventPage(1); }}/></section>{!events && !error && <p role="status">Cargando eventos…</p>}{events?.results.length === 0 && <p className="panel empty-state">No hay convocatorias que coincidan con estos filtros.</p>}<div className="event-selector-grid">{events?.results.map(item => <article className="panel event-selection" key={item.id}><span className="tile-icon"><CalendarDays size={24}/></span><span className="tag">{{ draft: 'Borrador', open: 'Convocatoria abierta', finished: 'Finalizado', cancelled: 'Cancelado' }[item.status]}</span><h3>{item.title}</h3><p><CalendarDays size={14}/>{item.date} · {item.start_time}–{item.end_time}</p><p><MapPin size={14}/>{item.commune}</p><button className="button primary" disabled={busy} onClick={() => open(item.id)}>{matching ? 'Encontrar candidatos' : 'Administrar participantes'}</button></article>)}</div>{events?.results.length === 0 && <div className="panel empty-state"><CalendarDays size={32}/><h3>Todavía no hay eventos</h3><p>Primero revisa una solicitud aprobada y planifica su convocatoria.</p></div>}<Pagination data={events} page={eventPage} setPage={setEventPage}/></> : <>
     <section className="panel event-command"><span className="event-command-icon"><Users size={32}/></span><div><span className="eyebrow">{matching ? 'MATCHING Y CONVOCATORIA' : 'GESTIÓN DE EVENTO'}</span><h2>{event.title}</h2><p><CalendarDays size={16}/>{event.date} · {event.start_time}–{event.end_time}<MapPin size={16}/>{event.commune}</p></div><button className="button secondary small" onClick={() => { setEvent(null); setError(''); setMessage(''); onEventChange?.(null); }}>Cambiar evento</button></section>
     <details className="panel"><summary>Consultar o actualizar ubicación de la convocatoria</summary><EventLocation event={event} onSaved={setEvent}/></details><div className="stitch-metrics compact-metrics">{[[participants?.stats?.capacity || 0, 'Cupos definidos'], [participants?.stats?.confirmed || 0, 'Titulares confirmados'], [participants?.stats?.backups || 0, 'Respaldos aceptados'], [participants?.stats?.waiting || 0, 'En lista de espera'], [participants?.stats?.invited || 0, 'Invitaciones vigentes']].map(([value, label]) => <article className="metric-card" key={label}><span className="metric-name">{label}</span><strong>{value}</strong></article>)}</div>
     {event.status === 'open' && participants?.stats?.vacancies?.length > 0 && <section className="panel vacancy-summary"><div><h3>Cupos titulares disponibles</h3><p>{participants.stats.vacancies.map(item => `${item.name}: ${item.available}`).join(' · ')}</p><small>La coordinación elige a qué respaldo activar. El cupo se confirma cuando la persona acepta la invitación.</small></div><button className="button secondary small" disabled={busy} onClick={() => { load(); loadCandidates(); }}>Actualizar dotación</button></section>}
