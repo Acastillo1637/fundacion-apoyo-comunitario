@@ -6,6 +6,7 @@ import ListFilters from './ListFilters';
 import { emptyFilters, requestStates, eventStates, operationPath } from './list-filters';
 import { EventLocation } from '../maps/LocationSettings';
 import { CalendarDays as ScheduleIcon, MessageSquare, MapPin, ShieldCheck } from 'lucide-react';
+import NotificationModal from '../components/NotificationModal';
 
 const requestLabels = { pending: 'Pendiente', in_review: 'En revisión', approved: 'Aprobada', rejected: 'Rechazada' };
 const eventLabels = { draft: 'Borrador', open: 'Abierto', finished: 'Finalizado', cancelled: 'Cancelado' };
@@ -80,7 +81,7 @@ export default function Operations() {
 
   return <section className="operation-space">
     <div className="panel"><div className="panel-heading"><h2>Solicitudes y eventos</h2><button className="text-button" disabled={busy} onClick={() => { setSelected(null); load(); }}><RefreshCw size={15}/> Recargar</button></div><p className="section-description">La decisión y publicación corresponden al equipo. La información de contacto y la dirección exacta son privadas.</p><div className="operation-tabs"><button className={`button ${section === 'requests' ? 'primary' : 'secondary'}`} onClick={() => { setPage(1); setFilters(emptyFilters); setSection('requests'); }} disabled={busy}>Solicitudes</button><button className={`button ${section === 'events' ? 'primary' : 'secondary'}`} onClick={() => { setPage(1); setFilters(emptyFilters); setSection('events'); }} disabled={busy}>Eventos</button></div><ListFilters value={filters} states={section === 'requests' ? requestStates : eventStates} busy={busy} onApply={value => { setFilters(value); setPage(1); }}/></div>
-    {error && <p role="alert" className="error">{error}</p>}{message && <p role="status" className="success">{message}</p>}
+    {error && <p role="alert" className="error">{error}</p>}{message && (<NotificationModal message={message} onClose={() => setMessage('')}/>)}
     {selected ? <div className={mode === 'editor' ? 'planning-wrapper' : 'panel'}><button className="text-button" disabled={busy} onClick={() => { setSelected(null); setMode('detail'); setError(''); }}><ArrowLeft size={16}/> Volver a la lista</button>
       {mode === 'editor' ? <EventEditor key={selected.id} source={selected} editing={section === 'events'} options={options} busy={busy} onSave={saveEvent}/> : section === 'requests' ? <RequestDetail item={selected} busy={busy} onTransition={transition} onCreate={() => setMode('editor')}/> : <EventDetail item={selected} onLocationSaved={setSelected} busy={busy} onSaveInformation={saveInformation} onTransition={transition} onEdit={() => setMode('editor')}/>}
     </div> : <div className="panel">{busy && <p role="status">Actualizando registros…</p>}{data?.results.length === 0 && <div className="empty-state"><p>No hay registros que coincidan con estos filtros.</p></div>}<div className="operation-list">{data?.results.map(item => <article className="operation-item" key={item.id}><div><span className="tag">{section === 'requests' ? requestLabels[item.status] : eventLabels[item.status]}</span><h3>{section === 'requests' ? item.organization || item.contact_name : item.title}</h3><p>{item.commune} · {item.date.split('-').reverse().join('/')} · {item.start_time}–{item.end_time}</p>{section === 'requests' && <small className="help">{item.from_account ? 'Solicitud desde cuenta registrada' : item.email_verified ? 'Correo verificado' : 'Correo pendiente de verificación'}</small>}</div><button className="button secondary small" disabled={busy} onClick={() => open(item.id)}>Ver detalle</button></article>)}</div>{data && <div className="form-actions"><button className="button secondary" disabled={busy || page <= 1} onClick={() => setPage(current => current - 1)}>Anterior</button><span className="help">Página {page} · {data.total} registros</span><button className="button secondary" disabled={busy || page * 20 >= data.total} onClick={() => setPage(current => current + 1)}>Siguiente</button></div>}</div>}
@@ -96,8 +97,8 @@ function RequestDetail({ item, busy, onTransition, onCreate }) {
       {item.status === 'in_review' && <><label className="field">Justificación (obligatoria al rechazar)<textarea maxLength={1000} rows={3} value={reason} onChange={event => setReason(event.target.value)}/></label><div className="operation-tabs"><button className="button primary" disabled={!item.email_verified && !item.from_account} onClick={() => onTransition('approved', reason)}><Check size={17}/> Aprobar solicitud</button><button className="button secondary" disabled={!reason.trim()} onClick={() => onTransition('rejected', reason)}>Rechazar</button></div></>}
       {item.status === 'approved' && <button className="button primary" onClick={onCreate}><Plus size={17}/> Crear evento</button>}
     </fieldset>
-    <h3 className="form-section-title">Eventos relacionados</h3>{item.events.length ? <ul>{item.events.map(event => <li key={event.id}>{event.title} · {eventLabels[event.status]}</li>)}</ul> : <p className="help">Aún no se han creado eventos desde esta solicitud.</p>}
-    <History rows={item.history} labels={requestLabels}/>
+    <h3 className="form-section-title">Eventos relacionados</h3>{(item.events ?? []).length ? <ul>{item.events.map(event => <li key={event.id}>{event.title} · {eventLabels[event.status]}</li>)}</ul> : <p className="help">Aún no se han creado eventos desde esta solicitud.</p>}
+    <History rows={item.history ?? []} labels={requestLabels}/>
   </>;
 }
 

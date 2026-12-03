@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { api } from '../api';
 import { KeyRound, Mail, ShieldCheck } from 'lucide-react';
+import NotificationModal from '../components/NotificationModal';
 
 export default function AccountSecurity({ onUserChanged, confirmationToken, clearConfirmationURL }) {
   const [state,setState]=useState(null),[error,setError]=useState(''),[message,setMessage]=useState(''),[busy,setBusy]=useState(false);
@@ -29,7 +30,7 @@ export default function AccountSecurity({ onUserChanged, confirmationToken, clea
   }
   const credentials=<><label className="field">Contraseña actual<input name="current_password" type="password" autoComplete="current-password" maxLength={256} required/></label>{state?.mfa_enabled&&<label className="field">Código 2FA o de recuperación<input name="mfa_code" autoComplete="one-time-code" maxLength={20} required/></label>}</>;
   function form(action,children){return <form onSubmit={event=>submit(event,action)}><fieldset className="form-fieldset" disabled={busy}>{children}</fieldset></form>;}
-  return <div className="account-security stack">{error&&<p className="error" role="alert">{error}</p>}{message&&<p className="success" role="status">{message}</p>}
+  return <div className="account-security stack">{error&&<p className="error" role="alert">{error}</p>}{message&&<NotificationModal message={message} onClose={()=>setMessage('')}/>}
     {!state&&!error&&<section className="panel" role="status">Cargando el estado de seguridad de tu cuenta…</section>}
     {state&&<><section className="panel"><h2><ShieldCheck/>Estado de seguridad</h2><p>Correo: <strong>{state.email}</strong> · {state.email_verified?'Propiedad comprobada':'Sin comprobación de propiedad'}</p><p>Segundo factor: <strong>{state.totp_enabled?'Aplicación activa':'Sin aplicación configurada'}</strong> · Códigos disponibles: {state.recovery_remaining}</p><p>Las operaciones sensibles requieren tu contraseña y, si tienes 2FA, un código nuevo. No compartas las claves ni los códigos.</p></section>
     {token&&<section className="panel"><h2>Confirmar correo de cuenta</h2><p>El enlace no cambia tu correo automáticamente. Confirma con las credenciales de esta cuenta.</p>{form('email_confirm',<>{credentials}<button className="button primary">Confirmar el correo del enlace</button></>)}</section>}

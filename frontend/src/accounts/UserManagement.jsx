@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ArrowLeft, Check, Mail, Plus, RefreshCw, Search, ShieldCheck } from 'lucide-react';
 import { api, readSnapshot } from '../api';
+import NotificationModal from '../components/NotificationModal';
 
 const roles = ['Voluntario', 'Solicitante', 'Secretaría', 'Administrador general'];
 const actions = { participation_restriction: 'Restricción de participación actualizada', created_by_admin: 'Cuenta creada', updated_by_admin: 'Cuenta actualizada', access_email_sent: 'Enlace de acceso solicitado', access_email_failed: 'Falló el envío del enlace' };
@@ -59,7 +60,7 @@ export default function UserManagement({ onSelfChanged }) {
 
   return <section className="user-management">
     <div className="panel"><div className="panel-heading"><h2>Administrar usuarios</h2><div className="operation-tabs"><a className="button secondary small" href="/api/management/volunteers/export/">Exportar voluntarios (CSV)</a><button className="text-button" disabled={busy} onClick={() => { setSelected(null); setCreating(false); load(); }}><RefreshCw size={15}/> Recargar</button><button className="button primary small" disabled={busy} onClick={() => { setSelected(null); setCreating(true); setError(''); setMessage(''); }}><Plus size={16}/> Crear cuenta</button></div></div><p className="section-description">Gestiona acceso y roles con trazabilidad. El titular establece su propia contraseña y acepta sus consentimientos.</p></div>
-    {error && <p className="error" role="alert">{error}</p>}{message && <p className="success" role="status">{message}</p>}
+    {error && <p className="error" role="alert">{error}</p>}{message && <NotificationModal message={message} onClose={() => setMessage('')}/>}
     {creating || selected ? <div className="panel"><button className="text-button" disabled={busy} onClick={() => { setCreating(false); setSelected(null); setError(''); }}><ArrowLeft size={16}/> Volver a usuarios</button><AccountEditor key={creating ? 'create' : `${selected.id}:${selected.revision}`} user={selected} creating={creating} busy={busy} onSave={save} onEmail={email}/></div> : <div className="panel">
       <form className="user-filters" onSubmit={event => { event.preventDefault(); setFilters(current => ({ ...current, q: draftQuery })); setPage(1); }}><label className="field">Buscar<input value={draftQuery} onChange={event => setDraftQuery(event.target.value)} placeholder="Nombre o correo" maxLength={100}/></label><label className="field">Estado<select value={filters.active} onChange={event => { setFilters(current => ({ ...current, active: event.target.value })); setPage(1); }}><option value="">Todos</option><option value="true">Activos</option><option value="false">Inactivos</option></select></label><label className="field">Rol<select value={filters.role} onChange={event => { setFilters(current => ({ ...current, role: event.target.value })); setPage(1); }}><option value="">Todos</option>{roles.map(role => <option key={role}>{role}</option>)}</select></label><button className="button secondary" disabled={busy}><Search size={16}/> Buscar</button></form>
       {busy && !data && <p role="status">Cargando usuarios…</p>}
