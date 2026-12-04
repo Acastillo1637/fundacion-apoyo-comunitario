@@ -4,7 +4,7 @@ import { api, readSnapshot } from '../api';
 import { Avatar } from '../design/Overview';
 import NotificationModal from '../components/NotificationModal';
 
-const statuses = { pending: 'Pendiente', validated: 'Validado', rejected: 'Rechazado', expired: 'Vencido' };
+const statuses = { pending: 'Pendiente', validated: 'Validado', rejected: 'Rechazado', expired: 'Vencido', unavailable: 'Original no disponible' };
 const formatDate = value => value ? new Intl.DateTimeFormat('es-CL', { timeZone: 'America/Santiago', dateStyle: 'medium' }).format(new Date(value)) : '—';
 
 export default function Documents() {
@@ -82,7 +82,7 @@ export default function Documents() {
         {document.observation && <p className="review-observation">Observación: {document.observation}</p>}
         {document.expires_on && <p className="help">Válido hasta: {document.expires_on.split('-').reverse().join('/')}</p>}
         {document.reviewed_at && <p className="help">Revisado: {formatDate(document.reviewed_at)}</p>}
-        <a className="button secondary small" href={document.download_url}><Download size={15}/> Descargar versión {document.version}</a>
+        {document.original_available === false ? <div className="notice"><strong>Original no disponible</strong><p>{document.original_unavailable_reason} · Registrado: {formatDate(document.original_unavailable_at)}</p><p>Estado histórico: {statuses[document.historical_status] || document.historical_status}. El historial se conserva. {document.original_unavailable_responsible} Carga una nueva versión desde el formulario superior.</p></div> : <a className="button secondary small" href={document.download_url}><Download size={15}/> Descargar versión {document.version}</a>}
       </article>)}</div>}
     </div>}
   </section>;

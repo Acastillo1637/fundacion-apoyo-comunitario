@@ -90,6 +90,8 @@ def download(request, document_id):
     if can_review(request):
         visible = VolunteerDocument.objects.all()
     document = get_object_or_404(visible, pk=document_id)
+    if document.original_unavailable_at:
+        return Response({'detail': 'Original no disponible. El historial se conserva; puedes cargar una nueva versión.'}, status=410)
     if not settings.DEBUG and document.scan_status != 'clean':
         raise PermissionDenied('El documento requiere análisis antimalware antes de su descarga.')
     try:
@@ -117,7 +119,7 @@ def review_queue(request):
     # Una versión antigua no puede acreditar el archivo más reciente.
     from django.db.models import Exists, OuterRef
     newer = VolunteerDocument.objects.filter(profile_id=OuterRef('profile_id'), document_type_id=OuterRef('document_type_id'), version__gt=OuterRef('version'))
-    pending = pending.annotate(has_newer=Exists(newer)).filter(has_newer=False)
+    pending = pending.annotate(has_newer=Exists(newer)).filter(has_newer=False, original_unavailable_at__isnull=True)
     total = pending.count()
     results = []
     for document in pending[(page - 1) * 20:page * 20]:

@@ -81,7 +81,9 @@ def main():
         snapshot = source.execute('SELECT pg_export_snapshot()').fetchone()[0]
         tables = source.execute("SELECT tablename FROM pg_tables WHERE schemaname='public' ORDER BY tablename").fetchall()
         manifest['tables'] = {name: source.execute(sql.SQL('SELECT count(*) FROM public.{}').format(sql.Identifier(name))).fetchone()[0] for name, in tables}
-        docs = source.execute('SELECT storage_key, checksum FROM documents_volunteerdocument').fetchall()
+        docs = source.execute('SELECT storage_key, checksum FROM documents_volunteerdocument WHERE original_unavailable_at IS NULL').fetchall()
+        declared = source.execute('SELECT storage_key FROM documents_volunteerdocument WHERE original_unavailable_at IS NOT NULL').fetchall()
+        manifest['declared_unavailable_originals'] = [row[0] for row in declared]
         subprocess.run(['pg_dump', '--format=custom', '--schema=public', '--no-owner', '--no-acl',
                         '--snapshot='+snapshot, '--file', str(dump)], env=env, check=True,
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -105,6 +107,7 @@ def main():
         raise ValueError('Faltan documentos referenciados por la base.')
     manifest['missing_documents'] = missing
     manifest['complete'] = not missing
+    manifest['all_historical_originals_available'] = not missing and not declared
     expected = dict(docs)
     folder = work/'documents'
     folder.mkdir()

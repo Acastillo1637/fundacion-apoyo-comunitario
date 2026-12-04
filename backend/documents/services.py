@@ -28,7 +28,12 @@ def document_data(document):
         'safeguarding_confirmed': document.safeguarding_confirmed,
         'expires_on': document.expires_on, 'scan_status': document.scan_status,
         'size': document.size,
-        'download_url': f'/api/documents/{document.pk}/download/',
+        'historical_status': document.status,
+        'original_available': not bool(document.original_unavailable_at),
+        'original_unavailable_at': document.original_unavailable_at,
+        'original_unavailable_reason': document.original_unavailable_reason,
+        'original_unavailable_responsible': document.original_unavailable_responsible,
+        'download_url': None if document.original_unavailable_at else f'/api/documents/{document.pk}/download/',
     }
 
 
@@ -39,6 +44,8 @@ def review_document(request, document_id, data):
     identity = get_object_or_404(VolunteerDocument, pk=document_id)
     profile = VolunteerProfile.objects.select_for_update().get(pk=identity.profile_id)
     document = VolunteerDocument.objects.select_for_update().select_related('document_type').get(pk=document_id)
+    if document.original_unavailable_at:
+        raise ValidationError('El original no está disponible. Solicita una nueva versión; el historial se conserva.')
     if profile.user_id == request.user.pk:
         raise PermissionDenied('No puedes revisar tus propios documentos.')
     if document.status != VolunteerDocument.Status.PENDING and not (

@@ -286,3 +286,15 @@ Se corrigió el tratamiento del error de Storage HTTP 400 con cuerpo statusCode=
 
 
 Nueva copia 20261204T232836Z-1f3b6aff: 50 tablas, tres documentos incluidos y dos originales ausentes. Se descifró y restauró en un clúster PostgreSQL temporal; coincidieron conteos y hashes de los originales disponibles. SHA-256 del archivo cifrado: d84714c1e83dc10b6c1aa62ef659507acbbd851c799898dbf19f72ebacbc0caa. Se subieron a la cuenta Drive de respaldos el archivo cifrado, manifiesto SHA-256 e informe, en una carpeta nueva identificada con dos originales pendientes; no se reemplazó el respaldo anterior ni se subió la clave. La nueva descarga desde Drive no se ha repetido para esta versión. La corrección de compatibilidad está en GitHub y se utilizó en el proceso local de recuperación; requiere un despliegue posterior para incorporarla al código del servidor publicado.
+
+
+### Originales históricos declarados no disponibles
+
+La incidencia se almacena aparte del dictamen histórico: original_unavailable_at, original_unavailable_by y original_unavailable_reason. Se conservan ID, versión, hash, tamaño, fecha, estado rechazado, revisión y observación. La API expone estado efectivo unavailable, dictamen histórico y motivo; no devuelve enlace de descarga. El acceso autorizado al archivo ausente responde 410, mientras un tercero sigue recibiendo 404. No satisface requisitos de matching, postulaciones ni confirmaciones aunque antes estuviera aprobado; se cubren el flujo normal y la instantánea PostgreSQL. Una nueva carga crea otra versión y no borra la anterior.
+
+El comando mark_original_unavailable exige responsable activo con permiso de revisión o una referencia explícita --authorized-maintenance para operación técnica de sistema, IDs explícitos y --apply; comprueba que el original realmente no existe y registra un evento de auditoría por documento. Ante fallos de Storage no presume ausencia; la operación es transaccional e idempotente. No ofrece una API pública para alterar disponibilidad ni un mecanismo para borrar originales.
+
+El manifiesto de respaldo distingue missing_documents (ausencias inesperadas) de declared_unavailable_originals (incidencias históricas registradas). complete=true significa que se respalda el estado actual íntegro con todas sus incidencias; all_historical_originals_available=false indica que siguen existiendo originales históricos perdidos. No se simula recuperar esos archivos. La restauración compara las incidencias declaradas con las filas restauradas y verifica hashes de todos los originales disponibles.
+
+
+En mantenimiento autorizado se registra actor de sistema (sin atribuir permisos de revisión a la cuenta del solicitante) y original_unavailable_responsible con la referencia humana de autorización. El comando es exclusivo de la terminal privada, no existe una API para invocarlo desde el navegador. Las migraciones son aditivas: no alteran dictámenes, hashes ni versiones existentes.

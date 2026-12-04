@@ -26,6 +26,11 @@ class VolunteerDocument(models.Model):
     reviewer = models.ForeignKey('accounts.User', on_delete=models.PROTECT, null=True, blank=True)
     observation = models.CharField(max_length=1000, blank=True)
     expires_on = models.DateField('válido hasta', null=True, blank=True)
+    original_unavailable_at = models.DateTimeField(null=True, blank=True)
+    original_unavailable_reason = models.CharField(max_length=300, blank=True)
+    original_unavailable_responsible = models.CharField(max_length=200, blank=True)
+    original_unavailable_by = models.ForeignKey('accounts.User', null=True, blank=True,
+        on_delete=models.SET_NULL, related_name='document_original_incidents')
 
     class Meta:
         ordering = ['-uploaded_at', '-pk']
@@ -37,6 +42,8 @@ class VolunteerDocument(models.Model):
 
     @property
     def effective_status(self):
+        if self.original_unavailable_at:
+            return 'unavailable'
         if self.status == self.Status.VALIDATED and self.document_type.requires_safeguarding_review and not self.safeguarding_confirmed:
             return 'pending'
         if self.status == self.Status.VALIDATED and self.expires_on and self.expires_on < timezone.localdate():

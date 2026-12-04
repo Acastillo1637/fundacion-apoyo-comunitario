@@ -130,7 +130,7 @@ def summary(request):
         if request.user.has_perm('documents.review_volunteerdocument'):
             from django.db.models import OuterRef, Exists
             newer = VolunteerDocument.objects.filter(profile_id=OuterRef('profile_id'), document_type_id=OuterRef('document_type_id'), version__gt=OuterRef('version'))
-            rows = list(VolunteerDocument.objects.filter(Q(status='pending') | Q(status='validated', document_type__requires_safeguarding_review=True, safeguarding_confirmed=False)).exclude(profile__user=request.user).annotate(newer=Exists(newer)).filter(newer=False).select_related('profile__user', 'document_type').annotate(total=Window(Count('pk')))[:3])
+            rows = list(VolunteerDocument.objects.filter(Q(status='pending') | Q(status='validated', document_type__requires_safeguarding_review=True, safeguarding_confirmed=False)).exclude(profile__user=request.user).annotate(newer=Exists(newer)).filter(newer=False, original_unavailable_at__isnull=True).select_related('profile__user', 'document_type').annotate(total=Window(Count('pk')))[:3])
             result['reviews'] = [{'id': str(row.pk), 'type_name': row.document_type.name, 'name': row.profile.user.get_full_name(), 'uploaded_at': row.uploaded_at} for row in rows]
             if portal == 'operations':
                 result['metrics'][-1]['value'] = rows[0].total if rows else 0

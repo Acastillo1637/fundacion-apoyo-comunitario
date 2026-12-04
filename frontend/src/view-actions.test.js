@@ -104,3 +104,16 @@ test('el modal de confirmación no ejecuta la acción al abrir, cancelar o pulsa
   assert.equal(cancel.defaultPrevented,true);assert.equal(cancelled,2);assert.equal(confirmed,0);
   await click('Aceptar');assert.equal(confirmed,1);
 });
+
+
+test('original no disponible muestra incidencia e historial sin ofrecer descarga',async()=>{
+  documentState={upload_available:true,required_type_ids:[],types:[{id:1,name:'Documento',is_active:true}],used_bytes:10,quota_bytes:52428800,max_file_bytes:10485760,
+    documents:[{id:'missing-original',document_type:1,type_name:'Certificado histórico',version:1,status:'unavailable',historical_status:'rejected',original_available:false,original_unavailable_at:'2026-12-04T12:00:00Z',original_unavailable_reason:'Original no localizado durante la recuperación.',download_url:null}]};
+  try{
+    await mount(Documents);
+    assert.match(host.textContent,/Original no disponible/);
+    assert.match(host.textContent,/Estado histórico: Rechazado/);
+    assert.match(host.textContent,/Carga una nueva versión/);
+    assert.equal(host.querySelector('a[href*="download"]'),null);
+  }finally{documentState=null;}
+});

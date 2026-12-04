@@ -57,6 +57,32 @@ class DocumentTests(TestCase):
     def upload(self, file=None, **extra):
         return self.client.post('/api/documents/', {'document_type': self.type.pk, 'file': file or image_file(), **extra})
 
+    def test_unavailable_original_preserves_review_and_accepts_new_version(self):
+        first = self.upload().json()
+        document = VolunteerDocument.objects.get(pk=first['id'])
+        document.status = 'rejected'
+        document.observation = 'Observación histórica conservada.'
+        document.original_unavailable_at = timezone.now()
+        document.original_unavailable_reason = 'Original no localizado durante la recuperación.'
+        document.save()
+        response = self.client.get('/api/documents/').json()['documents'][0]
+        self.assertEqual(response['status'], 'unavailable')
+        self.assertEqual(response['historical_status'], 'rejected')
+        self.assertIsNone(response['download_url'])
+        self.assertEqual(self.client.get(first['download_url']).status_code, 410)
+        self.client.force_login(self.other.user)
+        self.assertEqual(self.client.get(first['download_url']).status_code, 404)
+        self.client.force_login(self.profile.user)
+        second = self.upload().json()
+        self.assertEqual(second['version'], 2)
+        document.refresh_from_db()
+        self.assertEqual(document.status, 'rejected')
+        self.assertEqual(document.observation, 'Observación histórica conservada.')
+
+    def test_unavailable_original_never_satisfies_validated_status(self):
+        document = VolunteerDocument(status='validated', original_unavailable_at=timezone.now())
+        self.assertEqual(document.effective_status, 'unavailable')
+
     def reviewer(self, profile=None, mfa=True):
         profile = profile or self.other
         profile.user.user_permissions.add(Permission.objects.get(codename='review_volunteerdocument'))

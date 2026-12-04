@@ -82,14 +82,22 @@ def main():
             for name, count in manifest['tables'].items():
                 actual = conn.execute(sql.SQL('SELECT count(*) FROM public.{}').format(sql.Identifier(name))).fetchone()[0]
                 assert actual == count, 'El conteo restaurado no coincide.'
-            for name, checksum in conn.execute('SELECT storage_key, checksum FROM documents_volunteerdocument'):
+            has_incidents = conn.execute("SELECT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema='public' AND table_name='documents_volunteerdocument' AND column_name='original_unavailable_at')").fetchone()[0]
+            document_query = 'SELECT storage_key, checksum FROM documents_volunteerdocument'
+            if has_incidents:
+                document_query += ' WHERE original_unavailable_at IS NULL'
+            for name, checksum in conn.execute(document_query):
                 if name in manifest.get('missing_documents', []):
                     continue
                 assert hashlib.sha256((work/'content/documents'/name).read_bytes()).hexdigest() == checksum
+            declared = {row[0] for row in conn.execute('SELECT storage_key FROM documents_volunteerdocument WHERE original_unavailable_at IS NOT NULL')} if has_incidents else set()
+            assert declared == set(manifest.get('declared_unavailable_originals', []))
         report = {'result': 'restored_and_verified', 'tables': len(manifest['tables']),
                   'documents': manifest['document_count'],
                   'complete': manifest.get('complete', False),
                   'missing_documents': len(manifest.get('missing_documents', [])),
+                  'declared_unavailable_originals': len(manifest.get('declared_unavailable_originals', [])),
+                  'all_historical_originals_available': manifest.get('all_historical_originals_available', False),
                   'backup_sha256': hashlib.sha256(encrypted).hexdigest(),
                   'target': 'temporary_localhost_cluster', 'source_modified': False}
         args.backup.with_suffix('.verification.json').write_text(json.dumps(report, indent=2), encoding='utf-8')

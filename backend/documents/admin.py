@@ -8,7 +8,7 @@ from .models import VolunteerDocument
 class DocumentAdmin(admin.ModelAdmin):
     list_display = ['document_type', 'version', 'status', 'scan_status', 'uploaded_at']
     list_filter = ['status', 'scan_status', 'document_type']
-    fields = ['document_type', 'version', 'effective_status', 'scan_status', 'uploaded_at', 'reviewed_at', 'expires_on', 'observation', 'download_link']
+    fields = ['document_type', 'version', 'status', 'effective_status', 'scan_status', 'uploaded_at', 'reviewed_at', 'expires_on', 'observation', 'original_unavailable_at', 'original_unavailable_by', 'original_unavailable_reason', 'original_unavailable_responsible', 'download_link']
     readonly_fields = fields
     actions = None
 
@@ -29,4 +29,6 @@ class DocumentAdmin(admin.ModelAdmin):
 
     @admin.display(description='Descarga autorizada')
     def download_link(self, obj):
+        if obj.original_unavailable_at:
+            return 'Original no disponible; historial conservado.'
         return format_html('<a href="{}">Descargar archivo</a>', f'/api/documents/{obj.pk}/download/')
