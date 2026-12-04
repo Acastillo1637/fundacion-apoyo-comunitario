@@ -32,7 +32,7 @@ def whatsapp_link(profile, event=None):
     if event:
         date = timezone.localtime(event.starts_at).strftime('%d/%m/%Y a las %H:%M')
         place = 'modalidad remota' if event.is_remote else event.commune
-        message += f' Tenemos la actividad {event.title}, programada para el {date}, en {place}. Consideramos que tu perfil podría ser adecuado. ¿Te gustaría participar?'
+        message += f' Tenemos la actividad {event.title}, programada para el {date}, en {place}. Consideramos que tu perfil podría ser adecuado. ¿Te gustaría participar?\n\nRevisa la invitación y confirma tu disponibilidad desde tu cuenta.'
     else:
         message += ' Quisiéramos coordinar contigo una oportunidad de voluntariado. ¿Podemos conversar?'
     return 'https://wa.me/'+phone+'?'+urlencode({'text':message})

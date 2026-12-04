@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { CalendarDays, Check, Clock3, Plus, RefreshCw, Trash2 } from 'lucide-react';
 import { api, readSnapshot } from '../api';
 import { coversWindow, toggleWindow } from './availability-grid';
+import NotificationModal from '../components/NotificationModal';
 
 const days = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
 
@@ -66,7 +67,7 @@ export default function Availability({ compact = false, initialSchedule }) {
     <div className="notice"><Clock3 size={19}/><p>Horarios de Santiago de Chile ({schedule?.timezone || 'America/Santiago'}). Cada franja debe comenzar y terminar dentro del mismo día. Tú evalúas si puedes llegar a la actividad.</p></div>
     {busy && !schedule && <p role="status">Cargando tu disponibilidad…</p>}
     {error && <p role="alert" className="error">{error}</p>}
-    {message && <p role="status" className="success">{message}</p>}
+    {message && (<NotificationModal message={message} onClose={() => setMessage('')}/>)}
     {schedule && <form onSubmit={save} onChange={() => { dirty.current = true; }} onClick={event => { if (event.target.closest('button')) dirty.current = true; }}><fieldset className="form-fieldset" disabled={busy}>
       <div className="schedule-heading"><h3><CalendarDays size={18}/> Semana habitual</h3><span className="help">{schedule.slots.length}/42 franjas</span></div>
       <div className="availability-legend"><span><i className="legend-dot available"/>Disponible</span><span><i className="legend-dot"/>No disponible</span><small>Selecciona para cambiar</small></div>

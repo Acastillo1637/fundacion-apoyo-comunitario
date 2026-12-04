@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { api, readSnapshot } from '../api';
 import PublicRequest from '../activities/PublicRequest';
 import { WorkspaceSummary } from './Workspace';
+import NotificationModal from '../components/NotificationModal';
 
 const types = { person: 'Persona natural', company: 'Empresa', institution: 'Institución' };
 const statuses = { pending: 'Pendiente', in_review: 'En revisión', approved: 'Aprobada', rejected: 'Rechazada' };
@@ -30,7 +31,7 @@ export default function RequesterPortal({ tab, user, setUser, navigate }) {
   if (profile && tab === 'my-requests') return <OwnedRequests/>;
   if (profile && tab === 'requester-overview') return <><WorkspaceSummary portal="requester" navigate={navigate}/><section className="panel"><span className="eyebrow">{types[profile.requester_type]}</span><h2>{profile.organization || user.first_name}</h2><p>Representante o contacto: {profile.first_name} {profile.last_name}</p><p>Envía necesidades de apoyo y consulta su estado. La fundación evalúa cada solicitud antes de aprobarla.</p><div className="actions"><button className="button primary" onClick={() => navigate('new-request')}>Nueva solicitud</button><button className="button secondary" onClick={() => navigate('my-requests')}>Mis solicitudes</button></div></section></>;
   return <section className="panel profile-panel"><h2>{profile ? 'Perfil del solicitante' : 'Completa tu perfil de solicitante'}</h2><p>Registra tus datos de contacto y la entidad que representas. Cada cuenta representa a una persona o entidad.</p>
-    {error && <p className="error" role="alert">{error}</p>}{message && <p className="success" role="status">{message}</p>}
+    {error && <p className="error" role="alert">{error}</p>}{message && <NotificationModal message={message} onClose={() => setMessage('')}/>}
     <form onSubmit={save}><fieldset className="form-fieldset" disabled={busy}>
       <label className="field">Tipo de solicitante<select name="requester_type" value={type} onChange={e => setType(e.target.value)}>{Object.entries(types).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
       {type !== 'person' && <label className="field">Nombre de la empresa o institución<input name="organization" defaultValue={profile?.organization || ''} maxLength={150} required/></label>}

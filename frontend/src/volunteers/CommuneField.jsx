@@ -29,7 +29,7 @@ export default function CommuneField({ initialValue = '', value: controlledValue
     : value && !match ? 'Selecciona una comuna válida de la lista.' : '';
   return <label className="field">Comuna (obligatoria)
     <input name="commune" required autoComplete="off" list={id} value={value} maxLength={80}
-      placeholder="Escribe para buscar, por ejemplo: ren" aria-describedby={`${id}-help`}
+      placeholder="Escribe para buscar tu comuna" aria-describedby={`${id}-help`}
       ref={input => { if (input) input.setCustomValidity(validity); }}
       onChange={event => setValue(event.target.value)} onBlur={() => { if (match) setValue(match); }}/>
     <datalist id={id}>{suggestions.map(name => <option key={name} value={name}/>)}</datalist>

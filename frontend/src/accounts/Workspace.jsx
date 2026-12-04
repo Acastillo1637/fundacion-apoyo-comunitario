@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { api, readSnapshot } from '../api';
+import NotificationModal from '../components/NotificationModal';
 
 export function WorkspaceSummary({ portal, navigate }) {
   const [data, setData] = useState(() => readSnapshot(`workspace-summary/?portal=${portal}`)), [error, setError] = useState('');
@@ -15,7 +16,7 @@ export function StaffProfile({ user, setUser }) {
     try { const result = await api('account-profile/', { method: 'PATCH', body: JSON.stringify(body) }); setUser(result); setMessage('Datos actualizados.'); }
     catch (err) { setError(err.message); } finally { setBusy(false); }
   }
-  return <section className="panel profile-panel"><h2>Mi cuenta</h2><p>{user.email}</p><p>Roles: {user.roles.join(', ')}</p>{error && <p className="error" role="alert">{error}</p>}{message && <p className="success" role="status">{message}</p>}<form onSubmit={save}><fieldset className="form-fieldset" disabled={busy}><div className="form-row"><label className="field">Nombre<input name="first_name" defaultValue={user.first_name} maxLength={80} required/></label><label className="field">Apellido<input name="last_name" defaultValue={user.last_name} maxLength={80} required/></label></div><button className="button primary" disabled={busy}>Guardar datos</button></fieldset></form></section>;
+  return <section className="panel profile-panel"><h2>Mi cuenta</h2><p>{user.email}</p><p>Roles: {user.roles.join(', ')}</p>{error && <p className="error" role="alert">{error}</p>}{message && <NotificationModal message={message} onClose={() => setMessage('')}/>}<form onSubmit={save}><fieldset className="form-fieldset" disabled={busy}><div className="form-row"><label className="field">Nombre<input name="first_name" defaultValue={user.first_name} maxLength={80} required/></label><label className="field">Apellido<input name="last_name" defaultValue={user.last_name} maxLength={80} required/></label></div><button className="button primary" disabled={busy}>Guardar datos</button></fieldset></form></section>;
 }
 
 export function Catalogs() {

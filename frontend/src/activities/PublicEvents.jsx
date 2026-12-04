@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { CalendarDays, MapPin, Users } from 'lucide-react';
 import { api, readSnapshot } from '../api';
+import NotificationModal from '../components/NotificationModal';
+
 
 export default function PublicEvents({ canApply = false }) {
   const [busy, setBusy] = useState(false), [message, setMessage] = useState('');
@@ -18,7 +20,7 @@ export default function PublicEvents({ canApply = false }) {
     catch (err) { setError(err.message); } finally { setBusy(false); }
   }
   return <section className="panel"><h2>Oportunidades de voluntariado</h2><p className="section-description">Actividades publicadas por el equipo. Revisa las funciones y sus requisitos. La postulación no confirma un cupo; el equipo coordina la selección desde tu cuenta.</p>
-    {message && <p className="success" role="status">{message}</p>}
+    {message && (<NotificationModal message={message} onClose={() => setMessage('')}/>)}
     {error && <p className="error" role="alert">{error}</p>}
     {!data && !error && <p role="status">Cargando actividades…</p>}
     {data?.results.length === 0 && <div className="empty-state"><p>No hay actividades futuras abiertas por ahora.</p></div>}

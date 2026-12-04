@@ -1,0 +1,59 @@
+.notification-modal {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(420px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  overflow: auto;
+  padding: 32px 24px;
+  border: 0;
+  border-radius: 16px;
+  background: #fff;
+  color: var(--ink, #142339);
+  text-align: center;
+  box-shadow: 0 10px 40px #14233933;
+}
+
+.notification-modal::backdrop {
+  background: #14233988;
+}
+
+.notification-modal .notification-modal-icon {
+  color: #229954;
+  display: block;
+  margin: 0 auto 18px;
+}
+
+dialog.notification-modal h2 {
+  display: block !important;
+  font-size: 22px;
+  margin: 0 0 12px;
+  text-align: center !important;
+  width: 100%;
+}
+
+.notification-modal p {
+  margin: 0 0 24px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.notification-modal .button {
+  display: flex;
+  justify-content: center;
+  min-width: 140px;
+  margin: 0 auto;
+}
+
+.confirmation-modal-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.notification-modal .confirmation-modal-actions .button {
+  min-width: 120px;
+  margin: 0;
+}
