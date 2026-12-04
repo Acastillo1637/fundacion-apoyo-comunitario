@@ -1,0 +1,14 @@
+{
+  "version": "2026-12-04",
+  "status": "provisional_aprobada_por_responsable_del_proyecto",
+  "automatic_deletion": false,
+  "periods": {
+    "inactive_profile_review_months": 12,
+    "replaced_or_expired_documents_days": 90,
+    "participation_anonymization_years": 2,
+    "invitation_records_years": 1,
+    "security_audit_years": 1,
+    "backup_retention_days": 90
+  },
+  "notice": "Política provisional de conservación aprobada el 04-12-2026. Perfil y contacto: mientras la cuenta esté activa; revisión tras 12 meses sin actividad. Documentos y certificados: mientras sean necesarios; eliminación de versiones reemplazadas o vencidas después de 90 días, salvo revisión pendiente. Participaciones y asistencia: 2 años desde la actividad; después, anonimización para estadísticas. Invitaciones e intentos de contacto por WhatsApp: 1 año; la plataforma no guarda las conversaciones. Auditoría de seguridad: 1 año con acceso restringido. Respaldos: 90 días. Los administradores reciben las solicitudes de acceso, rectificación o eliminación; una persona administradora designada autoriza y registra su ejecución. La baja desactiva el acceso y requiere evaluar los datos que deben eliminarse o anonimizarse. Se suspende la eliminación ante una obligación de conservación o una investigación justificada, registrando motivo y revisión. Los datos eliminados pueden permanecer en copias hasta que caduquen; una restauración exige reaplicar las eliminaciones. La ejecución y revisión de plazos es manual; no hay borrados ni tareas automáticas activados. Esta política no constituye una declaración de cumplimiento legal y se revisará si cambian las necesidades de la fundación."
+}

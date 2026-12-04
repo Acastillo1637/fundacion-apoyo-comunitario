@@ -73,3 +73,23 @@ Transporte opcional `accounts.gmail_backend.EmailBackend`: usa Gmail API por HTT
 En Audience externo con estado Testing, Google expira los refresh tokens a los siete días para este permiso. Para operación estable revisar el paso a Production y los requisitos de verificación de Google; no afirmar que el proyecto está verificado ni ignorar las advertencias del consentimiento. El token también puede revocarse o invalidarse tras cambiar la contraseña de Gmail. Renovar la autorización si ocurre; no volver automáticamente al backend de consola ni afirmar que se envió un correo fallido. La renovación y envío tienen timeout, verifican HTTPS y ocultan errores del proveedor que podrían contener datos sensibles. No se reintenta automáticamente un envío con resultado ambiguo para evitar duplicados.
 
 Fuentes: [OAuth de Google](https://developers.google.com/identity/protocols/oauth2), [envío Gmail API](https://developers.google.com/workspace/gmail/api/guides/sending) y [OAuth Playground](https://developers.google.com/oauthplayground/). La integración está probada con respuestas simuladas; la entrega real queda pendiente hasta que el titular configure y autorice su cuenta.
+
+
+## Política provisional de conservación aprobada el 04-12-2026
+
+La fuente de los plazos aprobados y del aviso público es config/retention-policy.json. DATA_RETENTION_NOTICE contiene su propiedad notice, en una sola línea. El responsable del proyecto aprobó estos plazos e indicó que no existen convenios que impongan otros plazos. No equivale a una certificación de cumplimiento normativo. Se aplican al tratamiento, no a la validez o elegibilidad documental para el matching.
+
+| Datos | Plazo aprobado | Actuación manual |
+|---|---|---|
+| Perfil y contacto | Mientras la cuenta esté activa; revisión tras 12 meses sin actividad | Revisar necesidad y estado de la cuenta; no borrar por el solo transcurso de 12 meses |
+| Documentos y certificados | Mientras sean necesarios; 90 días desde reemplazo o vencimiento | Eliminar originales/versiones que corresponda, salvo revisión pendiente |
+| Participaciones y asistencia | 2 años desde la actividad | Anonimizar conservando estadísticas que no identifiquen personas |
+| Invitaciones e intentos de contacto | 1 año | Revisar y eliminar registros que ya no sean necesarios; no hay conversaciones WhatsApp almacenadas |
+| Auditoría de seguridad | 1 año | Acceso restringido y depuración autorizada |
+| Respaldos | 90 días desde creación | Eliminar copias caducadas en todos los destinos, con autorización y trazabilidad |
+
+Todos los administradores activos reciben las solicitudes. Una persona administradora designada revisa, autoriza y registra cada ejecución. Antes de eliminar o anonimizar, comprobar relaciones, requisitos de auditoría y excepciones; registrar quién actuó, fecha, categorías afectadas y resultado sin duplicar el contenido sensible eliminado. No se puede borrar arbitrariamente filas protegidas por integridad referencial. La baja desactiva acceso y abre revisión de los datos, sin prometer eliminación instantánea de todo el historial.
+
+Una obligación de conservación o investigación justificada suspende la eliminación de los datos afectados, con motivo documentado, acceso limitado y revisión posterior. Los datos eliminados pueden seguir presentes en respaldos hasta su caducidad. Mantener un registro mínimo protegido de eliminaciones pendientes de reaplicación y, antes de volver a operar tras una restauración, reaplicar esas eliminaciones. No restaurar automáticamente cuentas desactivadas por una solicitud.
+
+No se han activado trabajos de borrado, anonimización, desactivación ni rotación automática. La configuración publica los plazos; el cumplimiento operativo requiere asignar responsables y ejecutar revisiones manuales. No se borraron datos existentes para aplicar esta aprobación. Si posteriormente se automatiza, probar primero sobre copia aislada y prever excepciones, integridad y registro de acciones. Los respaldos externos actuales incluyen cinco referencias documentales sin originales; esa limitación permanece independiente de esta política.

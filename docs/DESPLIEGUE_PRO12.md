@@ -220,7 +220,7 @@ Comprobaciones realizadas contra los servicios reales:
 
 Actualización de correo del 04-12-2026: Gmail SMTP configurado mediante contraseña de aplicación, STARTTLS/587. Autenticación comprobada desde el servidor, solicitud desde la web publicada sin errores y confirmación del titular de recepción y cambio de contraseña satisfactorio. Se conservó una copia privada del entorno anterior; no se cambiaron contraseñas de usuarios durante la configuración. OAuth queda disponible como alternativa, pero no está activado.
 
-Pendientes antes del cierre operativo: aprobación de DATA_RETENTION_NOTICE y operación de respaldos externos con restauración comprobada. PostgreSQL usa TLS con sslmode=verify-full y CA del proyecto instalada; verificación comprobada el 04-12-2026. No se debe presentar el preflight completo como aprobado mientras conserve bloqueos. No extender HSTS/preload a dominios de la institución para silenciar advertencias.
+Estado actualizado: DATA_RETENTION_NOTICE aprobado y publicado el 04-12-2026; respaldo externo y restauración comprobados con la limitación de cinco documentos ausentes. La ejecución de conservación y los respaldos siguen siendo manuales. PostgreSQL usa TLS con sslmode=verify-full y CA del proyecto instalada; verificación comprobada el 04-12-2026. No se debe presentar el preflight completo como aprobado mientras conserve bloqueos. No extender HSTS/preload a dominios de la institución para silenciar advertencias.
 
 ### Cómo llegan los cambios de GitHub al servidor
 
@@ -275,3 +275,6 @@ Comprobación real del 04-12-2026: copia cifrada y descifrado verificados, resta
 
 
 Copia externa en Drive comprobada el 04-12-2026: se subieron el archivo cifrado .facbackup, sha256.txt y el informe de restauración a la cuenta contactoapoyocomunitario@gmail.com. La carpeta tiene acceso general Restringido y solo su propietario en la lista de acceso. Se descargó el respaldo desde Drive y su SHA-256 coincidió con el original local (3d62f4bccf3008399714bc843f2852d9dd08f0d92a504f239ebb6e53db5fb31e). La clave recovery.key no se subió. No hay programación automática: esta es una copia manual del 04-12-2026, marcada como incompleta por cinco documentos ausentes. Guardar además la clave en un medio privado separado del computador; esa segunda copia de clave queda a cargo del responsable.
+
+
+Política provisional activada el 04-12-2026 por instrucción del responsable del proyecto: los plazos de config/retention-policy.json se copiaron al entorno privado del servidor y .env.servidor, se reinició fundacion y se comprobó coincidencia exacta en /api/session/ y visualización en /privacidad. El control pro12.E002 ya no se presenta. No se modificaron usuarios, documentos ni historial y no se habilitó eliminación automática. La guía operativa está en CONFIGURACION.md. No hay convenios declarados por el responsable que impongan otros plazos; reevaluar si esa situación cambia.
