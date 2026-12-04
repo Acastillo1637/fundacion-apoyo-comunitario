@@ -248,3 +248,27 @@ El 04-12-2026 se instaló el certificado descargado por el titular desde Supabas
 Antes de activar la configuración se comprobó SELECT 1 mediante una conexión independiente con sslmode=verify-full y esa CA. La validación verifica cadena y nombre del servidor, además del cifrado. Después se conservaron respaldos privados del entorno, se configuraron POSTGRES_SSLMODE=verify-full y POSTGRES_SSLROOTCERT=/usr/local/share/fundacion/supabase-ca.crt en /etc/fundacion/backend.env y se reinició fundacion. El archivo local .env.servidor conserva la ruta Linux del destino; no usarlo como entorno Windows. .env.shared no fue modificado.
 
 Para renovar, descargar la CA del proyecto por un canal confiable, comprobar vigencia y probarla antes de sustituir el archivo. No desactivar la validación para resolver un fallo de certificados. Mantener supervisión de caducidad y revisar avisos de rotación de Supabase.
+
+
+### Respaldo cifrado de PostgreSQL y Supabase Storage
+
+Los scripts scripts/backup-cloud.py y scripts/verify-cloud-backup.py requieren los clientes PostgreSQL 17 en PATH y las dependencias Python del proyecto. Se ejecutan desde un computador autorizado, fuera del servidor del curso. La configuración privada se lee sin imprimir secretos; la CA local se indica por separado porque .env.servidor contiene una ruta Linux.
+
+```powershell
+.venv\Scripts\python.exe scripts/backup-cloud.py --env-file .env.servidor --ca-file backups/prod-ca-2021.crt --output-dir backups/external-ready --key-dir backups/recovery-keys
+```
+
+La copia usa TLS verify-full, pg_dump custom del esquema public y snapshot compartido con los conteos del manifiesto. Incluye objetos privados del bucket, validando hashes de documentos registrados. No incluye esquemas internos, roles administrados ni secretos de Supabase. Storage no ofrece snapshot transaccional conjunto con PostgreSQL; durante una copia de entrega conviene evitar cambios documentales y repetir si cambian los originales. La falta de un documento detiene la operación por defecto. --allow-missing-documents permite conservar una copia expresamente incompleta, con inventario de originales ausentes; nunca acredita recuperación documental completa.
+
+El archivo .facbackup usa AES-256-GCM con clave aleatoria distinta para cada copia, guardada en otra carpeta privada. Se verifica descifrado e integridad antes de eliminar el directorio temporal. Las carpetas nuevas restringen acceso al usuario del equipo en Windows. Si falla la operación, revisar y conservar los archivos parciales únicamente en privado. El límite actual del empaquetado en memoria es 512 MiB; no usar este procedimiento para bases mayores sin adaptar el cifrado a procesamiento por bloques.
+
+Subir al Drive privado únicamente .facbackup, sha256.txt y el informe de verificación. Nunca subir recovery.key al mismo Drive, nunca compartir la carpeta mediante enlace público y nunca subir respaldos a GitHub. Guardar una copia de la clave en un medio privado separado: perderla impide recuperar el respaldo. No se ha instalado una tarea automática ni se ha definido borrado/retención de copias.
+
+```powershell
+.venv\Scripts\python.exe scripts/verify-cloud-backup.py --backup RUTA_AL_ARCHIVO.facbackup --key-file RUTA_A_recovery.key --work-dir backups/restore-checks
+```
+
+La comprobación crea un clúster PostgreSQL nuevo, con contraseña aleatoria y escucha solamente en localhost. Restaura dentro de una transacción, compara conteos de todas las tablas y hashes de los documentos disponibles, detiene el proceso y elimina exclusivamente ese destino temporal. No recibe credenciales de la base activa. El informe distingue integridad verificada de completitud; si faltan originales no se declara una recuperación completa. Para recuperar producción hay que preparar un destino aparte, configurar roles/servicios y validar la aplicación antes de cambiar conexiones.
+
+
+Comprobación real del 04-12-2026: copia cifrada y descifrado verificados, restauración completa de las 50 tablas del esquema public en un clúster temporal local y comparación de conteos satisfactoria. El origen no se modificó. Se detectaron cinco referencias documentales en la base y cero objetos en el bucket privado; por tanto esta copia tiene complete=false y no recupera esos originales. No se borraron referencias ni se crearon archivos ficticios para ocultar la falta. Es necesario localizar los originales o solicitar su nueva carga por sus titulares antes de acreditar respaldo documental completo. La subida a Drive y una descarga de verificación se registrarán únicamente cuando se realicen.
