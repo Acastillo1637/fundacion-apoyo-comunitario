@@ -11,7 +11,7 @@ from rest_framework.decorators import api_view
 from rest_framework.exceptions import PermissionDenied, ValidationError
 from rest_framework.response import Response
 
-from accounts.models import AuditEvent, VolunteerProfile
+from accounts.models import AuditEvent, VolunteerProfile, User
 from accounts.portals import is_volunteer
 from volunteers.serializers import StrictSerializer
 from documents.models import VolunteerDocument
@@ -184,6 +184,11 @@ def mine(request):
                 raise Conflict('Ya existe una postulación o invitación para esta actividad. Revísala en Mis participaciones.')
         AuditEvent.objects.create(actor=request.user, action='participation.applied', resource=f'participation:{item.pk}')
         notify(profile, f'Postulación recibida: {event.title}. El equipo revisará tu participación.')
+        secretaries = User.objects.filter(is_active=True, groups__name='Secretaría').distinct()
+        Notification.objects.bulk_create([
+            Notification(user=secretary, message=f'Nueva postulación de {profile.user.get_full_name()} para la actividad {event.title}.'[:300])
+            for secretary in secretaries
+        ])
     return Response(data(item), status=201)
 
 
