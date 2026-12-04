@@ -2,7 +2,7 @@
 
 **Conectamos personas, multiplicamos la ayuda.**
 
-Sistema de gestión de voluntariados PRO-12: React/Vite, Django REST Framework y PostgreSQL en Supabase. La autenticación pertenece a Django; no se usa Supabase Auth. El código funciona en desarrollo y está preparado para instalarse, pero todavía no hay hosting contratado ni publicación verificada.
+Sistema de gestión de voluntariados PRO-12: React/Vite, Django REST Framework y PostgreSQL en Supabase. La autenticación pertenece a Django; no se usa Supabase Auth. Publicada y comprobada el 04-12-2026 en [la plataforma del curso](https://apoyo-comunitario.alumnos.itlopez.com).
 
 Despliegue vigente (04-12-2026): **React y Django en el servidor Debian del curso**, detrás de su dominio HTTPS; PostgreSQL sigue en Supabase. El servidor escucha por Nginx en 80 y Gunicorn solo en loopback. Vercel y Oracle ya no son necesarios para esta entrega; su configuración se conserva como alternativa. Consulta la [configuración del servidor del curso](docs/DESPLIEGUE_PRO12.md#servidor-del-curso-eva-3).
 
@@ -92,7 +92,7 @@ El primer comando usa SQLite y omite comprobaciones exclusivas de PostgreSQL. Gi
 
 Con un checkout limpio y las dependencias instaladas, crea un ZIP identificado por commit en `backups/releases/`, con frontend/estáticos compilados y manifiesto SHA-256. Excluye secretos, base de datos y documentos. La plantilla única de producción es **`.env.example`**.
 
-Faltan el proveedor/plan, dominio/HTTPS, SMTP real, antivirus/almacenamiento privado, copias externas y aprobación del plazo de conservación. Supabase continúa como base definitiva. [Instalación, requisitos del plan y recuperación](docs/DESPLIEGUE_PRO12.md).
+El servidor del curso ya sirve React y Django por HTTPS, con Supabase y ClamAV operativo. Quedan pendientes SMTP/remitente, aprobación del plazo de conservación, certificado CA para PostgreSQL con `verify-full` y una restauración de copias comprobada. El diagnóstico de producción todavía informa esos bloqueos/avisos; publicación no significa cierre de todos los requisitos operativos. [Instalación, requisitos del plan y recuperación](docs/DESPLIEGUE_PRO12.md).
 
 ## Documentación
 

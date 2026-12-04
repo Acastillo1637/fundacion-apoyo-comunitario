@@ -195,10 +195,38 @@ Decisión vigente desde el 04-12-2026: usar el servidor Debian 12 del grupo, med
 
 La infraestructura termina HTTPS fuera de la máquina y reenvía al puerto 80. La plantilla `deploy/nginx-course.conf.example` es específica de esa topología: no instala certificados ni redirige 80 a 443 dentro de la máquina, lo que provocaría un bucle. Se observó el proxy de entrada `10.10.60.4`; confirmar esta IP si cambia la infraestructura. Solo ese origen se considera HTTPS; las cabeceras entrantes de otros equipos no se aceptan como prueba de transporte seguro. Se deniega acceso a otros orígenes excepto loopback. Gunicorn escucha en `127.0.0.1:8000`; no se abren SSH, bases de datos ni servicios auxiliares a internet.
 
-Configuración privada local de preparación: `.env.servidor`, excluida de Git, con `DEPLOYMENT_TARGET=server`, DEBUG falso, dominio HTTPS del curso y las credenciales anteriores conservadas. El destino previsto es `/etc/fundacion/backend.env`, root y permisos 600, fuera de cualquier raíz web. No guardar secretos o documentos sensibles en `/srv/datos`, compartida entre integrantes y con permisos que deben evaluarse por separado. Se mantiene Supabase Storage si ya contiene documentos; no se cambian filas ni se mueven archivos automáticamente.
+Configuración privada local de preparación: `.env.servidor`, excluida de Git, con `DEPLOYMENT_TARGET=server`, DEBUG falso, dominio HTTPS del curso y las credenciales anteriores conservadas. El archivo instalado es `/etc/fundacion/backend.env`, root y permisos 600, fuera de cualquier raíz web. No guardar secretos o documentos sensibles en `/srv/datos`, compartida entre integrantes y con permisos que deben evaluarse por separado. Se mantiene Supabase Storage si ya contiene documentos; no se cambian filas ni se mueven archivos automáticamente.
 
 El servicio de `deploy/fundacion.service.example` ejecuta Django como usuario sin login `fundacion`, con fuente en `/srv/fundacion` y directorio privado separado. Django debe confiar exclusivamente en la cabecera HTTPS que sobrescribe nuestro Nginx. Se conservan sesiones seguras, CSRF, permisos y caché privada.
 
 GitHub Actions prepara el paquete de entrega en pushes a `main`, usando `scripts/build-release.py`: incluye código versionado, frontend compilado y estáticos Django; no incluye secretos, DB ni documentos. El artefacto privado `entrega-servidor-curso` caduca al día. Verificar el SHA-256 y el manifiesto antes de instalarlo. La configuración privada se transfiere por separado y requiere un canal autorizado; nunca introducir un token permanente de GitHub en el servidor para descargar el código.
 
 Antes de publicar la aplicación: comprobar dependencias con la versión Python real de Debian, conexión TLS a Supabase, migraciones solo mediante plan y respaldo, bucket y permisos, correo SMTP real, tratamiento de datos aprobado, Nginx/Gunicorn y salud a través del dominio. El análisis local de archivos puede usar ClamAV gratuito en loopback si hay memoria y firmas disponibles; no equivale a configurar un firewall ni se declara operativo sin comprobarlo. No desactivar controles para dar por terminada la publicación.
+
+
+### Instalación y comprobaciones del 04-12-2026
+
+Publicación verificada: https://apoyo-comunitario.alumnos.itlopez.com. Versión instalada: `13189fd4d572`, desde el artefacto privado de CI satisfactorio; se comprobaron SHA-256 del paquete y archivos del manifiesto antes de extraerlo. Debian 12 ejecuta Python 3.11.2 con `requirements.production.lock`; `pip check` no detectó incompatibilidades. No había migraciones pendientes y no se modificaron cuentas ni datos existentes.
+
+Nginx, `fundacion.service` y ClamAV quedaron habilitados y activos. El archivo de entorno fue transferido con autorización explícita, sin imprimir sus valores, y permanece propiedad de root con modo 600. El servicio recibe las variables desde systemd. La base y los archivos privados continúan en Supabase; no se copiaron a la carpeta compartida del curso.
+
+Comprobaciones realizadas contra los servicios reales:
+
+- Salud HTTPS: `/api/health/ready/` devolvió 200 y estado `ok`.
+- Acceso web con perfiles de solicitante, secretaría, administrador y voluntario; navegación por sus módulos sin errores visibles.
+- Matching de la convocatoria de Maipú: 17 candidatos y dos mapas, conservados tras recargar. No se enviaron invitaciones ni se asignaron cupos durante esta comprobación.
+- Sesión con respuesta `no-store`, cookie CSRF segura, rechazo 403 de operaciones sin token y de documentos/usuarios administrativos sin autenticación. Los archivos de entorno no se sirven por web.
+- ClamAV respondió PONG, aceptó contenido inocuo y bloqueó la cadena de prueba EICAR. Un PNG sintético pasó la validación real de formato y antivirus sin guardarse como documento.
+
+Pendientes antes del cierre operativo: `SMTP_HOST`, `SMTP_USER`, `SMTP_PASSWORD`, `DEFAULT_FROM_EMAIL` y `DATA_RETENTION_NOTICE` siguen vacíos. No se ha comprobado entrega de recuperación de contraseña ni correo público. El preflight informa E002/E003/E006 por esas configuraciones; no se debe presentarlo como aprobado. PostgreSQL usa TLS con `sslmode=require`: falta descargar el certificado CA desde la configuración SSL del proyecto Supabase y comprobar `verify-full`; el almacén CA del sistema no bastó. No se desactivó la validación para simular esa comprobación. También falta probar restauración de respaldo externo. Los avisos HSTS de subdominios/preload no se resuelven extendiendo políticas a dominios de la institución.
+
+Para administrar mediante la terminal de Guacamole:
+
+```sh
+systemctl status fundacion nginx clamav-daemon
+systemctl restart fundacion
+nginx -t && systemctl reload nginx
+/srv/fundacion/.venv/bin/python /srv/fundacion/scripts/production-manage.py --env-file /etc/fundacion/backend.env preflight_production --services
+```
+
+Editar el entorno únicamente por un canal privado; después reiniciar `fundacion` y repetir salud/preflight. No incluir sus valores en capturas, incidencias ni Git. Para actualizar código, generar otro artefacto verificado y revisar las migraciones antes de aplicarlas; no reemplazar documentos ni el entorno al extraer una nueva versión.
