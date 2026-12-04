@@ -70,14 +70,15 @@ class Command(BaseCommand):
             except Exception:
                 record('database', False, 'No se pudo comprobar PostgreSQL y sus migraciones. Revisa conexión, TLS y permisos.')
             try:
-                if settings.EMAIL_BACKEND != 'django.core.mail.backends.smtp.EmailBackend' or not settings.EMAIL_HOST or settings.EMAIL_USE_TLS == settings.EMAIL_USE_SSL:
+                gmail = settings.EMAIL_BACKEND == 'accounts.gmail_backend.EmailBackend'
+                if not gmail and (settings.EMAIL_BACKEND != 'django.core.mail.backends.smtp.EmailBackend' or not settings.EMAIL_HOST or settings.EMAIL_USE_TLS == settings.EMAIL_USE_SSL):
                     raise ValueError()
                 with get_connection(fail_silently=False) as smtp:
                     if smtp.connection is None:
                         raise ValueError()
                 record('smtp', True, 'Conexión SMTP comprobada; autenticación según configuración. No se envió correo; falta comprobar entrega y DNS.')
             except Exception:
-                record('smtp', False, 'No se pudo abrir SMTP seguro. Revisa host, puerto, cifrado y credenciales.')
+                record('smtp', False, 'No se pudo comprobar el correo seguro. Revisa configuración y credenciales.')
             try:
                 with socket.create_connection((settings.CLAMAV_HOST, settings.CLAMAV_PORT), timeout=5) as scanner:
                     scanner.settimeout(5)

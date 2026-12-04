@@ -56,3 +56,20 @@ El wrapper de producción acepta únicamente nombres admitidos, rechaza duplicad
 - `BACKEND_PROXY_TARGET` pertenece al servidor Vite de desarrollo; por defecto apunta a `http://127.0.0.1:8000`. No es una variable de Django ni un secreto para el navegador.
 - `RESTORE_POSTGRES_*` pertenece a la restauración sobre una base **nueva y vacía**. No sustituye `POSTGRES_*` ni debe apuntar al destino activo. Ver [recuperación](DESPLIEGUE_PRO12.md#respaldo-y-recuperación-en-windows).
 - Los scripts no contratan servicios, inventan credenciales ni envían correos al comprobar configuración. `preflight_production --services` abre las conexiones configuradas, pero no comprueba entrega de correo.
+
+
+## Gmail con OAuth para recuperación de contraseña
+
+Transporte opcional `accounts.gmail_backend.EmailBackend`: usa Gmail API por HTTPS y el permiso exclusivo `https://www.googleapis.com/auth/gmail.send`. No cambia Django/allauth, contraseñas, roles ni tokens de recuperación. No permite leer la bandeja. No requiere dependencias nuevas. El remitente debe ser el Gmail autorizado (o un alias autorizado por Google).
+
+1. En Google Cloud crear un proyecto y habilitar Gmail API.
+2. En Google Auth Platform configurar Branding, correo de soporte y Audience externo. En Testing añadir como usuario de prueba solamente el Gmail remitente, no los voluntarios.
+3. En Data Access añadir únicamente `https://www.googleapis.com/auth/gmail.send`.
+4. Crear cliente OAuth de tipo Web application. Para la autorización inicial con la herramienta oficial, registrar exactamente `https://developers.google.com/oauthplayground` como URI de redirección.
+5. En OAuth Playground, engranaje, activar Use your own OAuth credentials e introducir el ID y secreto del cliente propio. No usar las credenciales predeterminadas del Playground. Solicitar solo gmail.send, autorizar con el Gmail remitente e intercambiar el código. Guardar el refresh token en el entorno privado, sin pegarlo en chats ni capturas. Elegir acceso offline para recibir refresh token. La autorización la realiza personalmente el titular.
+6. Completar `.env.servidor` con EMAIL_BACKEND=accounts.gmail_backend.EmailBackend, GMAIL_CLIENT_ID, GMAIL_CLIENT_SECRET, GMAIL_REFRESH_TOKEN y DEFAULT_FROM_EMAIL. No se necesita EMAIL_HOST_PASSWORD. El archivo en el servidor sigue siendo /etc/fundacion/backend.env, root 600.
+7. Instalar esta versión del código, transferir la configuración por el canal privado autorizado y reiniciar fundacion. El preflight --services renueva el token sin enviar correos; eso no acredita entrega. Probar recuperación con una cuenta cuyo correo controle el evaluador y comprobar recepción, enlace HTTPS y uso único del enlace. No usar datos de terceros.
+
+En Audience externo con estado Testing, Google expira los refresh tokens a los siete días para este permiso. Para operación estable revisar el paso a Production y los requisitos de verificación de Google; no afirmar que el proyecto está verificado ni ignorar las advertencias del consentimiento. El token también puede revocarse o invalidarse tras cambiar la contraseña de Gmail. Renovar la autorización si ocurre; no volver automáticamente al backend de consola ni afirmar que se envió un correo fallido. La renovación y envío tienen timeout, verifican HTTPS y ocultan errores del proveedor que podrían contener datos sensibles. No se reintenta automáticamente un envío con resultado ambiguo para evitar duplicados.
+
+Fuentes: [OAuth de Google](https://developers.google.com/identity/protocols/oauth2), [envío Gmail API](https://developers.google.com/workspace/gmail/api/guides/sending) y [OAuth Playground](https://developers.google.com/oauthplayground/). La integración está probada con respuestas simuladas; la entrega real queda pendiente hasta que el titular configure y autorice su cuenta.

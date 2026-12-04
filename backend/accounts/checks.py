@@ -17,7 +17,10 @@ def production_readiness(app_configs, **kwargs):
         issues.append(Error('Configura PUBLIC_APP_URL HTTPS y un ALLOWED_HOSTS explícito coincidente.',id='pro12.E001'))
     if not settings.DATA_RETENTION_NOTICE.strip():
         issues.append(Error('La fundación debe aprobar y configurar DATA_RETENTION_NOTICE antes de publicar.',id='pro12.E002'))
-    if not settings.EMAIL_HOST or 'console' in settings.EMAIL_BACKEND:
+    gmail = settings.EMAIL_BACKEND == 'accounts.gmail_backend.EmailBackend'
+    if gmail and not all([settings.GMAIL_CLIENT_ID, settings.GMAIL_CLIENT_SECRET, settings.GMAIL_REFRESH_TOKEN]):
+        issues.append(Error('Completa las credenciales OAuth de Gmail.', id='pro12.E003'))
+    if not gmail and (not settings.EMAIL_HOST or 'console' in settings.EMAIL_BACKEND):
         issues.append(Error('Configura el servicio de correo real antes de habilitar registro y recuperación públicos.',id='pro12.E003'))
     try:
         sender = parseaddr(settings.DEFAULT_FROM_EMAIL)[1]
@@ -26,9 +29,9 @@ def production_readiness(app_configs, **kwargs):
             raise ValidationError('Remitente de ejemplo.')
     except ValidationError:
         issues.append(Error('Configura DEFAULT_FROM_EMAIL con un remitente institucional autorizado.',id='pro12.E006'))
-    if not (settings.EMAIL_USE_TLS or settings.EMAIL_USE_SSL) or (settings.EMAIL_USE_TLS and settings.EMAIL_USE_SSL):
+    if not gmail and (not (settings.EMAIL_USE_TLS or settings.EMAIL_USE_SSL) or (settings.EMAIL_USE_TLS and settings.EMAIL_USE_SSL)):
         issues.append(Error('Activa exclusivamente STARTTLS o TLS implícito para el correo.',id='pro12.E007'))
-    if bool(settings.EMAIL_HOST_USER) != bool(settings.EMAIL_HOST_PASSWORD):
+    if not gmail and bool(settings.EMAIL_HOST_USER) != bool(settings.EMAIL_HOST_PASSWORD):
         issues.append(Error('Completa ambos datos de autenticación SMTP o usa un relay autorizado sin autenticación.',id='pro12.E010'))
     if public.username or public.password or public.query or public.fragment or public.path not in ['', '/']:
         issues.append(Error('PUBLIC_APP_URL debe ser un origen HTTPS sin credenciales, ruta, consulta ni fragmento.',id='pro12.E008'))

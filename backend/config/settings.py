@@ -117,6 +117,9 @@ EMAIL_USE_TLS = os.environ.get('EMAIL_USE_TLS', 'false' if EMAIL_USE_SSL else 't
 if EMAIL_USE_TLS and EMAIL_USE_SSL:
     raise ImproperlyConfigured('EMAIL_USE_TLS y EMAIL_USE_SSL son excluyentes: activa solo uno.')
 EMAIL_TIMEOUT = 10
+GMAIL_CLIENT_ID = os.environ.get('GMAIL_CLIENT_ID', '')
+GMAIL_CLIENT_SECRET = os.environ.get('GMAIL_CLIENT_SECRET', '')
+GMAIL_REFRESH_TOKEN = os.environ.get('GMAIL_REFRESH_TOKEN', '')
 PUBLIC_APP_URL = (os.environ.get('PUBLIC_APP_URL') or ('http://127.0.0.1:5173' if DEBUG else '')).rstrip('/')
 DEFAULT_FROM_EMAIL = os.environ.get('DEFAULT_FROM_EMAIL', 'no-reply@localhost')
 LANGUAGE_CODE = 'es-cl'
