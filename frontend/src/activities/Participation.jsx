@@ -29,7 +29,7 @@ export function MyParticipations() {
   return <section className="panel">{withdrawItem && (
       <ConfirmationModal
         title="¿Retirar participación?"
-        message="¿Confirmas retirar tu participación de esta actividad?"
+        message="¿Confirmas retirar tu participación de esta actividad?, Si la retiras no podrás volver a postular ni aceptar invitaciones para esta actividad. El cambio quedará registrado."
         onClose={() => setWithdrawItem(null)}
         onConfirm={() => {
           const item = withdrawItem;
