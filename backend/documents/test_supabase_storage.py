@@ -72,6 +72,14 @@ class SupabaseStorageTests(SimpleTestCase):
             with self.assertRaises(FileNotFoundError):
                 self.storage.open(NAME)
 
+    def test_wrapped_object_not_found_is_distinct_from_other_bad_requests(self):
+        for error, expected in [('not_found', FileNotFoundError), ('AccessDenied', StorageUnavailable)]:
+            body = json.dumps({'statusCode': '404', 'error': error, 'message': 'Object not found'}).encode()
+            missing = HTTPError('https://example.test', 400, 'Bad request', {}, io.BytesIO(body))
+            with self.subTest(error=error), patch.object(self.storage.client, 'open', side_effect=missing):
+                with self.assertRaises(expected):
+                    self.storage.request('GET', '/object/authenticated/bucket/'+NAME, missing_ok=True)
+
     @override_settings(DOCUMENT_MAX_BYTES=4)
     def test_upload_and_download_are_bounded(self):
         with patch.object(self.storage.client, 'open', return_value=self.private_response()) as send:

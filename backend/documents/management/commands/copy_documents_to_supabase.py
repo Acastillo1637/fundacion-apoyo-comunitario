@@ -17,6 +17,8 @@ class Command(BaseCommand):
     def add_arguments(self, parser):
         parser.add_argument('--source-dir', type=Path, required=True)
         parser.add_argument('--apply', action='store_true')
+        parser.add_argument('--document-id', action='append', default=[],
+                            help='Limitar la recuperación a IDs concretos; repetible, sin omitir errores de esos IDs.')
 
     def handle(self, *args, **options):
         root = options['source_dir'].resolve()
@@ -27,7 +29,14 @@ class Command(BaseCommand):
             target.check_private_bucket()
         checked = copied = existing = 0
         try:
-            for document in VolunteerDocument.objects.only('storage_key', 'size', 'checksum').iterator(chunk_size=100):
+            documents = VolunteerDocument.objects.only('storage_key', 'size', 'checksum')
+            if options['document_id']:
+                import uuid
+                identifiers = {uuid.UUID(value) for value in options['document_id']}
+                documents = documents.filter(pk__in=identifiers)
+                if documents.count() != len(identifiers):
+                    raise ValueError('No existen todos los documentos solicitados.')
+            for document in documents.iterator(chunk_size=100):
                 SupabasePrivateStorage.validate_name(document.storage_key)
                 source = root / document.storage_key
                 if source.is_symlink() or not source.resolve().is_relative_to(root):

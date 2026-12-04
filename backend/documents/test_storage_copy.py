@@ -38,6 +38,16 @@ class DocumentCopyTests(TestCase):
         with self.assertRaises(CommandError):
             call_command('copy_documents_to_supabase', source_dir=self.root, stdout=io.StringIO())
 
+    def test_explicit_subset_recovers_only_requested_originals(self):
+        VolunteerDocument.objects.create(profile=self.document.profile, document_type=self.document.document_type,
+            version=2, storage_key='b'*32+'.pdf', size=20, checksum='0'*64,
+            mime_type='application/pdf', scan_status='not_scanned')
+        call_command('copy_documents_to_supabase', source_dir=self.root,
+                     document_id=[str(self.document.pk)], stdout=io.StringIO())
+        with self.assertRaises(CommandError):
+            call_command('copy_documents_to_supabase', source_dir=self.root,
+                         document_id=['00000000-0000-0000-0000-000000000001'], stdout=io.StringIO())
+
     def test_apply_verifies_the_remote_copy_and_repeated_runs_do_not_upload_again(self):
         with patch('documents.management.commands.copy_documents_to_supabase.SupabasePrivateStorage') as factory:
             storage = factory.return_value

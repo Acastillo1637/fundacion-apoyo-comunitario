@@ -58,6 +58,17 @@ class SupabasePrivateStorage:
         except HTTPError as exc:
             if exc.code == 404 and missing_ok:
                 raise FileNotFoundError() from None
+            if exc.code == 400 and missing_ok:
+                # Storage may wrap an object 404 inside an HTTP 400 response.
+                # Do not treat authentication, bucket or other failures as absent objects.
+                try:
+                    details = json.loads(exc.read(4096))
+                    if (str(details.get('statusCode')) == '404'
+                            and details.get('error') == 'not_found'
+                            and details.get('message') == 'Object not found'):
+                        raise FileNotFoundError() from None
+                except (ValueError, TypeError, AttributeError):
+                    pass
             raise StorageUnavailable() from None
         except (URLError, OSError, ValueError):
             raise StorageUnavailable() from None
