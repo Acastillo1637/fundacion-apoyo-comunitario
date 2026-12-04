@@ -4,7 +4,7 @@
 
 Sistema de gestión de voluntariados PRO-12: React/Vite, Django REST Framework y PostgreSQL en Supabase. La autenticación pertenece a Django; no se usa Supabase Auth. El código funciona en desarrollo y está preparado para instalarse, pero todavía no hay hosting contratado ni publicación verificada.
 
-Despliegue elegido: **React y Django en dos proyectos Vercel**, PostgreSQL y documentos privados en Supabase. No se necesita Oracle. La adaptación conserva los controles de acceso y antimalware: por decisión del usuario, las cargas documentales permanecen bloqueadas en Vercel mientras no exista una solución segura de análisis y carga. No se declara el sistema completo en producción ni gratuidad ilimitada. Consulta la [configuración vigente](docs/DESPLIEGUE_PRO12.md#vercel-y-supabase-sin-servidor-adicional).
+Despliegue vigente (04-12-2026): **React y Django en el servidor Debian del curso**, detrás de su dominio HTTPS; PostgreSQL sigue en Supabase. El servidor escucha por Nginx en 80 y Gunicorn solo en loopback. Vercel y Oracle ya no son necesarios para esta entrega; su configuración se conserva como alternativa. Consulta la [configuración del servidor del curso](docs/DESPLIEGUE_PRO12.md#servidor-del-curso-eva-3).
 
 ## Ejecutar en Windows
 
