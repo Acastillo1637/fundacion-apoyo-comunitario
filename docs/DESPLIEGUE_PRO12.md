@@ -220,7 +220,7 @@ Comprobaciones realizadas contra los servicios reales:
 
 Actualización de correo del 04-12-2026: Gmail SMTP configurado mediante contraseña de aplicación, STARTTLS/587. Autenticación comprobada desde el servidor, solicitud desde la web publicada sin errores y confirmación del titular de recepción y cambio de contraseña satisfactorio. Se conservó una copia privada del entorno anterior; no se cambiaron contraseñas de usuarios durante la configuración. OAuth queda disponible como alternativa, pero no está activado.
 
-Pendientes antes del cierre operativo: aprobación de DATA_RETENTION_NOTICE y operación de respaldos externos con restauración comprobada. PostgreSQL usa TLS con sslmode=require; falta descargar la CA desde la configuración SSL del proyecto Supabase y comprobar verify-full. No se debe presentar el preflight completo como aprobado mientras conserve bloqueos. No extender HSTS/preload a dominios de la institución para silenciar advertencias.
+Pendientes antes del cierre operativo: aprobación de DATA_RETENTION_NOTICE y operación de respaldos externos con restauración comprobada. PostgreSQL usa TLS con sslmode=verify-full y CA del proyecto instalada; verificación comprobada el 04-12-2026. No se debe presentar el preflight completo como aprobado mientras conserve bloqueos. No extender HSTS/preload a dominios de la institución para silenciar advertencias.
 
 ### Cómo llegan los cambios de GitHub al servidor
 
@@ -239,3 +239,12 @@ nginx -t && systemctl reload nginx
 ```
 
 Editar el entorno únicamente por un canal privado; después reiniciar `fundacion` y repetir salud/preflight. No incluir sus valores en capturas, incidencias ni Git. Para actualizar código, generar otro artefacto verificado y revisar las migraciones antes de aplicarlas; no reemplazar documentos ni el entorno al extraer una nueva versión.
+
+
+### Certificado CA de Supabase instalado
+
+El 04-12-2026 se instaló el certificado descargado por el titular desde Supabase en /usr/local/share/fundacion/supabase-ca.crt, propiedad de root y permisos 644; directorio 755. Es una CA pública, no una clave privada, y no se añadió al almacén global del sistema. Sujeto Supabase Root 2021 CA; vence el 26-04-2031. Huella SHA-256: 807025ad50d4ed219d2c9c7d299c004f824eb00cf7f65afef607d07b72e6cafa.
+
+Antes de activar la configuración se comprobó SELECT 1 mediante una conexión independiente con sslmode=verify-full y esa CA. La validación verifica cadena y nombre del servidor, además del cifrado. Después se conservaron respaldos privados del entorno, se configuraron POSTGRES_SSLMODE=verify-full y POSTGRES_SSLROOTCERT=/usr/local/share/fundacion/supabase-ca.crt en /etc/fundacion/backend.env y se reinició fundacion. El archivo local .env.servidor conserva la ruta Linux del destino; no usarlo como entorno Windows. .env.shared no fue modificado.
+
+Para renovar, descargar la CA del proyecto por un canal confiable, comprobar vigencia y probarla antes de sustituir el archivo. No desactivar la validación para resolver un fallo de certificados. Mantener supervisión de caducidad y revisar avisos de rotación de Supabase.

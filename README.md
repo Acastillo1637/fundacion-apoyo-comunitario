@@ -92,7 +92,7 @@ El primer comando usa SQLite y omite comprobaciones exclusivas de PostgreSQL. Gi
 
 Con un checkout limpio y las dependencias instaladas, crea un ZIP identificado por commit en `backups/releases/`, con frontend/estáticos compilados y manifiesto SHA-256. Excluye secretos, base de datos y documentos. La plantilla única de producción es **`.env.example`**.
 
-El servidor del curso ya sirve React y Django por HTTPS, con Supabase y ClamAV operativo. Gmail SMTP y recuperación de contraseña ya se comprobaron en la web publicada. Quedan pendientes aprobación del plazo de conservación, certificado CA para PostgreSQL con `verify-full` y una restauración de copias comprobada. El diagnóstico de producción todavía informa esos bloqueos/avisos; publicación no significa cierre de todos los requisitos operativos. [Instalación, requisitos del plan y recuperación](docs/DESPLIEGUE_PRO12.md).
+El servidor del curso ya sirve React y Django por HTTPS, con Supabase y ClamAV operativo. Gmail SMTP y recuperación de contraseña ya se comprobaron en la web publicada. Quedan pendientes aprobación del plazo de conservación y una restauración de copias comprobada. PostgreSQL ya verifica certificado y nombre del servidor con `verify-full`. El diagnóstico de producción todavía informa esos bloqueos/avisos; publicación no significa cierre de todos los requisitos operativos. [Instalación, requisitos del plan y recuperación](docs/DESPLIEGUE_PRO12.md).
 
 ## Documentación
 
