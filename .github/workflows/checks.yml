@@ -50,19 +50,6 @@ jobs:
         working-directory: frontend
       - run: npm test
         working-directory: frontend
-      - name: Preparar dependencias del paquete de entrega
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        run: pip install -r backend/requirements.lock
-      - name: Empaquetar entrega sin secretos
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        run: python scripts/build-release.py --output-dir /tmp/fundacion-release
-      - uses: actions/upload-artifact@v4
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        with:
-          name: entrega-servidor-curso
-          path: /tmp/fundacion-release/*
-          retention-days: 1
-          if-no-files-found: error
   deployment:
     runs-on: ubuntu-latest
     steps:
@@ -73,3 +60,30 @@ jobs:
       - run: python scripts/check-docs.py
       - run: sudo apt-get update && sudo apt-get install -y nginx openssl
       - run: python scripts/check-nginx-template.py
+  release:
+    name: Paquete de entrega validado
+    needs: [backend, frontend, deployment]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: pip install -r backend/requirements.lock
+      - run: npm ci
+        working-directory: frontend
+      - run: python scripts/build-release.py --output-dir /tmp/fundacion-release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: entrega-servidor-curso
+          path: /tmp/fundacion-release/*
+          retention-days: 1
+          if-no-files-found: error

@@ -218,7 +218,16 @@ Comprobaciones realizadas contra los servicios reales:
 - Sesión con respuesta `no-store`, cookie CSRF segura, rechazo 403 de operaciones sin token y de documentos/usuarios administrativos sin autenticación. Los archivos de entorno no se sirven por web.
 - ClamAV respondió PONG, aceptó contenido inocuo y bloqueó la cadena de prueba EICAR. Un PNG sintético pasó la validación real de formato y antivirus sin guardarse como documento.
 
-Pendientes antes del cierre operativo: `SMTP_HOST`, `SMTP_USER`, `SMTP_PASSWORD`, `DEFAULT_FROM_EMAIL` y `DATA_RETENTION_NOTICE` siguen vacíos. No se ha comprobado entrega de recuperación de contraseña ni correo público. El preflight informa E002/E003/E006 por esas configuraciones; no se debe presentarlo como aprobado. PostgreSQL usa TLS con `sslmode=require`: falta descargar el certificado CA desde la configuración SSL del proyecto Supabase y comprobar `verify-full`; el almacén CA del sistema no bastó. No se desactivó la validación para simular esa comprobación. También falta probar restauración de respaldo externo. Los avisos HSTS de subdominios/preload no se resuelven extendiendo políticas a dominios de la institución.
+Actualización de correo del 04-12-2026: Gmail SMTP configurado mediante contraseña de aplicación, STARTTLS/587. Autenticación comprobada desde el servidor, solicitud desde la web publicada sin errores y confirmación del titular de recepción y cambio de contraseña satisfactorio. Se conservó una copia privada del entorno anterior; no se cambiaron contraseñas de usuarios durante la configuración. OAuth queda disponible como alternativa, pero no está activado.
+
+Pendientes antes del cierre operativo: aprobación de DATA_RETENTION_NOTICE y operación de respaldos externos con restauración comprobada. PostgreSQL usa TLS con sslmode=require; falta descargar la CA desde la configuración SSL del proyecto Supabase y comprobar verify-full. No se debe presentar el preflight completo como aprobado mientras conserve bloqueos. No extender HSTS/preload a dominios de la institución para silenciar advertencias.
+
+### Cómo llegan los cambios de GitHub al servidor
+
+Un push no cambia el servidor publicado. GitHub Actions valida backend, frontend y configuración; solo cuando las tres tareas terminan satisfactoriamente genera el artefacto privado entrega-servidor-curso del mismo commit. El paquete caduca al día y no contiene secretos ni datos. La instalación sigue siendo manual mediante Guacamole: verificar el paquete/manifiesto, conservar la versión anterior, revisar dependencias y plan de migraciones, actualizar código/compilados y reiniciar fundacion. No sustituir /etc/fundacion/backend.env ni documentos al actualizar.
+
+No hay webhook, runner ni credencial permanente de GitHub instalados en el servidor. No se abrieron puertos ni túneles para automatizar el acceso. Los cambios de datos sí se comparten entre desarrollo y servidor porque ambos usan la misma base Supabase: esto es independiente de publicar código. No ejecutar pruebas automáticas sobre esa base.
+
 
 Para administrar mediante la terminal de Guacamole:
 
