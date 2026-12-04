@@ -4,8 +4,9 @@ import React, {act} from 'react';
 import {createRoot} from 'react-dom/client';
 import {JSDOM} from 'jsdom';
 import {createServer} from 'vite';
+import {installDialogSupport} from './test-support/dialogs.js';
 
-let vite, dom, root, host, Operations, Participants, Documents, documentState, clear;
+let vite, dom, root, host, Operations, Participants, Documents, ConfirmationModal, documentState, clear;
 const originalFetch=globalThis.fetch, originalFormData=globalThis.FormData;
 const event={id:'event-qa',title:'Actividad de prueba',status:'open',date:'2099-12-04',start_time:'10:00',end_time:'12:00',
   starts_at:'2099-12-04T13:00:00Z',ends_at:'2099-12-04T15:00:00Z',commune:'En línea',address:'Actividad remota',
@@ -13,12 +14,14 @@ const event={id:'event-qa',title:'Actividad de prueba',status:'open',date:'2099-
   location:{is_remote:true,latitude:null,longitude:null},history:[],changes:[],positions:[101,202].map(id=>({id,name:`Función ${id}`,capacity:2,required_skills:[],required_documents:[],inherited_documents:[],desired_skills:[]}))};
 before(async()=>{
   dom=new JSDOM('<div id="root"></div>',{url:'http://localhost/'});
+  installDialogSupport(dom.window);
   globalThis.window=dom.window;globalThis.document=dom.window.document;globalThis.FormData=dom.window.FormData;
   globalThis.IS_REACT_ACT_ENVIRONMENT=true;
   vite=await createServer({server:{middlewareMode:true,hmr:{port:24687}},appType:'custom'});
   Operations=(await vite.ssrLoadModule('/src/activities/Operations.jsx')).default;
   Participants=(await vite.ssrLoadModule('/src/activities/Participation.jsx')).default;
   Documents=(await vite.ssrLoadModule('/src/volunteers/Documents.jsx')).default;
+  ConfirmationModal=(await vite.ssrLoadModule('/src/components/ConfirmationModal.jsx')).default;
   clear=(await vite.ssrLoadModule('/src/api.js')).clearPrivateData;
   host=document.querySelector('#root');
 });
@@ -89,4 +92,15 @@ test('el bloqueo seguro de cargas se explica y mantiene accesible el historial d
     assert.equal(writes.length,0);
     assert.match(host.querySelector('[role="alert"]').textContent,/Carga bloqueada/);
   }finally{documentState=null;}
+});
+test('el modal de confirmación no ejecuta la acción al abrir, cancelar o pulsar Escape',async()=>{
+  let confirmed=0,cancelled=0;
+  const props={title:'Confirmar cambio',message:'Revisa antes de continuar.',onConfirm:()=>confirmed++,onClose:()=>cancelled++};
+  await mount(ConfirmationModal,props);
+  assert.equal(host.querySelector('dialog').open,true);assert.equal(confirmed,0);
+  await click('Cancelar');assert.equal(cancelled,1);assert.equal(confirmed,0);
+  const cancel=new dom.window.Event('cancel',{bubbles:false,cancelable:true});
+  await act(()=>host.querySelector('dialog').dispatchEvent(cancel));
+  assert.equal(cancel.defaultPrevented,true);assert.equal(cancelled,2);assert.equal(confirmed,0);
+  await click('Aceptar');assert.equal(confirmed,1);
 });

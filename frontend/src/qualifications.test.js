@@ -4,11 +4,13 @@ import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { JSDOM } from 'jsdom';
 import { createServer } from 'vite';
+import { installDialogSupport } from './test-support/dialogs.js';
 import { readFile } from 'node:fs/promises';
 
 let vite, dom, root, Qualifications, Auth, Preferences, PhoneField, originalFetch;
 before(async () => {
   dom = new JSDOM('<div id="root"></div>');
+  installDialogSupport(dom.window);
   globalThis.window = dom.window; globalThis.document = dom.window.document;
   globalThis.IS_REACT_ACT_ENVIRONMENT = true;
   originalFetch = globalThis.fetch;
