@@ -173,7 +173,15 @@ def mine(request):
             raise ValidationError(' · '.join(reasons))
         item, created = Participation.objects.get_or_create(event=event, profile=profile, defaults={'position': position})
         if not created:
-            raise Conflict('Ya existe una postulación o invitación para esta actividad. Revísala en Mis participaciones.')
+            if item.status == 'invited' and item.expires_at and item.expires_at <= timezone.now():
+                item.position = position
+                item.status = 'applied'
+                item.assignment = 'primary'
+                item.expires_at = None
+                item.revision += 1
+                item.save(update_fields=['position', 'status', 'assignment', 'expires_at', 'revision', 'updated_at'])
+            else:
+                raise Conflict('Ya existe una postulación o invitación para esta actividad. Revísala en Mis participaciones.')
         AuditEvent.objects.create(actor=request.user, action='participation.applied', resource=f'participation:{item.pk}')
         notify(profile, f'Postulación recibida: {event.title}. El equipo revisará tu participación.')
     return Response(data(item), status=201)
