@@ -1,5 +1,7 @@
 # Administración de usuarios desde el portal
 
+Para instrucciones destinadas a usuarios finales, consulte el [manual por perfil](MANUAL_USUARIOS.md) o su [PDF de entrega](entrega/Manual_usuarios_PRO12.pdf). Esta página conserva la referencia técnica de administración y permisos.
+
 
 ## Funciones y permisos
 

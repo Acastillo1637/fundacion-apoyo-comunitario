@@ -100,4 +100,6 @@ El [índice de documentación](docs/README.md) distingue guías vigentes de regi
 
 Manual de entrega: [Word](docs/entrega/Manual_despliegue_PRO12.docx), [PDF](docs/entrega/Manual_despliegue_PRO12.pdf) y [fuente técnica](docs/DESPLIEGUE_PRO12.md). Incluye instalación, actualización, verificaciones, respaldos, recuperación y pendientes institucionales.
 
+Manual de usuarios: [PDF por perfiles](docs/entrega/Manual_usuarios_PRO12.pdf) y [fuente editable](docs/MANUAL_USUARIOS.md). Guía de voluntario, solicitante, secretaría y administrador, con capturas e instrucciones de matching, mapas, documentos e invitaciones manuales.
+
 Ensayo final del 04-12-2026: [informe PDF](docs/entrega/Informe_ensayo_final_PRO12.pdf), [evidencias y manual en ZIP](docs/entrega/Evidencias_entrega_PRO12.zip) y [acta con alcance y observaciones](docs/CIERRE_WEB.md). Incluye 18 capturas originales y manifiestos de integridad; no contiene credenciales.
