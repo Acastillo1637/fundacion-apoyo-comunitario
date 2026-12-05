@@ -1,0 +1,11 @@
+# Los documentos y capturas se conservan como bytes, sin conversión de saltos.
+*.pdf binary
+*.docx binary
+*.zip binary
+*.jpg binary
+*.jpeg binary
+*.png binary
+
+# Estos archivos tienen huellas SHA-256 incluidas en la entrega.
+docs/evidencias/ensayo-final-2026-12-04/** -text
+docs/entrega/*.sha256 -text
