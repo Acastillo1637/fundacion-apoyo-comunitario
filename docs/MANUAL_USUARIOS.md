@@ -4,7 +4,7 @@ Fundación Apoyo Comunitario
 
 Conectamos personas, multiplicamos la ayuda
 
-Sistema de Gestión de Voluntariados, PRO-12. Versión 1.1, 4 de diciembre de 2026.
+Sistema de Gestión de Voluntariados, PRO-12. Versión 1.2, 5 de diciembre de 2026.
 
 Una guía para participar, solicitar apoyo y coordinar la ayuda de tu comunidad.
 
@@ -63,7 +63,7 @@ Tu perfil permite al equipo saber cómo contactarte y en qué comuna puedes cola
 2. En **Celular**, escribe nueve dígitos comenzando con 9. El prefijo **+56** ya está separado: no lo repitas.
 3. En **Comuna**, escribe parte del nombre y elige una opción. Por ejemplo, escribe **ren** y selecciona **Renca** si esa es tu comuna.
 4. Pulsa **Guardar cambios**. Corrige los campos señalados si aparece un error.
-5. En **Preferencias de comunicación**, comprueba el celular y la autorización de contacto por WhatsApp requerida para la coordinación.
+5. En **Contacto**, comprueba el celular y la autorización de contacto por WhatsApp requerida para la coordinación.
 
 > Listo cuando: Ves el mensaje de guardado y tus datos se mantienen al volver a abrir el perfil. Guardar el celular no envía mensajes.
 
@@ -183,12 +183,12 @@ La opción pública Solicitar apoyo tiene un circuito separado que puede pedir c
 1. Selecciona **Secretaría y operaciones** y abre **Solicitudes y eventos**.
 2. Revisa la necesidad y registra la evaluación con las acciones disponibles.
 3. Crea o gestiona la actividad. Define fecha, horario, modalidad, ubicación, funciones y cupos.
-4. Configura habilidades y requisitos obligatorios, incluidos documentos. Comprueba la ubicación en el mapa.
+4. Configura profesiones, habilidades y documentos obligatorios por función. Deben cumplirse todas las profesiones seleccionadas y sus respaldos. Comprueba el mapa.
 5. Guarda, revisa el detalle y abre la convocatoria cuando sus condiciones estén listas.
 
 > Antes de confirmar: Si hay trabajo con menores u otras tareas sensibles, aplica los requisitos documentales y la revisión de resguardo correspondientes.
 
-Si cambias una actividad con personas invitadas o confirmadas, revisa el efecto y comunica el cambio. Para rechazar, cancelar o finalizar, lee la confirmación y deja el motivo solicitado.
+Para cambiar horario, lugar, cupos o requisitos antes del inicio, pulsa **Editar condiciones y solicitar reconfirmación**. Escribe el motivo y confirma: se liberan los cupos anteriores y cada invitado o confirmado debe aceptar nuevamente. **Editar información publicada** corrige solo textos, sin pedir nueva aceptación. Las funciones conservan su historial.
 
 ![Panel de coordinación de secretaría](evidencias/ensayo-final-2026-12-04/06-panel-secretaria.jpg)
 
@@ -199,7 +199,7 @@ Si cambias una actividad con personas invitadas o confirmadas, revisa el efecto 
 El matching recomienda personas según requisitos, habilidades, experiencia disponible y proximidad. La selección final corresponde al equipo autorizado.
 
 1. Abre **Matching y convocatoria** y pulsa **Encontrar candidatos** en la actividad correcta.
-2. Revisa función y requisitos. Con el filtro de elegibles ves quienes cumplen las condiciones evaluadas.
+2. Revisa función, profesiones, habilidades y documentos. Con el filtro de elegibles ves quienes cumplen todas las condiciones evaluadas.
 3. Lee puntuación y motivos. Selecciona una persona para destacar su punto en el mapa.
 4. Desactiva el filtro si necesitas revisar exclusiones: verás perfiles no elegibles y sus motivos; mostrarlos no permite confirmarlos.
 
@@ -357,7 +357,7 @@ Si otra persona cambió un registro mientras trabajabas, recarga y revisa antes 
 
 Acuerden responsables y suplentes de usuarios, documentos, actividades y privacidad; calendario de respaldos; revisión de conservación y custodia de la clave de recuperación. Entreguen accesos por un canal privado.
 
-El manual técnico explica respaldos y recuperación; el informe de ensayo conserva resultados y límites. Dos originales históricos siguen no disponibles. La restauración de prueba corresponde a una copia anterior al último ensayo: generen una copia actualizada tras cambios relevantes.
+El manual técnico explica respaldos y recuperación; el informe de ensayo conserva resultados y límites. Dos originales históricos siguen no disponibles. Generen y verifiquen una copia actualizada tras cambios relevantes; consulten en el acta la versión y el respaldo comprobados.
 
 Para la exposición, usen una convocatoria futura y cuentas ficticias autorizadas. Si no envían un WhatsApp real, deténganse antes de Confirmar envío. Acuerden la continuidad del hosting académico antes de usarlo de forma permanente.
 

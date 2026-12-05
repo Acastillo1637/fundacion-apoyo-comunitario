@@ -1,5 +1,9 @@
 # Ensayo final de entrega — 4 de diciembre de 2026
 
+> Registro histórico de la versión 555bd4f8cda6. El [ensayo integral y publicación posterior](ENSAYO_INTEGRAL_FINAL.md) identifica la versión final b6d8369. Los resultados siguientes conservan su alcance y fecha originales.
+
+> Registro histórico de la versión 555bd4f8cda6. El [ensayo integral y publicación posterior](ENSAYO_INTEGRAL_FINAL.md) identifica la versión final b6d8369. Los resultados siguientes conservan su alcance y fecha originales.
+
 Sitio: https://apoyo-comunitario.alumnos.itlopez.com. Resultado: recorrido satisfactorio de los cuatro perfiles, matching y controles comprobados, con las observaciones de alcance e incidencia de ensayo indicadas aquí. No es un pentest externo ni una certificación normativa.
 
 Código funcional final instalado: `555bd4f8cda6`. [CI 47456948747](https://github.com/Acastillo1637/fundacion-apoyo-comunitario/actions/runs/47456948747): 392 pruebas backend PostgreSQL, 81 frontend, compilación, auditorías y paquete aprobados. Los últimos cambios documentales pueden tener otro commit sin cambiar la versión funcional publicada.

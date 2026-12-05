@@ -1,0 +1,80 @@
+{
+  "scope": "original_browser_evidence_2026-12-04_05",
+  "files": [
+    {
+      "path": "01-matching-seleccionado.jpg",
+      "bytes": 361399,
+      "sha256": "0c8fd692e4aea86a6ba1401f4245b4340ba8dbcdbae2a88fdcbf53a069da2da3"
+    },
+    {
+      "path": "02-whatsapp-pendiente.jpg",
+      "bytes": 401074,
+      "sha256": "4f361a4b97dbaf0bbabc696a9e01faf6d98f7643ee7f25460c106614da8472df"
+    },
+    {
+      "path": "03-contacto-confirmado.jpg",
+      "bytes": 387668,
+      "sha256": "9297a7c8cca2b5e20dd5da3a3598cebc0f0b2db8e6a0de5f47bdb6818daba5b2"
+    },
+    {
+      "path": "04-reconfirmacion-voluntario.jpg",
+      "bytes": 67348,
+      "sha256": "f02c1ead0ee20a2ecd1decffc706d25c19950b82fe1d0f4101c73885f3060958"
+    },
+    {
+      "path": "05-retiro-participacion.jpg",
+      "bytes": 70185,
+      "sha256": "679033b2a838863467aeffcc0789d3a4cdb0d905248816877758f1874f95b7fd"
+    },
+    {
+      "path": "06-reemplazo-confirmado.jpg",
+      "bytes": 72792,
+      "sha256": "9bcb4197f68c7b79e9c6158bb458d5186873c9574571aa9808a4fe49e8da322e"
+    },
+    {
+      "path": "07-historial-logistico.jpg",
+      "bytes": 299556,
+      "sha256": "b95d7fc2d8837a0a775fc12fe4d47273788df04e2835f4ebf8cea17a527df74b"
+    },
+    {
+      "path": "08-auditoria-y-cupo-final.jpg",
+      "bytes": 198564,
+      "sha256": "dc5a2cb7f2436c75f8e9cad745188f3d0f53465be17dec5def3b1283b5f14205"
+    },
+    {
+      "path": "09-servidor-version-y-servicios.jpg",
+      "bytes": 18454,
+      "sha256": "ec26aaa3e87854433c356eb21ffc4e9d1074b285edb5d5be0f2abb7ecda6f3f7"
+    },
+    {
+      "path": "10-editor-produccion-sin-guardar.jpg",
+      "bytes": 387890,
+      "sha256": "c798dbff83db0bcfef7d1ca13e53ec6d275e95f1bb5d83d435950712236fb24b"
+    },
+    {
+      "path": "11-mapa-produccion-todos.jpg",
+      "bytes": 110007,
+      "sha256": "2a464f48e0ddf1a2766a4d4852bf83e1583e85b024b484afaa629583d151ac98"
+    },
+    {
+      "path": "copia-externa.json",
+      "bytes": 342,
+      "sha256": "8331ee6506ddcd6e221e7341eb62e2a8d9a83aba2eba54e99e8eb579490f5bd0"
+    },
+    {
+      "path": "respaldo-restaurado.json",
+      "bytes": 374,
+      "sha256": "2d5c4f4cb01727fdac39e460c0dc1c722f5866b65a27a6680877a2110f8bd4b3"
+    },
+    {
+      "path": "resultado.json",
+      "bytes": 981,
+      "sha256": "3d3f6659f2436fd2530eccfd61333c6dba80f474b7bf4dbf77aa5bcf89aa1a0b"
+    },
+    {
+      "path": "seguridad-http.json",
+      "bytes": 1951,
+      "sha256": "1e5b1f33f0c35398a69ac29ecbef7b91112295bd72b59f57cc917aeb457e026a"
+    }
+  ]
+}

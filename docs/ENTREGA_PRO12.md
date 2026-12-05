@@ -1,16 +1,16 @@
 # Estado de entrega PRO-12
 
-Revisión del 4 de diciembre de 2026. Este documento distingue los archivos vigentes, la evidencia histórica y las tareas de operación aún abiertas. No contiene accesos ni secretos.
+Revisión del 5 de diciembre de 2026. Este documento distingue los archivos vigentes, la evidencia histórica y las tareas de operación aún abiertas. No contiene accesos ni secretos.
 
-La [matriz de requisitos y duplicación](REVISION_REQUISITOS_PRO12.md) contrasta el alcance con el código: distingue implementación, pruebas y operación. La [edición logística con reconfirmación y las profesiones obligatorias](EDICION_CONVOCATORIAS.md) ya están incorporadas al código; faltan su ensayo real, capturas, actualización final de manuales PDF y publicación con la migración `activities.0012`. La aceptación integral en navegador sigue pendiente.
+La [matriz de requisitos y duplicación](REVISION_REQUISITOS_PRO12.md) contrasta el alcance con el código: distingue implementación, pruebas y operación. La [edición logística con reconfirmación y las profesiones obligatorias](EDICION_CONVOCATORIAS.md) quedaron comprobadas en el [ensayo integral](ENSAYO_INTEGRAL_FINAL.md) y publicadas en la versión `b6d83691ee52`, con la migración `activities.0012` aplicada. El circuito de escritura se ensayó en navegador sobre PostgreSQL aislado; en producción se comprobaron acceso, editor y matching sin alterar convocatorias.
 
 ## Documentación que se entrega
 
 | Entregable vigente | Contenido |
 |---|---|
-| [Manual de usuarios, PDF](entrega/Manual_usuarios_PRO12.pdf) | Edición 1.1, 19 páginas; voluntario, solicitante, secretaría y administrador |
+| [Manual de usuarios, PDF](entrega/Manual_usuarios_PRO12.pdf) | Edición 1.2, 19 páginas; voluntario, solicitante, secretaría y administrador |
 | [Manual de despliegue, PDF](entrega/Manual_despliegue_PRO12.pdf) y [Word editable](entrega/Manual_despliegue_PRO12.docx) | Edición 1.1, 22 páginas; Debian del curso, Supabase, instalación, actualización, respaldo y recuperación |
-| [Informe de ensayo](entrega/Informe_ensayo_final_PRO12.pdf) y [acta](CIERRE_WEB.md) | Resultados publicados, cobertura y límites del ensayo, sin presentar acciones simuladas como envíos reales |
+| [Informe de ensayo](entrega/Informe_ensayo_final_PRO12.pdf) y [acta final](ENSAYO_INTEGRAL_FINAL.md) | Resultados publicados, cobertura y límites del ensayo, sin presentar acciones simuladas como envíos reales |
 | [Paquete de entrega documental](entrega/Evidencias_entrega_PRO12.zip) | Manuales actuales, informe, acta, capturas originales y manifiesto de integridad |
 | [Configuración](CONFIGURACION.md), [arquitectura](ARQUITECTURA_BD.md) y [plantilla de producción](../.env.example) | Configuración vigente sin valores privados |
 | [Validación de seguridad](VALIDACION_SEGURIDAD_PRO12.md) | Pruebas, evidencias y limitaciones; no equivale a certificación |
@@ -29,8 +29,8 @@ La [validación local de esta limpieza](evidencias/validacion-entrega-2026-12-04
 
 ## Qué queda antes de la recepción formal
 
-1. **Publicación de la versión final:** instalar el artefacto aprobado por CI y repetir preflight y salud. La última publicación observada en las evidencias es `555bd4f8cda6`; la limpieza del repositorio no acredita que ese servidor ya se haya actualizado.
-2. **Respaldo final:** generar una copia posterior a las últimas acciones de ensayo, descargarla del destino externo y comprobar restauración. La copia probada de 50 tablas y tres archivos es anterior; dos originales históricos siguen declarados no disponibles.
+1. **Publicación comprobada:** `b6d83691ee52` está activa, con CI aprobado, 429 archivos verificados, servicios activos, salud HTTPS 200 y sin migraciones pendientes. Véase el acta final y la evidencia 09.
+2. **Respaldo final verificado:** la copia posterior a la publicación restauró 51 tablas y tres archivos, sin ausencias inesperadas y con dos originales históricos declarados no disponibles. La custodia externa se registra aparte; nunca debe incluir la clave de recuperación en el mismo destino.
 3. **Custodia y accesos:** entregar credenciales de forma privada y confirmar la copia externa separada de recovery.key, responsables y suplentes.
 4. **Operación institucional:** acordar frecuencia de copias, revisión de conservación, recuperación aceptable, continuidad del hosting académico y separación de desarrollo y datos reales.
 5. **Demostración:** usar una convocatoria futura y cuentas ficticias autorizadas. No confirmar un envío WhatsApp si no se envió realmente.

@@ -29,6 +29,10 @@ La [revisión de requisitos y duplicación](REVISION_REQUISITOS_PRO12.md) reúne
 
 ## Registros históricos y evidencias
 
+- [Ensayo integral y publicación final](ENSAYO_INTEGRAL_FINAL.md): versión b6d8369, migración 0012, circuito completo en navegador aislado y comprobaciones posteriores en producción.
+
+- [Ensayo integral y publicación final](ENSAYO_INTEGRAL_FINAL.md): versión b6d8369, migración 0012, circuito completo en navegador aislado y comprobaciones posteriores en producción.
+
 - [Auditoría inicial PRO-12](AUDITORIA_PRO12.md): diagnóstico y decisiones de esa etapa.
 - [Ensayo final y cierre web](CIERRE_WEB.md): evidencia del 04-12-2026 y registro histórico de la revisión del 21-11-2026.
 - Las imágenes de `evidencias/` muestran datos ficticios. Una revisión visual puntual no acredita todos los dispositivos ni una evaluación WCAG completa.

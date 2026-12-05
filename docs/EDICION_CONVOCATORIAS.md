@@ -1,6 +1,6 @@
 # Edición de convocatorias y profesiones obligatorias
 
-Implementación del 4 de diciembre de 2026. Estos cambios requieren la migración `activities.0012`; su incorporación al repositorio no actualiza el servidor automáticamente. El ensayo completo y la publicación final se realizan en la etapa siguiente.
+Implementación del 4 de diciembre de 2026. Estos cambios requieren la migración `activities.0012`; su incorporación al repositorio no actualiza el servidor automáticamente. El [ensayo integral y la publicación final](ENSAYO_INTEGRAL_FINAL.md) ya comprobaron esta incorporación y la aplicación de la migración.
 
 ## Uso por secretaría o coordinación
 
@@ -44,4 +44,4 @@ La migración es aditiva: no modifica las profesiones declaradas, usuarios, docu
 
 Las pruebas cubren conservación de identidad, rechazo de revisiones antiguas, nueva aceptación, reducción de cupos y espera, requisitos nuevos, disponibilidad al reprogramar, respaldos, permisos, duplicados, ubicación independiente, títulos vencidos y equivalencia del matching PostgreSQL/portable. Una prueba de concurrencia enfrenta aceptación y edición. Las pruebas de componentes comprueban el formulario, las profesiones enviadas y la cancelación de la confirmación.
 
-El ensayo real en navegador, las capturas de estos cambios, la actualización de los manuales PDF y el respaldo/publicación final siguen pendientes de la etapa acordada. Ningún resultado local acredita por sí solo la versión instalada en el servidor.
+El acta final incorpora las capturas del ensayo de escritura en navegador aislado, el manual de usuarios 1.2, el respaldo restaurado y la publicación b6d8369. La versión instalada se comprobó por manifiesto y servicios; no se dedujo de resultados locales.

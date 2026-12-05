@@ -4,7 +4,7 @@ Auditoría inicial del 4 de diciembre de 2026 sobre `5818c9b`, actualizada con l
 
 ## Resultado
 
-Los flujos principales están integrados: registro y acceso por perfil, solicitudes, actividades, disponibilidad, documentos privados, matching explicado, mapa, invitaciones manuales, cupos, espera, respaldos, asistencia y auditoría. No se puede afirmar que todo el alcance amplio esté cerrado sin límites: la edición logística y las profesiones obligatorias están implementadas, pero su ensayo real y publicación final siguen pendientes, junto con la prueba integral de navegador. También hay decisiones y verificaciones de operación pendientes.
+Los flujos principales están integrados: registro y acceso por perfil, solicitudes, actividades, disponibilidad, documentos privados, matching explicado, mapa, invitaciones manuales, cupos, espera, respaldos, asistencia y auditoría. No se puede afirmar que todo el alcance amplio esté cerrado sin límites: la edición logística y las profesiones obligatorias están implementadas, pero su circuito integral ya se comprobó en navegador aislado y se publicó según el [acta final](ENSAYO_INTEGRAL_FINAL.md). Permanecen las limitaciones externas y de operación indicadas en esa acta. También hay decisiones y verificaciones de operación pendientes.
 
 ## Matriz de cobertura
 
@@ -15,7 +15,7 @@ Los flujos principales están integrados: registro y acceso por perfil, solicitu
 | Profesiones y habilidades | Catálogos, Otro oficio, sin carrera universitaria y requisitos documentales mínimos; `volunteers/models.py`, `signals.py`, `views.py` | Implementado como declaración y respaldo documental, no como acreditación automática. El matching exige las profesiones configuradas por función y sus documentos; no interpreta diplomas automáticamente. |
 | Disponibilidad y conflictos | Franjas, excepciones y cruce de confirmados, con nueva comprobación al asignar; `activities/participation.py` | Implementado para actividades dentro de un mismo día; no hay franjas que crucen medianoche. |
 | Solicitudes | Circuito público y de cuenta solicitante, seguimiento propio, evaluación y relación con actividades; `activities/views.py`, `accounts/requesters.py` | Implementado. Enviar una solicitud no garantiza aprobación ni voluntarios. |
-| Crear y gestionar actividades | Borradores, funciones, requisitos, cupos, apertura, cancelación, finalización e historial; `activities/services.py` y `serializers.py` | Implementado: edición logística antes del inicio, funciones estables, motivo, revisión, avisos y reconfirmación. Pendiente de ensayo real y publicación de esta incorporación. |
+| Crear y gestionar actividades | Borradores, funciones, requisitos, cupos, apertura, cancelación, finalización e historial; `activities/services.py` y `serializers.py` | Implementado: edición logística antes del inicio, funciones estables, motivo, revisión, avisos y reconfirmación. Ensayado en navegador aislado y publicado en b6d8369; véase el acta final. |
 | Matching obligatorio y ranking | Cuenta habilitada, profesiones obligatorias y sus títulos, habilidades y documentos exigidos, vigencia, disponibilidad y conflictos; pesos, experiencia relevante y Haversine; `activities/matching.py`, `participation.py`, `matching_snapshot.py` | Implementado y probado. La coordinación decide; puntuación no equivale a cupo ni probabilidad. |
 | Mapas y geocodificación | Leaflet/OSM, Geoapify con consentimiento, referencia redondeada, permisos y manejo de fallos; `accounts/geography.py`, `address_geocoding.py`, `frontend/src/maps/` | Implementado. Distancia en línea recta; no se ofrecen rutas ni tiempos, que eran opciones de evaluación y no una integración obligatoria. |
 | WhatsApp y seguimiento | Enlaces oficiales, reapertura, confirmación manual separada, estados, responsable y fechas; `activities/contacts.py`, `Contacts.jsx`, `test_whatsapp_delivery.py` | Implementado. No hay envío automático ni prueba de entrega/lectura; es el alcance manual aprobado. |
@@ -35,13 +35,13 @@ El [nuevo circuito](EDICION_CONVOCATORIAS.md) permite reprogramar o modificar co
 
 `EventPosition.required_professions` incorpora profesiones excluyentes y documentos heredados tanto en el matching optimizado PostgreSQL como en la confirmación. La selección es explícita: no se deducen profesiones por nombre de función ni se interpreta un diploma. Los respaldos deben revisarse y corresponder a la carrera declarada.
 
-Estos cambios llevan una migración aditiva `activities.0012`. No se atribuyen al servidor mientras no se desplieguen. El ensayo completo, las capturas y la actualización del paquete final/manuales PDF corresponden a la siguiente etapa acordada.
+Estos cambios llevan una migración aditiva `activities.0012`. La migración ya se aplicó y la versión b6d8369 quedó publicada. El [acta final](ENSAYO_INTEGRAL_FINAL.md) distingue el circuito de escritura en navegador aislado de las consultas realizadas en producción; el manual de usuarios se actualizó a 1.2.
 
 ### Aceptación de navegador y operación
 
-El ensayo publicado comprobó recorridos y consultas; no volvió a ejecutar cada escritura del flujo completo en la web real. Para acreditar los quince pasos de extremo a extremo hace falta un ensayo controlado en navegador, con datos autorizados y sin registrar envíos de WhatsApp ficticios como reales.
+El ensayo integral posterior ejecutó el circuito de escritura en navegador sobre PostgreSQL aislado, con dos voluntarios registrados, documentos ficticios, convocatoria, matching, contacto simulado, cupo, edición, reconfirmación, retiro y reemplazo. En producción se verificaron acceso y funciones desplegadas sin trasladar esos datos. No se acreditan envíos reales de WhatsApp.
 
-Antes de recepción también faltan confirmar la versión instalada final, un respaldo posterior a las últimas acciones, custodia externa de la clave, responsables y continuidad del hosting. La separación permanente de desarrollo y datos reales sigue siendo una tarea para operación institucional. Ver [estado de entrega](ENTREGA_PRO12.md).
+Se confirmaron versión instalada final y respaldo posterior restaurado. Antes de recepción institucional siguen pendientes la custodia externa separada de la clave, responsables y continuidad del hosting. La separación permanente de desarrollo y datos reales sigue siendo una tarea para operación institucional. Ver [estado de entrega](ENTREGA_PRO12.md).
 
 ## Revisión de código duplicado
 
