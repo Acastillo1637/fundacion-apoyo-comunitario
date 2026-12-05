@@ -2,6 +2,8 @@
 
 Las instrucciones para iniciar están en el [README principal](../README.md). Estas son las fuentes principales por tema; los informes de una entrega concreta no reemplazan las guías vigentes.
 
+La [entrega vigente](ENTREGA_PRO12.md) reúne los manuales; el [acta de entrega](ACTA_ENTREGA_PRO12.md) identifica las decisiones institucionales pendientes.
+
 ## Guías vigentes
 
 La [revisión de requisitos y duplicación](REVISION_REQUISITOS_PRO12.md) reúne evidencia por módulo, límites funcionales y comprobaciones del acceso público.
@@ -28,8 +30,6 @@ La [revisión de requisitos y duplicación](REVISION_REQUISITOS_PRO12.md) reúne
 | Usuarios y convocatorias ficticias | [Datos de demostración](DATOS_DEMO.md) |
 
 ## Registros históricos y evidencias
-
-- [Ensayo integral y publicación final](ENSAYO_INTEGRAL_FINAL.md): versión b6d8369, migración 0012, circuito completo en navegador aislado y comprobaciones posteriores en producción.
 
 - [Ensayo integral y publicación final](ENSAYO_INTEGRAL_FINAL.md): versión b6d8369, migración 0012, circuito completo en navegador aislado y comprobaciones posteriores en producción.
 

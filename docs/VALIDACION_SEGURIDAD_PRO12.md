@@ -2,7 +2,11 @@
 
 Esta guía resume el estado comprobado. Los informes de auditoría y cierre conservan sus cifras históricas; no son instrucciones de configuración.
 
-## Limpieza de entrega del 4 de diciembre
+## Estado comprobado al 5 de diciembre de 2026
+
+La versión funcional publicada es `b6d83691ee52`, con [CI 47468114331 aprobado](https://github.com/Acastillo1637/fundacion-apoyo-comunitario/actions/runs/47468114331): 404 pruebas backend en PostgreSQL y 81 frontend. El [ensayo integral](ENSAYO_INTEGRAL_FINAL.md) conserva las capturas y el alcance real de las comprobaciones. La [recepción formal](ACTA_ENTREGA_PRO12.md) sigue pendiente de responsables y firmas.
+
+## Limpieza histórica de entrega del 4 de diciembre
 
 La revisión local pasó 392 pruebas backend con SQLite, con nueve omisiones que requieren PostgreSQL, y 79 pruebas frontend sin fallos ni omisiones. Vite compiló correctamente. Se retiraron dos pruebas frontend de la configuración de hosting eliminada; no son fallos ni funcionalidades retiradas. Las pruebas backend conservan cobertura de pool acotado, destino admitido y bloqueo documental sin antivirus. [Resumen y salidas](evidencias/validacion-entrega-2026-12-04/resumen.json).
 
@@ -12,16 +16,16 @@ El [CI completo 47464906743](https://github.com/Acastillo1637/fundacion-apoyo-co
 
 | Comprobación | Último resultado registrado |
 |---|---|
-| Backend, PostgreSQL aislado de CI | 392 pruebas aprobadas sin omisiones en `7d72f44`; incluye permisos, matching, concurrencia e incidencias de originales. |
-| Frontend Node | 79 pruebas aprobadas en el mismo CI, tras retirar dos pruebas de configuración obsoleta. |
+| Backend, PostgreSQL aislado de CI | 404 pruebas aprobadas sin omisiones en `b6d8369`; incluye permisos, matching, concurrencia e incidencias de originales. |
+| Frontend Node | 81 pruebas aprobadas en CI 47468114331. |
 | Compilación y despliegue | Vite, validación de despliegue y paquete de entrega aprobados. |
 | Dependencias | CI no encontró vulnerabilidades conocidas en npm ni pip-audit. No acredita ausencia de fallos nuevos. |
 | Servidor real | Debian, Nginx y Gunicorn instalados. Preflight con servicios: sin errores; avisos W005/W021 por HSTS de subdominios y preload, no habilitados sobre el dominio institucional. |
 | Servicios | PostgreSQL con `verify-full` y CA de Supabase; Storage privado; ClamAV y SMTP comprobados. El usuario recibió recuperación y cambió su contraseña. |
-| Recuperación externa | Respaldo cifrado del 4 de diciembre: restauración aislada de 50 tablas y 3 archivos; 0 ausencias inesperadas y 2 originales declarados no disponibles, con historial conservado. Copia de Drive descargada y hash comprobado. |
+| Recuperación externa | Respaldo cifrado final 20261205T025910Z-05ffdc0d: restauración aislada de 51 tablas y 3 archivos; 0 ausencias inesperadas y 2 originales declarados no disponibles, con historial conservado. Copia de Drive descargada y hash comprobado. |
 | Navegador público | Acceso, registro, portada y solicitud revisados a 390 px sin desbordamiento horizontal. No representa todos los dispositivos. |
 
-La evidencia del servidor sigue asociada al [ensayo publicado de 555bd4f](https://github.com/Acastillo1637/fundacion-apoyo-comunitario/actions/runs/47456948747), que aprobó 392 pruebas backend y 81 frontend en esa fecha. No se reescriben sus conteos para hacerlos coincidir con la limpieza posterior. Las cifras de las secciones fechadas siguientes son históricas.
+La evidencia anterior del servidor está asociada al [ensayo histórico de 555bd4f](https://github.com/Acastillo1637/fundacion-apoyo-comunitario/actions/runs/47456948747), que aprobó 392 pruebas backend y 81 frontend en esa fecha. No se reescriben sus conteos para hacerlos coincidir con la limpieza posterior. Las cifras de las secciones fechadas siguientes son históricas.
 
 Para repetir:
 
@@ -53,13 +57,13 @@ El flujo integral de `test_pro12_flow.py` es una prueba de API, no una automatiz
 
 El sitio está publicado en https://apoyo-comunitario.alumnos.itlopez.com. La publicación de commits y las copias externas son procedimientos manuales: subir a GitHub no actualiza automáticamente el servidor. Las copias incluyen base y objetos privados; compartir solo PostgreSQL no replica archivos. La clave de recuperación debe conservarse separada del respaldo y fuera de Drive.
 
-La bandeja de privacidad notifica a todos los administradores activos. La exportación de la base de voluntarios se limita a administración con reautenticación; no existe descarga de datos en el portal del voluntario ni exportación alternativa desde el directorio de coordinación. La conservación provisional aprobada se configura en `config/retention-policy.json` y se publica en el aviso. No ejecuta borrados automáticos: administración debe evaluar retenciones, atender solicitudes y registrar sus actuaciones. La modificación logística general de convocatorias con participantes aún no tiene reconfirmación; se conservan sus restricciones.
+La bandeja de privacidad notifica a todos los administradores activos. La exportación de la base de voluntarios se limita a administración con reautenticación; no existe descarga de datos en el portal del voluntario ni exportación alternativa desde el directorio de coordinación. La conservación provisional aprobada se configura en `config/retention-policy.json` y se publica en el aviso. No ejecuta borrados automáticos: administración debe evaluar retenciones, atender solicitudes y registrar sus actuaciones. La edición logística de convocatorias futuras abiertas conserva funciones e historial, libera cupos y exige reconfirmación mediante transacciones y control de revisión. Las profesiones obligatorias y sus respaldos documentales influyen en la elegibilidad. Véase [edición de convocatorias](EDICION_CONVOCATORIAS.md).
 
 Las revisiones visuales cubren escenarios concretos de escritorio y móvil, no todos los dispositivos ni conformidad WCAG. Una auditoría de dependencias sin avisos no prueba invulnerabilidad ni cumplimiento normativo.
 
 ## Referencias normativas de la evaluación histórica
 
-La [Ley 19.628](https://www.bcn.cl/leychile/Navegar?dt=open&idLey=19628) es referencia para el tratamiento de datos personales. La [Ley 21.719](https://www.bcn.cl/balance-legislativo/detalle/ficha_LEY_21719_2024-12-13) introduce el nuevo marco con entrada en vigor el 1 de diciembre de 2026: la publicación prevista debe evaluar esa transición. La conservación provisional y el canal administrativo están definidos; siguen siendo necesarias la evaluación institucional del tratamiento y su revisión jurídica. No se declara cumplimiento legal.
+La [Ley 19.628](https://www.bcn.cl/leychile/Navegar?dt=open&idLey=19628) es referencia para el tratamiento de datos personales. La [Ley 21.719](https://www.bcn.cl/balance-legislativo/detalle/ficha_LEY_21719_2024-12-13) introduce el nuevo marco con entrada en vigor el 1 de diciembre de 2026: esta referencia histórica no sustituye una revisión institucional de la normativa vigente al recibir el sistema. La conservación provisional y el canal administrativo están definidos; siguen siendo necesarias la evaluación institucional del tratamiento y su revisión jurídica. No se declara cumplimiento legal.
 
 La Ley 21.459 se considera respecto de accesos no autorizados e integridad: los controles técnicos ayudan a prevenir abusos, pero no certifican cumplimiento. La [Ley 21.663](https://www.bcn.cl/leychile/Navegar?idNorma=1202434&idParte=10496176&idVersion=2025-01-01) vincula su aplicación a servicios esenciales y operadores calificados. Tener una web de voluntariado no basta para afirmar que esta fundación está sujeta a todas sus obligaciones; faltan antecedentes de actividades y calificación. Esta es una evaluación técnica preliminar, no un dictamen jurídico.
 
@@ -88,7 +92,7 @@ Resultados finales: 356 pruebas de backend aprobadas sobre PostgreSQL 17 aislado
 
 Auditoría de dependencias: `npm audit --json` no encontró vulnerabilidades conocidas; `pip-audit` tampoco en las 18 dependencias Python del lock base ni en las 19 del conjunto de producción, incluido Gunicorn. Son resultados del catálogo consultado, no una garantía de ausencia de vulnerabilidades nuevas.
 
-`check` y `makemigrations --check --dry-run` pasaron sin cambios de esquema. `check --deploy` se ejecutó con configuración ficticia de producción, sin conectar servicios: no produjo errores y mostró W005/W021 por HSTS de subdominios y preload. Estas opciones se mantienen desactivadas hasta definir dominio, subdominios y HTTPS del hosting; no se activan automáticamente sobre dominios desconocidos. SMTP, antivirus, TLS y almacenamiento del hosting real siguen pendientes de verificación.
+`check` y `makemigrations --check --dry-run` pasaron sin cambios de esquema. `check --deploy` se ejecutó con configuración ficticia de producción, sin conectar servicios: no produjo errores y mostró W005/W021 por HSTS de subdominios y preload. Estas opciones se mantienen desactivadas hasta definir dominio, subdominios y HTTPS del hosting; no se activan automáticamente sobre dominios desconocidos. En esa revisión histórica no se verificaron SMTP, antivirus, TLS ni almacenamiento reales; el preflight posterior del 5 de diciembre sí comprobó estos servicios. Véase el ensayo integral final.
 
 Referencias técnicas: [lista de despliegue de Django](https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/), [OWASP API Security Top 10](https://owasp.org/API-Security/editions/2023/en/0x11-t10/) y [guía de seguridad Django de OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Django_Security_Cheat_Sheet.html).
 

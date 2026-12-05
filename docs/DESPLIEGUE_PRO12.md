@@ -4,7 +4,7 @@ Fundación Apoyo Comunitario
 
 Conectamos personas, multiplicamos la ayuda
 
-Sistema de Gestión de Voluntariados, PRO-12. Versión documental 1.1, 4 de diciembre de 2026.
+Sistema de Gestión de Voluntariados, PRO-12. Versión documental 1.2, 5 de diciembre de 2026.
 
 Guía del equipo técnico para instalar, actualizar, verificar y recuperar la plataforma.
 
@@ -396,7 +396,7 @@ Preflight revisa configuración, CA, base, migraciones, Storage, SMTP y antiviru
 | Matching y mapa | Requisitos y motivos claros; ubicación aproximada autorizada |
 | WhatsApp y cupos | Apertura separada de envío; confirmación de cupo independiente |
 
-Registra resultados y límites. El último ensayo documentado publicó **555bd4f8cda6**, con CI **47456948747**, 392 pruebas backend y 81 frontend, salud HTTPS 200 y sin migraciones pendientes. Commits posteriores no implican que el servidor se haya actualizado.
+El [ensayo integral final](ENSAYO_INTEGRAL_FINAL.md) comprobó la versión publicada **b6d83691ee52**, CI **47468114331**, 404 pruebas backend y 81 frontend. Se verificaron salud HTTPS 200 y migración activities.0012 aplicada, sin pendientes. El circuito de escritura se ensayó en navegador con PostgreSQL aislado; las comprobaciones de producción no alteraron convocatorias. Subir commits no actualiza automáticamente el servidor.
 
 ## Genera un respaldo cifrado externo
 
@@ -442,7 +442,7 @@ La herramienta descifra, verifica hashes y restaura en un clúster PostgreSQL te
 
 ### Evidencia disponible
 
-La copia **20261204T234616Z-54c6dafc** verificó 50 tablas, 3 archivos disponibles, ninguna ausencia inesperada y 2 originales históricos declarados no disponibles. La descarga de Drive coincidió con su hash. Es anterior a las acciones del último ensayo: no acredita que esas acciones posteriores estén respaldadas.
+La copia final **20261205T025910Z-05ffdc0d**, posterior a la publicación, restauró 51 tablas y 3 archivos: ninguna ausencia inesperada y 2 originales históricos declarados no disponibles. La copia cifrada se descargó de Drive y su SHA-256 coincidió. La clave de recuperación se conserva separada y no se subió a Drive. Véase la evidencia del ensayo integral final.
 
 ### Si necesitas recuperar el servicio
 
@@ -513,8 +513,8 @@ Usa estos documentos y archivos del mismo commit que vayas a instalar. Las crede
 - [Nginx del curso](../deploy/nginx-course.conf.example) y [servicio systemd](../deploy/fundacion.service.example).
 - [Política de conservación](../config/retention-policy.json).
 - [Pruebas y límites de seguridad](VALIDACION_SEGURIDAD_PRO12.md).
-- [Ensayo final y acta](CIERRE_WEB.md).
-- [CI de la versión observada en el ensayo](https://github.com/Acastillo1637/fundacion-apoyo-comunitario/actions/runs/47456948747).
+- [Ensayo integral final](ENSAYO_INTEGRAL_FINAL.md).
+- [CI de la versión observada en el ensayo](https://github.com/Acastillo1637/fundacion-apoyo-comunitario/actions/runs/47468114331).
 - [Manual de usuarios](MANUAL_USUARIOS.md).
 
 ### Registro mínimo de cada publicación
@@ -523,7 +523,7 @@ Anota fecha y operador; commit y ejecución de CI; checksum del artefacto; ubica
 
 No rellenes la evidencia con resultados esperados: registra lo observado. No incluyas entorno privado, contraseña de aplicación, claves de Supabase, recovery.key ni enlaces de recuperación.
 
-> Versión documental: Esta edición 1.1 actualiza presentación y procedimientos. La referencia de despliegue observado es el ensayo del 04-12-2026; no afirma que el servidor ya ejecute los commits documentales o de colaboradores posteriores.
+> Versión documental: Edición 1.2, contrastada con el ensayo del 05-12-2026. Versión funcional publicada: b6d83691ee52. La [recepción formal y decisiones pendientes](ACTA_ENTREGA_PRO12.md) se registran por separado; este manual no acredita firmas ni activa tareas automáticas.
 
 ## Anexo: verifica el manifiesto del ZIP
 

@@ -9,7 +9,7 @@ La [matriz de requisitos y duplicación](REVISION_REQUISITOS_PRO12.md) contrasta
 | Entregable vigente | Contenido |
 |---|---|
 | [Manual de usuarios, PDF](entrega/Manual_usuarios_PRO12.pdf) | Edición 1.2, 19 páginas; voluntario, solicitante, secretaría y administrador |
-| [Manual de despliegue, PDF](entrega/Manual_despliegue_PRO12.pdf) y [Word editable](entrega/Manual_despliegue_PRO12.docx) | Edición 1.1, 22 páginas; Debian del curso, Supabase, instalación, actualización, respaldo y recuperación |
+| [Manual de despliegue, PDF](entrega/Manual_despliegue_PRO12.pdf) y [Word editable](entrega/Manual_despliegue_PRO12.docx) | Edición 1.2, 22 páginas; Debian del curso, Supabase, instalación, actualización, respaldo y recuperación |
 | [Informe de ensayo](entrega/Informe_ensayo_final_PRO12.pdf) y [acta final](ENSAYO_INTEGRAL_FINAL.md) | Resultados publicados, cobertura y límites del ensayo, sin presentar acciones simuladas como envíos reales |
 | [Paquete de entrega documental](entrega/Evidencias_entrega_PRO12.zip) | Manuales actuales, informe, acta, capturas originales y manifiesto de integridad |
 | [Configuración](CONFIGURACION.md), [arquitectura](ARQUITECTURA_BD.md) y [plantilla de producción](../.env.example) | Configuración vigente sin valores privados |
@@ -26,6 +26,10 @@ El inventario de duplicados exactos conserva el logo servido por Django y por Vi
 Las capturas y resultados del ensayo conservan sus bytes y fechas. Los conteos de ese ensayo corresponden a su commit, no a la nueva limpieza. El manifiesto del ZIP identifica su contenido actual y los hashes permiten detectar cambios.
 
 La [validación local de esta limpieza](evidencias/validacion-entrega-2026-12-04/resumen.json) registra 392 pruebas backend con nueve omisiones específicas de PostgreSQL, 79 frontend aprobadas y compilación correcta. Después, el [CI 47464906743 de 7d72f44](https://github.com/Acastillo1637/fundacion-apoyo-comunitario/actions/runs/47464906743) aprobó las 392 backend en PostgreSQL sin omisiones, 79 frontend, auditorías y artefacto. [Resultado archivado](evidencias/validacion-entrega-2026-12-04/ci-resultados.json). La publicación real se identifica por separado.
+
+## Acta y recepción
+
+El [acta de entrega](ACTA_ENTREGA_PRO12.md), su [Word editable](entrega/Acta_entrega_PRO12.docx) y su [PDF](entrega/Acta_entrega_PRO12.pdf) distinguen las verificaciones técnicas de las decisiones institucionales P01–P08. Es un borrador sin firmas: no acredita aceptación ni traspaso de credenciales.
 
 ## Qué queda antes de la recepción formal
 

@@ -13,9 +13,9 @@ def main():
              ROOT / 'config/retention-policy.json', ROOT / 'config/shared-database.env.example',
              ROOT / 'deploy/fundacion.service.example', ROOT / 'deploy/nginx-course.conf.example']
     files += [path for path in (ROOT / 'docs').rglob('*')
-              if path.is_file() and path.suffix.lower() in {'.md', '.pdf', '.docx', '.sha256', '.json', '.txt', '.jpg', '.png'}
+              if path.is_file() and not path.name.startswith('~$') and path.suffix.lower() in {'.md', '.pdf', '.docx', '.sha256', '.json', '.txt', '.jpg', '.png'}
               and path != OUTPUT.with_suffix('.zip.sha256')]
-    manifest = {'edition': '1.1', 'scope': 'current_documentation_and_dated_evidence', 'files': []}
+    manifest = {'edition': '1.2', 'scope': 'current_documentation_and_dated_evidence', 'files': []}
     with zipfile.ZipFile(OUTPUT, 'w', compression=zipfile.ZIP_DEFLATED) as archive:
         for path in sorted(set(files)):
             if path.is_symlink() or not path.resolve().is_relative_to(ROOT):
