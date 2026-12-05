@@ -133,6 +133,20 @@ class Eva3ConcurrencyTests(TransactionTestCase):
         self.assertEqual(response.status_code, 409)
         self.assertEqual(Event.objects.filter(creation_key=key).count(), 1)
 
+    def test_previous_release_inserts_can_omit_the_new_columns(self):
+        identifier = uuid4()
+        with connection.cursor() as cursor:
+            cursor.execute('INSERT INTO volunteers_skill (name, description, is_active) VALUES (%s,%s,%s) RETURNING revision',
+                ['EVA3 compatibilidad anterior', '', True])
+            self.assertEqual(cursor.fetchone(), (0,))
+            cursor.execute('INSERT INTO activities_event '
+                '(id, request_id, title, public_description, starts_at, ends_at, address, commune, internal_notes, is_remote, status, revision, created_at) '
+                'VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) RETURNING creation_key, creation_fingerprint',
+                [identifier, self.event.request_id, 'EVA3 código anterior', 'Datos ficticios de compatibilidad',
+                 self.event.starts_at, self.event.ends_at, 'Referencia ficticia', 'Santiago', '', False, 'draft', 0, timezone.now()])
+            self.assertEqual(cursor.fetchone(), (None, ''))
+        self.assertEqual(Event.objects.get(pk=identifier).creation_fingerprint, '')
+
     def test_manual_and_automatic_finalization_create_one_transition(self):
         from .services import finalize_expired_events
         self.event.starts_at = timezone.now() - timedelta(hours=2)
