@@ -1,4 +1,18 @@
 /* Shared spacing for content, without changing the navigation or data flows. */
+.privacy-request-form {
+  max-width: 760px;
+}
+
+.privacy-requests-page .contact-row > .tag + p {
+  margin-top: 12px;
+}
+
+.privacy-requests-page .contact-row > small {
+  display: block;
+  margin-top: 12px;
+  line-height: 1.6;
+}
+
 .panel > h2 + p,
 .panel > .panel-heading + p {
   margin-top: 12px;
