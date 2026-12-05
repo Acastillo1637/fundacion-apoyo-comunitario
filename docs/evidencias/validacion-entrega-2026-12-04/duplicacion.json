@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-04",
+  "source_commit": "5818c9b",
+  "method": "AST: cuerpos idénticos con al menos cuatro instrucciones y ocho líneas; pruebas y migraciones excluidas. No detecta toda similitud.",
+  "python_files": 82,
+  "python_substantial_functions": 95,
+  "python_identical_bodies": [],
+  "identical_files_over_100_bytes": [
+    [
+      "backend/accounts/static/accounts/logo.png",
+      "frontend/public/brand/fundacion-logo.png"
+    ]
+  ],
+  "javascript_files": 39,
+  "javascript_substantial_functions": 75,
+  "javascript_identical_bodies": []
+}

@@ -4,6 +4,8 @@ Las instrucciones para iniciar están en el [README principal](../README.md). Es
 
 ## Guías vigentes
 
+La [revisión de requisitos y duplicación](REVISION_REQUISITOS_PRO12.md) reúne evidencia por módulo, límites funcionales y comprobaciones del acceso público.
+
 | Tema | Guía |
 |---|---|
 | Variables de entorno y plantillas | [Configuración](CONFIGURACION.md) |
