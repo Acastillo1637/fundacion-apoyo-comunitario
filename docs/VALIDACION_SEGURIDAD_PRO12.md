@@ -6,8 +6,8 @@ Esta guía resume el estado comprobado. Los informes de auditoría y cierre cons
 
 | Comprobación | Último resultado registrado |
 |---|---|
-| Backend, PostgreSQL aislado de CI | 386 pruebas aprobadas en el commit `ce02d5c`; incluye permisos, matching, concurrencia e incidencias de originales. |
-| Frontend Node | 80 pruebas aprobadas en el mismo CI. |
+| Backend, PostgreSQL aislado de CI | 391 pruebas aprobadas en el commit `941f523`; incluye permisos, matching, concurrencia e incidencias de originales. |
+| Frontend Node | 81 pruebas aprobadas en el mismo CI. |
 | Compilación y despliegue | Vite, validación de despliegue y paquete de entrega aprobados. |
 | Dependencias | CI no encontró vulnerabilidades conocidas en npm ni pip-audit. No acredita ausencia de fallos nuevos. |
 | Servidor real | Debian, Nginx y Gunicorn instalados. Preflight con servicios: sin errores; avisos W005/W021 por HSTS de subdominios y preload, no habilitados sobre el dominio institucional. |
@@ -15,7 +15,7 @@ Esta guía resume el estado comprobado. Los informes de auditoría y cierre cons
 | Recuperación externa | Respaldo cifrado del 4 de diciembre: restauración aislada de 50 tablas y 3 archivos; 0 ausencias inesperadas y 2 originales declarados no disponibles, con historial conservado. Copia de Drive descargada y hash comprobado. |
 | Navegador público | Acceso, registro, portada y solicitud revisados a 390 px sin desbordamiento horizontal. No representa todos los dispositivos. |
 
-Evidencia base: [CI aprobado de ce02d5c](https://github.com/Acastillo1637/fundacion-apoyo-comunitario/actions/runs/47449838266). Las cifras de las secciones fechadas siguientes son históricas. La corrección posterior del catálogo de comunas de solicitudes incluye pruebas adicionales; su resultado se consulta en el CI del commit correspondiente.
+Evidencia base: [CI aprobado de 941f523](https://github.com/Acastillo1637/fundacion-apoyo-comunitario/actions/runs/47452819184). Las cifras de las secciones fechadas siguientes son históricas. Incluye las regresiones del catálogo de comunas de solicitudes y de finalización automática de actividades.
 
 Para repetir:
 

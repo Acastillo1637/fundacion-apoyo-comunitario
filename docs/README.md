@@ -35,3 +35,7 @@ Las instrucciones para iniciar están en el [README principal](../README.md). Es
 Se consolidaron las dos plantillas de producción en `.env.example`, y las guías de preparación/despliegue en `DESPLIEGUE_PRO12.md`. El estado funcional se resume en el README principal; se retiró su copia en `IMPLEMENTACION.md`.
 
 Las copias exactas que sí requiere la arquitectura se conservan: `__init__.py` de paquetes/migraciones, bases de plantillas que allauth busca por rutas distintas y el logo servido separadamente por Vite y Django. Los locks, migraciones, documentos privados y respaldos no son duplicados eliminables.
+
+## Manual para entregar
+
+[Manual de despliegue y operación en Word](entrega/Manual_despliegue_PRO12.docx) y [copia PDF](entrega/Manual_despliegue_PRO12.pdf), nueve páginas revisadas visualmente. Su fuente vigente es [DESPLIEGUE_PRO12.md](DESPLIEGUE_PRO12.md). Las copias de entrega no contienen credenciales.

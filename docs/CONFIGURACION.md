@@ -54,7 +54,7 @@ El wrapper de producción acepta únicamente nombres admitidos, rechaza duplicad
 ## Herramientas separadas
 
 - `BACKEND_PROXY_TARGET` pertenece al servidor Vite de desarrollo; por defecto apunta a `http://127.0.0.1:8000`. No es una variable de Django ni un secreto para el navegador.
-- `RESTORE_POSTGRES_*` pertenece a la restauración sobre una base **nueva y vacía**. No sustituye `POSTGRES_*` ni debe apuntar al destino activo. Ver [recuperación](DESPLIEGUE_PRO12.md#respaldo-y-recuperación-en-windows).
+- `RESTORE_POSTGRES_*` pertenece a la restauración sobre una base **nueva y vacía**. No sustituye `POSTGRES_*` ni debe apuntar al destino activo. Ver [recuperación](DESPLIEGUE_PRO12.md#7-respaldo-externo-y-recuperación).
 - Los scripts no contratan servicios, inventan credenciales ni envían correos al comprobar configuración. `preflight_production --services` abre las conexiones configuradas, pero no comprueba entrega de correo.
 
 
