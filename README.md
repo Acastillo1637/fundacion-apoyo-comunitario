@@ -99,3 +99,5 @@ El servidor del curso ya sirve React y Django por HTTPS, con Supabase y ClamAV o
 El [índice de documentación](docs/README.md) distingue guías vigentes de registros históricos. Cada tema tiene una guía principal; las evidencias y resultados antiguos se conservan con su contexto, sin presentarlos como estado actual.
 
 Manual de entrega: [Word](docs/entrega/Manual_despliegue_PRO12.docx), [PDF](docs/entrega/Manual_despliegue_PRO12.pdf) y [fuente técnica](docs/DESPLIEGUE_PRO12.md). Incluye instalación, actualización, verificaciones, respaldos, recuperación y pendientes institucionales.
+
+Ensayo final del 04-12-2026: [informe PDF](docs/entrega/Informe_ensayo_final_PRO12.pdf), [evidencias y manual en ZIP](docs/entrega/Evidencias_entrega_PRO12.zip) y [acta con alcance y observaciones](docs/CIERRE_WEB.md). Incluye 18 capturas originales y manifiestos de integridad; no contiene credenciales.

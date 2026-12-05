@@ -6,7 +6,7 @@ Esta guía resume el estado comprobado. Los informes de auditoría y cierre cons
 
 | Comprobación | Último resultado registrado |
 |---|---|
-| Backend, PostgreSQL aislado de CI | 391 pruebas aprobadas en el commit `941f523`; incluye permisos, matching, concurrencia e incidencias de originales. |
+| Backend, PostgreSQL aislado de CI | 392 pruebas aprobadas en el commit `555bd4f`; incluye permisos, matching, concurrencia e incidencias de originales. |
 | Frontend Node | 81 pruebas aprobadas en el mismo CI. |
 | Compilación y despliegue | Vite, validación de despliegue y paquete de entrega aprobados. |
 | Dependencias | CI no encontró vulnerabilidades conocidas en npm ni pip-audit. No acredita ausencia de fallos nuevos. |
@@ -15,7 +15,7 @@ Esta guía resume el estado comprobado. Los informes de auditoría y cierre cons
 | Recuperación externa | Respaldo cifrado del 4 de diciembre: restauración aislada de 50 tablas y 3 archivos; 0 ausencias inesperadas y 2 originales declarados no disponibles, con historial conservado. Copia de Drive descargada y hash comprobado. |
 | Navegador público | Acceso, registro, portada y solicitud revisados a 390 px sin desbordamiento horizontal. No representa todos los dispositivos. |
 
-Evidencia base: [CI aprobado de 941f523](https://github.com/Acastillo1637/fundacion-apoyo-comunitario/actions/runs/47452819184). Las cifras de las secciones fechadas siguientes son históricas. Incluye las regresiones del catálogo de comunas de solicitudes y de finalización automática de actividades.
+Evidencia base: [CI aprobado de 555bd4f](https://github.com/Acastillo1637/fundacion-apoyo-comunitario/actions/runs/47456948747). Las cifras de las secciones fechadas siguientes son históricas. Incluye las regresiones del catálogo de comunas de solicitudes y de finalización automática de actividades.
 
 Para repetir:
 
@@ -109,3 +109,5 @@ Pruebas ejecutadas: suite de 372 pruebas backend aprobada en PostgreSQL local ai
 - Los proveedores de correo, geocodificación y mapas tienen disponibilidad y límites propios. Las pruebas no constituyen pentest externo, certificación de accesibilidad ni dictamen legal.
 
 La integración de Almendra incorpora la finalización automática de convocatorias abiertas cuyo término ya pasó. Se ejecuta al consultar el listado autorizado de actividades, no mediante una tarea programada. Registra transición y auditoría como sistema, incrementa revisión y no duplica trazas al repetir la consulta. No modifica borradores, canceladas ni actividades futuras. La migración `activities.0011` permite autor nulo para esta actuación automática.
+
+Ensayo final del 4 de diciembre: recorridos publicados de los cuatro perfiles, mapas con y sin filtro, controles HTTP y revisión móvil; evidencia y límites en [el acta de cierre](CIERRE_WEB.md). Se corrigió la identificación de actores automáticos sin alterar su historial.

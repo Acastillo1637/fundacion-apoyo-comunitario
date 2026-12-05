@@ -27,7 +27,7 @@ Las instrucciones para iniciar están en el [README principal](../README.md). Es
 ## Registros históricos y evidencias
 
 - [Auditoría inicial PRO-12](AUDITORIA_PRO12.md): diagnóstico y decisiones de esa etapa.
-- [Cierre de revisión web del 21-11-2026](CIERRE_WEB.md): cambios del commit `4499c75` y capturas de pruebas locales.
+- [Ensayo final y cierre web](CIERRE_WEB.md): evidencia del 04-12-2026 y registro histórico de la revisión del 21-11-2026.
 - Las imágenes de `evidencias/` muestran datos ficticios. Una revisión visual puntual no acredita todos los dispositivos ni una evaluación WCAG completa.
 
 ## Criterio de limpieza
@@ -39,3 +39,5 @@ Las copias exactas que sí requiere la arquitectura se conservan: `__init__.py` 
 ## Manual para entregar
 
 [Manual de despliegue y operación en Word](entrega/Manual_despliegue_PRO12.docx) y [copia PDF](entrega/Manual_despliegue_PRO12.pdf), nueve páginas revisadas visualmente. Su fuente vigente es [DESPLIEGUE_PRO12.md](DESPLIEGUE_PRO12.md). Las copias de entrega no contienen credenciales.
+
+La entrega de aceptación incluye [informe del ensayo](entrega/Informe_ensayo_final_PRO12.pdf), [paquete de evidencias](entrega/Evidencias_entrega_PRO12.zip) y [manifiesto de capturas](evidencias/ensayo-final-2026-12-04/manifest.json).

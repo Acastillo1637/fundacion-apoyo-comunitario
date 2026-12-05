@@ -1,3 +1,69 @@
+# Ensayo final de entrega — 4 de diciembre de 2026
+
+Sitio: https://apoyo-comunitario.alumnos.itlopez.com. Resultado: recorrido satisfactorio de los cuatro perfiles, matching y controles comprobados, con las observaciones de alcance e incidencia de ensayo indicadas aquí. No es un pentest externo ni una certificación normativa.
+
+Código funcional final instalado: `555bd4f8cda6`. [CI 47456948747](https://github.com/Acastillo1637/fundacion-apoyo-comunitario/actions/runs/47456948747): 392 pruebas backend PostgreSQL, 81 frontend, compilación, auditorías y paquete aprobados. Los últimos cambios documentales pueden tener otro commit sin cambiar la versión funcional publicada.
+
+## Alcance y resultados observados
+
+| Comprobación | Resultado y evidencia |
+|---|---|
+| Portada y acceso | Identidad y navegación publicadas, capturas 01 y 02. |
+| Voluntario | Inicio y cierre de sesión; panel propio y convocatoria con postulación disponible, 03 y 04. No se postuló desde esta sesión. |
+| Solicitante | Panel de entidad y tres solicitudes propias aprobadas; seguimiento y actividades relacionadas consultados, 05. |
+| Secretaría | Panel con convocatoria vigente, cupos y acceso a matching, 06. |
+| Matching y mapa | 18 candidatos elegibles; al retirar filtro, 23 perfiles en el conjunto y marcadores conservados, 07 y 08. Un perfil sin ubicación se informa sin inventar coordenadas; el mapa muestra la página actual. |
+| Ranking | Puntuación, afinidad y distancia expresamente en línea recta; vista previa personalizada para Camila, 09. No se interpretan como probabilidad o ruta. |
+| Contacto manual | Reapertura y Confirmar envío habilitados al recargar antes de la incidencia de ensayo; se presenta confirmación explícita. Corrección posterior documentada en 10. |
+| Administración | Panel propio, pesos 60/15/25 y suma 100; búsqueda de usuario ficticio por correo, 11–13. No se cambiaron roles, pesos ni se descargó la base. |
+| Registro | Celular y comuna obligatorios; escribir ren sugiere Renca y otras coincidencias del catálogo. Vista móvil comprobada a 390 × 844, documento de 375 px sin desbordamiento, 14 y 15. No se creó una cuenta en producción. |
+| Seguridad HTTP | Salud y sesión pública 200; usuarios/documentos anónimos 403; ingreso POST sin token CSRF 403. /.env cerró la conexión sin entregar contenido, no devolvió 403. API con no-store, 16 y seguridad-http.json. |
+| Auditoría corregida | Acciones automáticas identificadas como Sistema, con descripciones comprensibles, 17. |
+| Publicación final | 390 archivos de manifiesto verificados, sin migraciones pendientes; preflight sin errores y salud HTTPS 200, 18 y despliegue.json. |
+
+Las capturas originales y sus huellas están en [el manifiesto](evidencias/ensayo-final-2026-12-04/manifest.json). Se conservan 18 JPEG originales sin rediseñar ni recrear pantallas. Contienen cuentas ficticias del proyecto; no incluyen contraseñas, tokens, teléfonos ni domicilios particulares. Los mapas son referencias aproximadas, no direcciones privadas.
+
+## Pruebas automáticas complementarias
+
+Se repitieron doce pruebas enfocadas de workspaces y del circuito integral de API sobre una base SQLite temporal: [salida de ejecución](evidencias/ensayo-final-2026-12-04/pruebas-api.txt). El circuito cubre registro, acceso, habilidades, disponibilidad, ubicación, carga y revisión documental, creación de actividad, matching, preparación de enlace WhatsApp, confirmación manual, aceptación, cupo, cancelación y reemplazo. Utiliza datos ficticios, correo en memoria y análisis documental sustituido de forma controlada en pruebas. No acredita un envío externo ni un análisis ClamAV real de esos archivos.
+
+CI ejecutó la suite completa en PostgreSQL aislado, incluidas las pruebas concurrentes. El [resumen de CI](evidencias/ensayo-final-2026-12-04/ci-resultados.json) conserva los conteos y resultados de auditoría por trabajo; un booleano de npm en el trabajo backend, o de pip en frontend, no corresponde a una auditoría ejecutada allí.
+
+Las solicitudes HTTP se comprobaron desde el servidor contra su dominio HTTPS, sin sesión. No constituyen un escaneo externo independiente. La primera ejecución se interrumpió por el cierre de conexión de /.env; la repetición registró ese rechazo explícitamente y completó las siete comprobaciones.
+
+## Hallazgo corregido e incidencia del ensayo
+
+El dashboard identificaba como Portal público cualquier acción sin usuario, incluidas finalizaciones automáticas y mantenimiento documental. Se corrigió la presentación: los dos eventos anónimos de solicitudes conservan Portal público; el resto sin actor se muestra como Sistema y los eventos autenticados conservan su responsable. Se añadió regresión de API, se ejecutó CI y se publicó el paquete aprobado. No se editaron registros históricos para cambiar su autor.
+
+Durante la interacción con Confirmar envío se registró una confirmación manual en el contacto ficticio de Camila Ignacia Rojas Fuentes, sin haber enviado WhatsApp. Se canceló el seguimiento con una nota explícita de ensayo que aclara que no acredita envío real. El historial conserva tanto la confirmación como la corrección; la participación asociada quedó cancelada y no se asignó un cupo confirmado. Captura 10. No se borró auditoría ni se afirmó entrega o lectura. Las demás comprobaciones de gestión fueron consultas, navegación y sesiones.
+
+## Límites y guion de exposición
+
+No se enviaron mensajes reales ni se cambiaron contraseñas durante este ensayo. La recuperación Gmail había sido comprobada previamente por el titular, con recepción y cambio satisfactorios el 4 de diciembre; no se repitió aquí. El respaldo cifrado y la restauración de 50 tablas y tres archivos son evidencias previas del mismo día, anteriores a este ensayo: dos originales históricos siguen declarados no disponibles. No se presenta ese respaldo anterior como una copia de las nuevas acciones de ensayo.
+
+El preflight final conserva W005/W021 por HSTS de subdominios/preload del dominio institucional. No se rebajó TLS, CSRF ni el bloqueo de antivirus. La revisión visual cubre escenarios concretos; no todos los dispositivos, todos los botones destructivos ni conformidad WCAG.
+
+Para exponer sin alterar datos:
+
+1. Mostrar portada, registro con celular y comunas obligatorios y acceso del voluntario.
+2. Mostrar panel y oportunidades; explicar que postular no confirma cupo.
+3. Entrar como solicitante y revisar únicamente sus solicitudes.
+4. Entrar como secretaría, seleccionar una convocatoria vigente y ejecutar matching.
+5. Comparar filtro de elegibles y mapa; explicar puntuación y distancia en línea recta.
+6. Mostrar vista previa y seguimiento WhatsApp. No confirmar un envío que no se realizó; usar pruebas aisladas para representar aceptación, cupos y reemplazos.
+7. Entrar como administrador y mostrar pesos, búsqueda de usuarios y auditoría; cerrar sesión.
+8. Presentar informe, CI, manual de despliegue y evidencia del respaldo con sus limitaciones.
+
+La convocatoria utilizada fue El encuentro Maipú, del 5 de diciembre de 2026. Si la exposición es posterior, seleccionar o crear desde la web una actividad futura autorizada; no cambiar fechas históricas con participantes para aparentar vigencia. Los accesos se entregan por canal privado, fuera del paquete de evidencias.
+
+## Archivos para entregar
+
+- [Informe PDF](entrega/Informe_ensayo_final_PRO12.pdf).
+- [Paquete de evidencias y manual](entrega/Evidencias_entrega_PRO12.zip).
+- [Manual de despliegue](DESPLIEGUE_PRO12.md).
+
+---
+
 > Registro histórico del cierre del commit `4499c75`. Las cifras corresponden a esa ejecución; consultar [validación vigente](VALIDACION_SEGURIDAD_PRO12.md) para el estado posterior.
 
 # Cierre de revisión web — 21-11-2026

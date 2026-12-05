@@ -1,0 +1,119 @@
+{
+  "project": "Fundación Apoyo Comunitario PRO-12",
+  "date_local": "2026-12-04",
+  "timezone": "America/Santiago",
+  "installed_commit": "555bd4f8cda60c09fe0cc86cb531d13d926b9350",
+  "ci_run": 47456948747,
+  "files": [
+    {
+      "path": "01-portada.jpg",
+      "bytes": 75206,
+      "sha256": "ebf07fe059019a67792c3e44af4ece6d1ba0007cc1961f392b5f1b169affcbab"
+    },
+    {
+      "path": "02-acceso.jpg",
+      "bytes": 65476,
+      "sha256": "eaf6b54542413124518138033edbe01eb44f9f4a0817f218dc1f0dc832ffa94d"
+    },
+    {
+      "path": "03-panel-voluntario.jpg",
+      "bytes": 76160,
+      "sha256": "3b24a28cd86c41b88fd387db92b02553253e5e1f0b69bff54d1620e79253235b"
+    },
+    {
+      "path": "04-oportunidades-voluntario.jpg",
+      "bytes": 58046,
+      "sha256": "8046b6856fc442c87337d1920f7d172ef5da87ee9a0f82ef21d7c9c847faef15"
+    },
+    {
+      "path": "05-panel-solicitante.jpg",
+      "bytes": 54586,
+      "sha256": "14d8c9010f2e85dde096efb9c545fe9ce0303bb413ec83888f781c4be666b9eb"
+    },
+    {
+      "path": "06-panel-secretaria.jpg",
+      "bytes": 76655,
+      "sha256": "9c90903e42a79639c78c20b4fb511d42303ae446fc141d3f70c598fa1e212979"
+    },
+    {
+      "path": "07-mapa-elegibles.jpg",
+      "bytes": 109415,
+      "sha256": "90f0f7a5367d1a7ee3d897f8a0f80fb73b8b451b17f2c731b704a9617abfd30f"
+    },
+    {
+      "path": "08-mapa-todos.jpg",
+      "bytes": 109214,
+      "sha256": "92f6b8826f1c906bbe10a6de48449fa73ced80121b9583c43e07888eef556268"
+    },
+    {
+      "path": "09-ranking-whatsapp-pendiente.jpg",
+      "bytes": 95980,
+      "sha256": "2f74918d57088e733b70217e1093781edd91c8414db484f7a2e3b235caf34c81"
+    },
+    {
+      "path": "10-contacto-ensayo-corregido.jpg",
+      "bytes": 82247,
+      "sha256": "b1029fc52d9ed46700612238d6a9633346c82610e8ae0c3f5d3599ec7dd194a5"
+    },
+    {
+      "path": "11-panel-administrador.jpg",
+      "bytes": 82033,
+      "sha256": "8c12f09f327d55aeb5ebab1ab156de583e6f46000af27588d0df14b04d51c6ab"
+    },
+    {
+      "path": "12-pesos-matching.jpg",
+      "bytes": 83891,
+      "sha256": "4e25e0ff55007f8a50ee39deab911749d16ddf515f0f0d70d85944d36fcf1713"
+    },
+    {
+      "path": "13-administracion-filtro.jpg",
+      "bytes": 67481,
+      "sha256": "f5e2a4c6f66dc64cf550e193602968787f59dd6b3d7f6fc8ffb3c72c25c03453"
+    },
+    {
+      "path": "14-registro-movil.jpg",
+      "bytes": 33846,
+      "sha256": "c7f0da598f6e9424447cfb54c68fd87fd644b3cd72af397fd81c2532cab4e2f2"
+    },
+    {
+      "path": "15-registro-campos-movil.jpg",
+      "bytes": 25851,
+      "sha256": "bdce9d74c26a545c1c374b576af991b0e090c6332d654a755cd55c8774118cb8"
+    },
+    {
+      "path": "16-seguridad-http.jpg",
+      "bytes": 35893,
+      "sha256": "a7ae8a70d6c2d4f6ce7311c214593f5c5149cea577707fa9dc79103a83bbec13"
+    },
+    {
+      "path": "17-auditoria-sistema-corregida.jpg",
+      "bytes": 78305,
+      "sha256": "4e3f71029ab39e332a77bcf61c12fa3e0fbc43c02bfed3d273caa5d7aaaf7579"
+    },
+    {
+      "path": "18-despliegue-verificado.jpg",
+      "bytes": 75069,
+      "sha256": "c2217c103cf88c695714e227ea2535d89b9e9b269939109a1a29acbf79d1c26c"
+    },
+    {
+      "path": "ci-resultados.json",
+      "bytes": 558,
+      "sha256": "ba9cd4f97eec0ba5830b4bddde3339b116d8147f893d76b251d5493788baeffd"
+    },
+    {
+      "path": "despliegue.json",
+      "bytes": 418,
+      "sha256": "e012c95d0b1b2ebaa552252ef257a91371ec168d073722139a9e5503f9fb99b2"
+    },
+    {
+      "path": "pruebas-api.txt",
+      "bytes": 1087,
+      "sha256": "fbd87f01a797fde825a32c4bbde20cf3470ffa6fc47420d5db1c59940863ba7f"
+    },
+    {
+      "path": "seguridad-http.json",
+      "bytes": 891,
+      "sha256": "821b8133ef9bec829f2424778fbd01b2e245601fdeaf6bd6af7d231847d435bd"
+    }
+  ]
+}
