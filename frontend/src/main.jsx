@@ -8,5 +8,6 @@ import './activities/styles.css';
 import './design/stitch.css';
 import './design/pro12.css';
 import './accounts/security.css';
+import './design/layout.css';
 
 createRoot(document.getElementById('root')).render(<React.StrictMode><BrowserRouter><App/></BrowserRouter></React.StrictMode>);

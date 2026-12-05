@@ -1,0 +1,175 @@
+/* Shared spacing for content, without changing the navigation or data flows. */
+.panel > h2 + p,
+.panel > .panel-heading + p {
+  margin-top: 12px;
+}
+
+.panel-heading {
+  flex-wrap: wrap;
+  row-gap: 16px;
+}
+
+.panel-heading > h2,
+.section-heading-inline > div {
+  min-width: 0;
+}
+
+.panel-heading > .actions {
+  margin-top: 0;
+}
+
+.panel-heading > h2 {
+  flex: 1 1 220px;
+}
+
+.panel > .panel-heading + :is(.empty-state, .table-scroll, .skill-chips),
+.panel > article.panel:first-of-type {
+  margin-top: 20px;
+}
+
+.panel > article.panel + article.panel {
+  margin-top: 16px;
+}
+
+article.panel > :is(.pill, .tag) + h3 {
+  margin-top: 16px;
+}
+
+.panel > article.panel > strong + p {
+  margin-top: 10px;
+}
+
+.field {
+  min-width: 0;
+  line-height: 1.5;
+}
+
+.form-row {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  row-gap: 16px;
+  margin-block: 18px;
+}
+
+.form-row > .field {
+  margin-block: 0;
+}
+
+.list-filters .form-row {
+  margin-block: 0;
+}
+
+.location-picker .form-row > .button.small {
+  margin-bottom: 0;
+}
+
+.actions,
+.form-actions {
+  row-gap: 12px;
+  flex-wrap: wrap;
+}
+
+.button {
+  max-width: 100%;
+  white-space: normal;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.button > svg {
+  flex-shrink: 0;
+}
+
+.section-heading-inline {
+  flex-wrap: wrap;
+}
+
+/* Text-only notices need a vertical reading order; icon notices keep their row. */
+.notice:not(:has(> svg)) {
+  display: block;
+}
+
+.notice > div {
+  min-width: 0;
+}
+
+.notice > h3 {
+  margin: 0 0 12px;
+}
+
+.notice p + p {
+  margin-top: 12px;
+}
+
+.matching-weight-grid {
+  align-items: end;
+  gap: 20px;
+  margin: 24px 0;
+}
+
+.matching-weight-grid .field {
+  margin: 0;
+}
+
+.directory-toolbar,
+.event-command,
+.candidate-heading {
+  flex-wrap: wrap;
+}
+
+.directory-page .directory-toolbar {
+  margin-bottom: 24px;
+}
+
+.directory-detail .identity-row > div,
+.candidate-heading > div,
+.document-queue-item > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.coordination-page .section-heading-inline {
+  margin-bottom: 20px;
+}
+
+.stitch-help-grid > .help-card {
+  min-width: 0;
+}
+
+@media (max-width: 1000px) {
+  .coordination-page .event-selector-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .form-row,
+  .stitch-auth .form-row,
+  .coordination-page .event-selector-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .panel-heading {
+    align-items: flex-start;
+  }
+
+  .panel-heading > h2 {
+    flex-basis: 100%;
+  }
+
+  .panel-heading > .actions {
+    width: 100%;
+  }
+
+  .panel-heading > .actions > .button {
+    flex: 1 1 150px;
+  }
+
+  .matching-weight-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .workspace-user strong {
+    max-width: 150px;
+    overflow-wrap: anywhere;
+  }
+}
