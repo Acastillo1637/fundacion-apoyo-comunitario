@@ -21,7 +21,7 @@ from accounts.views import limited
 from volunteers.models import DocumentType, Skill
 from .models import Event, EventChange, ServiceRequest
 from .serializers import EditEventSerializer, EventSerializer, PublishedEventSerializer, RequestSerializer, TransitionSerializer
-from .services import create_event, edit_event, event_data, request_data, require_operator, send_verification, transition_event, transition_request, update_published_event
+from .services import create_event, edit_event, event_data, request_data, require_operator, send_verification, transition_event, transition_request, update_published_event, finalize_expired_events
 
 
 def pagination(request, queryset):
@@ -179,6 +179,7 @@ def event_create(request, request_id):
 @api_view(['GET'])
 def events(request):
     require_operator(request)
+    finalize_expired_events()
     if request.query_params.get('compact') == '1':
         from django.db.models import OuterRef, Subquery, Sum
         from .models import EventPosition

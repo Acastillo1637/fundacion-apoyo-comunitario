@@ -107,7 +107,7 @@ class EventPosition(models.Model):
 
 class EventTransition(models.Model):
     event = models.ForeignKey(Event, on_delete=models.PROTECT, related_name='transitions')
-    actor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    actor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, null=True, blank=True)
     from_status = models.CharField(max_length=20)
     to_status = models.CharField(max_length=20)
     reason = models.CharField(max_length=1000, blank=True)

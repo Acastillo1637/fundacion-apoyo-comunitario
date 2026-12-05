@@ -222,3 +222,30 @@ def transition_event(request, event_id, data):
             Notification.objects.create(user_id=participation.profile.user_id, target='participations', message=f'Actividad cancelada: {item.title}.')
         item.participations.filter(status__in=['applied', 'invited', 'confirmed', 'waitlisted']).update(status='cancelled', revision=models.F('revision') + 1)
     return item
+
+
+@transaction.atomic
+def finalize_expired_events():
+    expired_events = Event.objects.select_for_update().filter(
+        status=Event.Status.OPEN,
+        ends_at__lte=timezone.now()
+    ).order_by('pk')
+
+    for item in expired_events:
+        EventTransition.objects.create(
+            event=item,
+            actor=None,
+            from_status=item.status,
+            to_status=Event.Status.FINISHED,
+            reason='Finalización automática por término de la actividad.'
+        )
+
+        item.status = Event.Status.FINISHED
+        item.revision += 1
+        item.save(update_fields=['status', 'revision'])
+
+        AuditEvent.objects.create(
+            actor=None,
+            action='event.finished.automatic',
+            resource=f'event:{item.pk}'
+        )
