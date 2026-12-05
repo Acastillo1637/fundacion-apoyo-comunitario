@@ -9,6 +9,6 @@ export default function ListFilters({ value, states, onApply, busy = false }) {
       <label className="field">Buscar por nombre, entidad o comuna<input type="search" maxLength={120} value={draft.q} onChange={e => setDraft({...draft,q:e.target.value})}/></label>
       <label className="field">Estado<select value={draft.status} onChange={e => setDraft({...draft,status:e.target.value})}><option value="">Todos los estados</option>{Object.entries(states).map(([id,label]) => <option key={id} value={id}>{label}</option>)}</select></label>
       <label className="field">Fecha<select value={draft.period} onChange={e => setDraft({...draft,period:e.target.value})}><option value="">Todas las fechas</option><option value="upcoming">Próximas</option><option value="past">Finalizadas por horario</option></select></label>
-    </div><div className="actions"><button className="button secondary" type="submit">Buscar</button><button className="text-button" type="button" onClick={() => { setDraft(emptyFilters); onApply(emptyFilters); }}>Limpiar filtros</button></div></fieldset>
+    </div><div className="actions"><button className="button primary" type="submit">Buscar</button><button className="text-button" type="button" onClick={() => { setDraft(emptyFilters); onApply(emptyFilters); }}>Limpiar filtros</button></div></fieldset>
   </form>;
 }
