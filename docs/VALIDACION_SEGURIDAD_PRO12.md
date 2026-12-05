@@ -6,14 +6,14 @@ Esta guía resume el estado comprobado. Los informes de auditoría y cierre cons
 
 La revisión local pasó 392 pruebas backend con SQLite, con nueve omisiones que requieren PostgreSQL, y 79 pruebas frontend sin fallos ni omisiones. Vite compiló correctamente. Se retiraron dos pruebas frontend de la configuración de hosting eliminada; no son fallos ni funcionalidades retiradas. Las pruebas backend conservan cobertura de pool acotado, destino admitido y bloqueo documental sin antivirus. [Resumen y salidas](evidencias/validacion-entrega-2026-12-04/resumen.json).
 
-Estos resultados no sustituyen el CI completo en PostgreSQL ni prueban que el servidor ya tenga la versión limpiada. Las comprobaciones publicadas del ensayo y sus conteos se conservan en la tabla siguiente, vinculados a su commit.
+El [CI completo 47464906743](https://github.com/Acastillo1637/fundacion-apoyo-comunitario/actions/runs/47464906743) aprobó el código de limpieza `7d72f44`: 392 pruebas backend en PostgreSQL sin omisiones, 79 frontend, compilación, auditorías, comprobaciones de servidor y paquete. El [resultado guardado](evidencias/validacion-entrega-2026-12-04/ci-resultados.json) identifica commit y trabajos. No acredita que el servidor ya ejecute esa versión.
 
 ## Comprobaciones reproducibles
 
 | Comprobación | Último resultado registrado |
 |---|---|
-| Backend, PostgreSQL aislado de CI | 392 pruebas aprobadas en el commit `555bd4f`; incluye permisos, matching, concurrencia e incidencias de originales. |
-| Frontend Node | 81 pruebas aprobadas en el mismo CI. |
+| Backend, PostgreSQL aislado de CI | 392 pruebas aprobadas sin omisiones en `7d72f44`; incluye permisos, matching, concurrencia e incidencias de originales. |
+| Frontend Node | 79 pruebas aprobadas en el mismo CI, tras retirar dos pruebas de configuración obsoleta. |
 | Compilación y despliegue | Vite, validación de despliegue y paquete de entrega aprobados. |
 | Dependencias | CI no encontró vulnerabilidades conocidas en npm ni pip-audit. No acredita ausencia de fallos nuevos. |
 | Servidor real | Debian, Nginx y Gunicorn instalados. Preflight con servicios: sin errores; avisos W005/W021 por HSTS de subdominios y preload, no habilitados sobre el dominio institucional. |
@@ -21,7 +21,7 @@ Estos resultados no sustituyen el CI completo en PostgreSQL ni prueban que el se
 | Recuperación externa | Respaldo cifrado del 4 de diciembre: restauración aislada de 50 tablas y 3 archivos; 0 ausencias inesperadas y 2 originales declarados no disponibles, con historial conservado. Copia de Drive descargada y hash comprobado. |
 | Navegador público | Acceso, registro, portada y solicitud revisados a 390 px sin desbordamiento horizontal. No representa todos los dispositivos. |
 
-Evidencia base: [CI aprobado de 555bd4f](https://github.com/Acastillo1637/fundacion-apoyo-comunitario/actions/runs/47456948747). Las cifras de las secciones fechadas siguientes son históricas. Incluye las regresiones del catálogo de comunas de solicitudes y de finalización automática de actividades.
+La evidencia del servidor sigue asociada al [ensayo publicado de 555bd4f](https://github.com/Acastillo1637/fundacion-apoyo-comunitario/actions/runs/47456948747), que aprobó 392 pruebas backend y 81 frontend en esa fecha. No se reescriben sus conteos para hacerlos coincidir con la limpieza posterior. Las cifras de las secciones fechadas siguientes son históricas.
 
 Para repetir:
 

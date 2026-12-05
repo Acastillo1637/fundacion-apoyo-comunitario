@@ -23,7 +23,7 @@ El inventario de duplicados exactos conserva el logo servido por Django y por Vi
 
 Las capturas y resultados del ensayo conservan sus bytes y fechas. Los conteos de ese ensayo corresponden a su commit, no a la nueva limpieza. El manifiesto del ZIP identifica su contenido actual y los hashes permiten detectar cambios.
 
-La [validación local de esta limpieza](evidencias/validacion-entrega-2026-12-04/resumen.json) registra 392 pruebas backend con nueve omisiones específicas de PostgreSQL, 79 frontend aprobadas y compilación correcta. El CI y la publicación real se identifican por separado.
+La [validación local de esta limpieza](evidencias/validacion-entrega-2026-12-04/resumen.json) registra 392 pruebas backend con nueve omisiones específicas de PostgreSQL, 79 frontend aprobadas y compilación correcta. Después, el [CI 47464906743 de 7d72f44](https://github.com/Acastillo1637/fundacion-apoyo-comunitario/actions/runs/47464906743) aprobó las 392 backend en PostgreSQL sin omisiones, 79 frontend, auditorías y artefacto. [Resultado archivado](evidencias/validacion-entrega-2026-12-04/ci-resultados.json). La publicación real se identifica por separado.
 
 ## Qué queda antes de la recepción formal
 

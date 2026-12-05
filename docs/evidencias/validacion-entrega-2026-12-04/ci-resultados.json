@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-04",
+  "commit": "7d72f44204a8f43adff3982a9033bf0d86198bbb",
+  "run_id": 47464906743,
+  "url": "https://github.com/Acastillo1637/fundacion-apoyo-comunitario/actions/runs/47464906743",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "name": "deployment",
+      "conclusion": "success"
+    },
+    {
+      "name": "backend",
+      "conclusion": "success",
+      "tests": 392,
+      "database": "isolated_postgresql",
+      "skipped": 0
+    },
+    {
+      "name": "frontend",
+      "conclusion": "success",
+      "tests": 79
+    },
+    {
+      "name": "Paquete de entrega validado",
+      "conclusion": "success"
+    }
+  ],
+  "scope": "CI sobre PostgreSQL aislado; no acredita publicación del servidor"
+}
