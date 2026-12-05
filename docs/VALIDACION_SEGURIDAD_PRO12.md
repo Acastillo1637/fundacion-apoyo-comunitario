@@ -6,17 +6,16 @@ Esta guía resume el estado comprobado. Los informes de auditoría y cierre cons
 
 | Comprobación | Último resultado registrado |
 |---|---|
-| Backend, PostgreSQL 17 local aislado | 346 pruebas satisfactorias en PostgreSQL aislado; incluye concurrencia, permisos, matching y nuevas reglas de formación y resguardo. Comprobaciones adicionales del archivo DEMO y la validación de comunas pasaron por separado. |
-| Frontend Node | 65 pruebas satisfactorias: comunas, registro con celular chileno obligatorio, autorización de WhatsApp, descripción de oficio y confirmación manual de envío. |
-| Compilación Vite | Correcta; mapas cargados por separado. |
-| Django y modelos | Check sin problemas; sin migraciones faltantes. |
-| Documentación y configuración | 21 Markdown sin enlaces locales rotos; plantillas comprobadas contra los nombres admitidos por sus lectores. |
-| Dependencias | Auditorías sin vulnerabilidades conocidas en la entrega anterior; no equivalen a ausencia de fallos. CI vuelve a consultarlas en cada ejecución. |
-| Nginx | Plantilla comprobada en Linux, con certificados ficticios, logs y puertos temporales. No instalada en un hosting real. |
-| Paquete de instalación | 344 archivos y hashes verificados en el paquete del commit `f7aa5c9`; secretos configurados ausentes. Un paquete nuevo lleva su propio manifiesto. |
-| Recuperación | Prueba histórica: 49 tablas y un archivo ficticio idénticos tras restaurar en destino vacío; se rechazó un destino poblado. |
+| Backend, PostgreSQL aislado de CI | 386 pruebas aprobadas en el commit `ce02d5c`; incluye permisos, matching, concurrencia e incidencias de originales. |
+| Frontend Node | 80 pruebas aprobadas en el mismo CI. |
+| Compilación y despliegue | Vite, validación de despliegue y paquete de entrega aprobados. |
+| Dependencias | CI no encontró vulnerabilidades conocidas en npm ni pip-audit. No acredita ausencia de fallos nuevos. |
+| Servidor real | Debian, Nginx y Gunicorn instalados. Preflight con servicios: sin errores; avisos W005/W021 por HSTS de subdominios y preload, no habilitados sobre el dominio institucional. |
+| Servicios | PostgreSQL con `verify-full` y CA de Supabase; Storage privado; ClamAV y SMTP comprobados. El usuario recibió recuperación y cambió su contraseña. |
+| Recuperación externa | Respaldo cifrado del 4 de diciembre: restauración aislada de 50 tablas y 3 archivos; 0 ausencias inesperadas y 2 originales declarados no disponibles, con historial conservado. Copia de Drive descargada y hash comprobado. |
+| Navegador público | Acceso, registro, portada y solicitud revisados a 390 px sin desbordamiento horizontal. No representa todos los dispositivos. |
 
-La [validación de la preparación para hosting](https://github.com/Acastillo1637/fundacion-apoyo-comunitario/actions/runs/44869055115) aprobó backend, frontend y despliegue. La evidencia de navegador se encuentra en el [cierre web](CIERRE_WEB.md) y [seguridad de cuenta](NAVEGACION_SEGURIDAD.md).
+Evidencia base: [CI aprobado de ce02d5c](https://github.com/Acastillo1637/fundacion-apoyo-comunitario/actions/runs/47449838266). Las cifras de las secciones fechadas siguientes son históricas. La corrección posterior del catálogo de comunas de solicitudes incluye pruebas adicionales; su resultado se consulta en el CI del commit correspondiente.
 
 Para repetir:
 
@@ -40,21 +39,21 @@ El script backend usa SQLite: omite pruebas que requieren PostgreSQL. La suite c
 - Geocodificación domiciliaria con consentimiento y Geoapify en el backend, referencia redondeada y domicilio completo no persistido. Nominatim público permanece separado y no admite domicilios.
 - WhatsApp: enlaces oficiales y seguimiento manual; intento, envío confirmado manualmente y respuesta son eventos distintos. Pruebas sin enviar mensajes reales.
 - SQL mediante ORM o parámetros; React escapa textos y Leaflet usa `textContent`. No se realizó pentest externo completo ni certificación OWASP.
-- Despliegue: DEBUG desactivado, HTTPS/cookies seguras, TLS PostgreSQL, entorno privado y chequeos de correo/directorios/antivirus. La configuración y los secretos reales siguen pendientes del hosting.
+- Despliegue: DEBUG desactivado, HTTPS/cookies seguras, TLS PostgreSQL, entorno privado y chequeos de correo/directorios/antivirus. La configuración real está instalada en el servidor del curso; los secretos permanecen fuera de Git.
 
 El flujo integral de `test_pro12_flow.py` es una prueba de API, no una automatización completa de navegador: registro, perfil, documentos/revisión, actividad, matching, datos de mapa, WhatsApp, aceptación manual, confirmación, cancelación y reemplazo con trazabilidad. Las pruebas de geocodificación usan datos ficticios; la conexión real de Geoapify se comprobó con un lugar público, sin domicilios privados.
 
 ## Límites reales
 
-Faltan hosting, SMTP con entrega comprobada, certificado/dominio, antivirus de producción, almacenamiento privado compartido y operación de copias externas. Los tests y comprobaciones simuladas no acreditan esos servicios. Compartir PostgreSQL no replica los archivos.
+El sitio está publicado en https://apoyo-comunitario.alumnos.itlopez.com. La publicación de commits y las copias externas son procedimientos manuales: subir a GitHub no actualiza automáticamente el servidor. Las copias incluyen base y objetos privados; compartir solo PostgreSQL no replica archivos. La clave de recuperación debe conservarse separada del respaldo y fuera de Drive.
 
-La bandeja de privacidad notifica a todos los administradores activos. La exportación de la base de voluntarios se limita a administración con reautenticación; no existe descarga de datos en el portal del voluntario ni exportación alternativa desde el directorio de coordinación. No ejecuta borrado automático; conservación, atención a personas sin cuenta y procedimientos institucionales requieren aprobación. La modificación logística general de convocatorias con participantes aún no tiene reconfirmación; se conservan sus restricciones.
+La bandeja de privacidad notifica a todos los administradores activos. La exportación de la base de voluntarios se limita a administración con reautenticación; no existe descarga de datos en el portal del voluntario ni exportación alternativa desde el directorio de coordinación. La conservación provisional aprobada se configura en `config/retention-policy.json` y se publica en el aviso. No ejecuta borrados automáticos: administración debe evaluar retenciones, atender solicitudes y registrar sus actuaciones. La modificación logística general de convocatorias con participantes aún no tiene reconfirmación; se conservan sus restricciones.
 
 Las revisiones visuales cubren escenarios concretos de escritorio y móvil, no todos los dispositivos ni conformidad WCAG. Una auditoría de dependencias sin avisos no prueba invulnerabilidad ni cumplimiento normativo.
 
 ## Referencias normativas de la evaluación histórica
 
-La [Ley 19.628](https://www.bcn.cl/leychile/Navegar?dt=open&idLey=19628) es referencia para el tratamiento de datos personales. La [Ley 21.719](https://www.bcn.cl/balance-legislativo/detalle/ficha_LEY_21719_2024-12-13) introduce el nuevo marco con entrada en vigor el 1 de diciembre de 2026: la publicación prevista debe evaluar esa transición. Faltan acuerdos institucionales, conservación, canales y evaluación del tratamiento; no se declara cumplimiento legal.
+La [Ley 19.628](https://www.bcn.cl/leychile/Navegar?dt=open&idLey=19628) es referencia para el tratamiento de datos personales. La [Ley 21.719](https://www.bcn.cl/balance-legislativo/detalle/ficha_LEY_21719_2024-12-13) introduce el nuevo marco con entrada en vigor el 1 de diciembre de 2026: la publicación prevista debe evaluar esa transición. La conservación provisional y el canal administrativo están definidos; siguen siendo necesarias la evaluación institucional del tratamiento y su revisión jurídica. No se declara cumplimiento legal.
 
 La Ley 21.459 se considera respecto de accesos no autorizados e integridad: los controles técnicos ayudan a prevenir abusos, pero no certifican cumplimiento. La [Ley 21.663](https://www.bcn.cl/leychile/Navegar?idNorma=1202434&idParte=10496176&idVersion=2025-01-01) vincula su aplicación a servicios esenciales y operadores calificados. Tener una web de voluntariado no basta para afirmar que esta fundación está sujeta a todas sus obligaciones; faltan antecedentes de actividades y calificación. Esta es una evaluación técnica preliminar, no un dictamen jurídico.
 
@@ -87,7 +86,9 @@ Auditoría de dependencias: `npm audit --json` no encontró vulnerabilidades con
 
 Referencias técnicas: [lista de despliegue de Django](https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/), [OWASP API Security Top 10](https://owasp.org/API-Security/editions/2023/en/0x11-t10/) y [guía de seguridad Django de OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Django_Security_Cheat_Sheet.html).
 
-## Adaptación Vercel y Supabase — 29 de noviembre de 2026
+## Alternativa histórica Vercel y Supabase — 29 de noviembre de 2026
+
+Esta alternativa no es el despliegue actual. El servidor del curso dispone de ClamAV; los bloqueos de Vercel descritos aquí no son pendientes del servidor activo.
 
 Se añadió destino serverless explícito, pool PostgreSQL acotado sin conexiones mínimas ociosas, configuración Django de Vercel con lock de dependencias, y Storage privado de Supabase sin nuevas dependencias. Los secretos se cargan únicamente en el proyecto Django; el proyecto React conserva solo la URL del backend. Se rechaza el disco local como almacenamiento documental en Vercel.
 
@@ -98,3 +99,11 @@ La herramienta `copy_documents_to_supabase` simula por defecto sin conectar a St
 **Bloqueo conservado por decisión expresa del usuario:** Vercel/Supabase gratuitos no tienen configurado el servicio ClamAV existente, y la subida actual de 10 MB requiere una adaptación adicional por el límite de solicitudes. En destino Vercel, la carga devuelve 503 y el formulario explica el bloqueo. Se conservan el historial, permisos y restricciones de descarga/revisión de documentos sin análisis. `check --deploy` sigue identificando el antivirus ausente; no se rebajó el control para pasar el chequeo. El sistema no está íntegramente habilitado para producción con estas condiciones.
 
 Pruebas ejecutadas: suite de 372 pruebas backend aprobada en PostgreSQL local aislado y 78 pruebas frontend aprobadas; compilación Vite, Django check y ausencia de migraciones comprobadas. Además, pasaron 23 pruebas enfocadas de Storage/preflight/configuración, incluidas tres nuevas de destino Vercel. Se probaron bucket público rechazado, errores sin secretos, redirecciones rechazadas, límites, copia sin cambios y bloqueo de cargas tanto en API como en interfaz. Falta validación en Vercel real, Storage/RLS, entrega SMTP y copias externas de objetos. No se promete gratuidad ilimitada ni elegibilidad institucional automática para Hobby.
+
+## Lista de comprobación para la entrega
+
+- Repetir las pruebas y publicar el paquete aprobado por CI; verificar salud, acceso y recursos estáticos después del cambio.
+- Demostrar con las cuentas ficticias conservadas: perfil, disponibilidad, documentos, matching y mapa; apertura de WhatsApp, confirmación manual de envío, respuesta, cupo e historial. Abrir WhatsApp no acredita envío ni aceptación.
+- Conservar el respaldo cifrado externo y su clave por separado. Dos originales históricos están declarados no disponibles: no se recrean ni se presentan como documentos recuperados.
+- Repetir respaldos tras cambios relevantes y aplicar manualmente la política de conservación. No hay automatización de Drive, despliegue ni eliminación.
+- Los proveedores de correo, geocodificación y mapas tienen disponibilidad y límites propios. Las pruebas no constituyen pentest externo, certificación de accesibilidad ni dictamen legal.

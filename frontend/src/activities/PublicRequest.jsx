@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Building2, CalendarDays, MapPin, ShieldCheck, Users, ArrowLeft, Check, HeartHandshake, Send } from 'lucide-react';
 import { api } from '../api';
+import CommuneField from '../volunteers/CommuneField';
 
 export default function PublicRequest({ navigate, requester }) {
   const [options, setOptions] = useState(null);
@@ -48,7 +49,7 @@ export default function PublicRequest({ navigate, requester }) {
         <div className="form-row"><label className="field">Hora de inicio<input type="time" name="start_time" step={60} required/></label><label className="field">Hora de término<input type="time" name="end_time" step={60} required/></label></div>
         <p className="help">Horarios de Santiago de Chile. Inicio y término dentro del mismo día.</p>
         </section><section className="request-form-section"><h2><MapPin size={21}/> Ubicación y punto de encuentro</h2><label className="field">Dirección de la actividad<input name="address" maxLength={250} required/></label>
-        <label className="field">Comuna<input name="commune" maxLength={80} value={commune} onChange={event => setCommune(event.target.value)} required/></label>
+        <CommuneField value={commune} onChange={setCommune}/>
         <label className="field">Observaciones (opcional)<textarea name="observations" maxLength={1500} rows={3}/></label>
         </section><section className="request-form-section"><h2><ShieldCheck size={21}/> Revisión y envío</h2><div className="honeypot" aria-hidden="true"><label>Deja este campo vacío<input name="website" tabIndex={-1} autoComplete="off"/></label></div>
         <label className="checkbox"><input name="privacy" type="checkbox" required/>Acepto que la fundación use estos datos para evaluar y coordinar mi solicitud.</label>

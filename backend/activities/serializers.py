@@ -7,6 +7,7 @@ from rest_framework import serializers
 
 from volunteers.models import DocumentType, Skill
 from volunteers.serializers import StrictSerializer
+from accounts.communes import validate_commune
 
 
 def active_choices(model, ids, field):
@@ -58,6 +59,9 @@ class RequestSerializer(LocalScheduleSerializer):
     skills = serializers.ListField(child=serializers.IntegerField(min_value=1), max_length=30)
     privacy = serializers.BooleanField()
     website = serializers.CharField(max_length=200, allow_blank=True, default='')
+
+    def validate_commune(self, value):
+        return validate_commune(value)
 
     def validate(self, attrs):
         attrs = super().validate(attrs)

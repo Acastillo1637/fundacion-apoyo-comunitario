@@ -66,6 +66,19 @@ class ActivityTests(TestCase):
     def submit(self, data=None, client=None):
         return (client or self.public).post('/api/activities/requests/', data or self.request_payload(), content_type='application/json')
 
+    def test_request_rejects_invented_commune_before_persisting(self):
+        count = ServiceRequest.objects.count()
+        response = self.submit(self.request_payload(commune='Juanita'))
+        self.assertEqual(response.status_code, 400)
+        self.assertIn('commune', response.json())
+        self.assertEqual(ServiceRequest.objects.count(), count)
+
+    def test_request_canonicalizes_real_commune(self):
+        from .serializers import RequestSerializer
+        serializer = RequestSerializer(data=self.request_payload(commune='  maipu  '))
+        self.assertTrue(serializer.is_valid(), serializer.errors)
+        self.assertEqual(serializer.validated_data['commune'], 'Maipú')
+
     def make_request(self, verified=True):
         response = self.submit()
         self.assertEqual(response.status_code, 202)

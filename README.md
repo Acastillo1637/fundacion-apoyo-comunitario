@@ -52,7 +52,7 @@ Sin `.env.shared`, el inicio usa SQLite local y prepara sus tablas/roles. SQLite
 | Pruebas/local aislado | Variables temporales de `manage-local.ps1` | Siempre SQLite; nunca la base compartida |
 | Vercel Django | Valores de `.env.example` | Variables privadas del proyecto con Root Directory `backend` |
 | Vercel React | Solo `BACKEND_ORIGIN`, URL HTTPS del proyecto Django | Proyecto con Root Directory en la raíz del repositorio |
-| Alternativa servidor Linux | `.env.example`, cambiando destino a `server` y almacenamiento según guía | Servicio del hosting/systemd o `production-manage.py --env-file` |
+| Servidor Debian del curso (vigente) | `.env.servidor`, preparado desde `.env.example` | Copia privada en `/etc/fundacion/backend.env`, cargada por systemd |
 
 Django no carga automáticamente archivos `.env`. No copies la plantilla de producción a `.env.shared`: tienen propósitos y lectores diferentes. Las claves nunca llevan prefijo `VITE_` ni se suben a GitHub. [Variables, formatos y valores necesarios](docs/CONFIGURACION.md).
 
@@ -92,7 +92,7 @@ El primer comando usa SQLite y omite comprobaciones exclusivas de PostgreSQL. Gi
 
 Con un checkout limpio y las dependencias instaladas, crea un ZIP identificado por commit en `backups/releases/`, con frontend/estáticos compilados y manifiesto SHA-256. Excluye secretos, base de datos y documentos. La plantilla única de producción es **`.env.example`**.
 
-El servidor del curso ya sirve React y Django por HTTPS, con Supabase y ClamAV operativo. Gmail SMTP y recuperación de contraseña ya se comprobaron en la web publicada. Política provisional de conservación aprobada y publicada; respaldo cifrado de las 50 tablas restaurado y verificado desde Drive. Se recuperaron tres originales y se registraron dos originales históricos no disponibles, conservando su historial. La copia del estado actual está restaurada y verificada; no hay borrados ni respaldos automáticos. PostgreSQL ya verifica certificado y nombre del servidor con `verify-full`. El diagnóstico de producción todavía informa esos bloqueos/avisos; publicación no significa cierre de todos los requisitos operativos. [Instalación, requisitos del plan y recuperación](docs/DESPLIEGUE_PRO12.md).
+El servidor del curso ya sirve React y Django por HTTPS, con Supabase y ClamAV operativo. Gmail SMTP y recuperación de contraseña ya se comprobaron en la web publicada. Política provisional de conservación aprobada y publicada; respaldo cifrado de las 50 tablas restaurado y verificado desde Drive. Se recuperaron tres originales y se registraron dos originales históricos no disponibles, conservando su historial. La copia del estado actual está restaurada y verificada; no hay borrados ni respaldos automáticos. PostgreSQL ya verifica certificado y nombre del servidor con `verify-full`. El diagnóstico del servidor debe repetirse antes de cada entrega; los avisos y limitaciones se registran con fecha en la guía de despliegue. [Instalación, requisitos del plan y recuperación](docs/DESPLIEGUE_PRO12.md).
 
 ## Documentación
 

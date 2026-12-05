@@ -1,6 +1,6 @@
 # Hosting, despliegue y recuperación
 
-Todavía no hay proveedor contratado. La instalación de referencia usa Linux, Nginx, Gunicorn y systemd. No se instaló en un servidor externo ni se contrató un servicio. PostgreSQL permanece en Supabase: no necesitas exportarlo al hosting para usar la aplicación.
+Destino vigente: servidor Debian 12 del curso con Nginx, Gunicorn y systemd, publicado por HTTPS. PostgreSQL y Storage permanecen en Supabase. La sección «Servidor del curso EVA 3» registra la instalación real; las secciones Vercel describen alternativas históricas, no pendientes de esta entrega.
 
 ## Requisitos que debe confirmar el proveedor
 
@@ -70,7 +70,7 @@ Validar `nginx -t` antes de habilitar la configuración. Gunicorn escucha localh
 4. Matching, mapa, ubicación y enlaces WhatsApp con datos de prueba; abrir un enlace no significa enviar un mensaje.
 5. Copia externa verificada, restauración en destino separado y supervisión de espacio, servicio, SMTP y antivirus.
 
-Siguen pendientes datos reales: proveedor/plan, dominio, SMTP, credenciales/CA, traslado de documentos, política institucional y operación de copias. No se desactivaron controles para simular una publicación terminada.
+La lista anterior describe verificaciones generales. Para el resultado real del servidor del curso, correo, CA, política y respaldos, consultar los registros del 04-12-2026 más abajo. No interpretar las alternativas históricas como bloqueos vigentes.
 
 Fuentes consultadas el 21-11-2026: [despliegue Django 5.2](https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/), [SMTP Django](https://docs.djangoproject.com/en/5.2/ref/settings/#email-use-ssl) y [ClamAV](https://docs.clamav.net/).
 
