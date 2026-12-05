@@ -93,7 +93,7 @@ No se cambiaron requisitos de elegibilidad, permisos, cupos, contraseñas, roles
 - Navegador sobre servidores 8001/5174 y PostgreSQL aislados: login de prueba existente, cambio de espacio, búsqueda sin resultados y con resultados, filtros de eventos, matching con distancias y mapa, segunda página de 35 avisos ficticios y lectura individual con actualización del contador 35→34.
 - En 390×844, navegación móvil y filtros sin desbordamiento horizontal: ancho del documento 375 px con viewport de 390 px. Se restableció el viewport al terminar. No se modificaron los servidores habituales ni se probaron con cuentas reales.
 
-Evidencias de datos exclusivamente ficticios: [filtros escritorio](evidencias/cierre-filtros-escritorio.jpg), [filtros móvil](evidencias/cierre-filtros-movil.jpg) y [notificaciones antiguas](evidencias/cierre-notificaciones.jpg).
+Evidencias de datos exclusivamente ficticios: [filtros escritorio](evidencias/historico-2026-11/cierre-filtros-escritorio.jpg), [filtros móvil](evidencias/historico-2026-11/cierre-filtros-movil.jpg) y [notificaciones antiguas](evidencias/historico-2026-11/cierre-notificaciones.jpg).
 
 ## Para probar esta versión
 

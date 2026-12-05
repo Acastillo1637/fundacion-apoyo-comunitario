@@ -2,6 +2,12 @@
 
 Esta guía resume el estado comprobado. Los informes de auditoría y cierre conservan sus cifras históricas; no son instrucciones de configuración.
 
+## Limpieza de entrega del 4 de diciembre
+
+La revisión local pasó 392 pruebas backend con SQLite, con nueve omisiones que requieren PostgreSQL, y 79 pruebas frontend sin fallos ni omisiones. Vite compiló correctamente. Se retiraron dos pruebas frontend de la configuración de hosting eliminada; no son fallos ni funcionalidades retiradas. Las pruebas backend conservan cobertura de pool acotado, destino admitido y bloqueo documental sin antivirus. [Resumen y salidas](evidencias/validacion-entrega-2026-12-04/resumen.json).
+
+Estos resultados no sustituyen el CI completo en PostgreSQL ni prueban que el servidor ya tenga la versión limpiada. Las comprobaciones publicadas del ensayo y sus conteos se conservan en la tabla siguiente, vinculados a su commit.
+
 ## Comprobaciones reproducibles
 
 | Comprobación | Último resultado registrado |
@@ -85,20 +91,6 @@ Auditoría de dependencias: `npm audit --json` no encontró vulnerabilidades con
 `check` y `makemigrations --check --dry-run` pasaron sin cambios de esquema. `check --deploy` se ejecutó con configuración ficticia de producción, sin conectar servicios: no produjo errores y mostró W005/W021 por HSTS de subdominios y preload. Estas opciones se mantienen desactivadas hasta definir dominio, subdominios y HTTPS del hosting; no se activan automáticamente sobre dominios desconocidos. SMTP, antivirus, TLS y almacenamiento del hosting real siguen pendientes de verificación.
 
 Referencias técnicas: [lista de despliegue de Django](https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/), [OWASP API Security Top 10](https://owasp.org/API-Security/editions/2023/en/0x11-t10/) y [guía de seguridad Django de OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Django_Security_Cheat_Sheet.html).
-
-## Alternativa histórica Vercel y Supabase — 29 de noviembre de 2026
-
-Esta alternativa no es el despliegue actual. El servidor del curso dispone de ClamAV; los bloqueos de Vercel descritos aquí no son pendientes del servidor activo.
-
-Se añadió destino serverless explícito, pool PostgreSQL acotado sin conexiones mínimas ociosas, configuración Django de Vercel con lock de dependencias, y Storage privado de Supabase sin nuevas dependencias. Los secretos se cargan únicamente en el proyecto Django; el proyecto React conserva solo la URL del backend. Se rechaza el disco local como almacenamiento documental en Vercel.
-
-El cliente Storage comprueba bucket privado, usa HTTPS del proyecto, rechaza redirecciones y rutas arbitrarias, limita tamaños, impide sobrescribir y no devuelve enlaces públicos o firmados. La clave service_role omite RLS, por lo que su confidencialidad y la autorización previa de Django son esenciales. También debe comprobarse que no existan políticas generales de Storage que permitan acceso anónimo. Estos permisos remotos todavía no se verificaron en el proyecto real.
-
-La herramienta `copy_documents_to_supabase` simula por defecto sin conectar a Storage. Su modo explícito de copia comprueba hashes/tamaños antes y después, conserva claves y estados documentales, admite reanudación de copias idénticas, no borra originales y no altera filas. Las pruebas usan objetos y archivos sintéticos; no se migraron datos reales ni se enviaron documentos a proveedores durante esta implementación.
-
-**Bloqueo conservado por decisión expresa del usuario:** Vercel/Supabase gratuitos no tienen configurado el servicio ClamAV existente, y la subida actual de 10 MB requiere una adaptación adicional por el límite de solicitudes. En destino Vercel, la carga devuelve 503 y el formulario explica el bloqueo. Se conservan el historial, permisos y restricciones de descarga/revisión de documentos sin análisis. `check --deploy` sigue identificando el antivirus ausente; no se rebajó el control para pasar el chequeo. El sistema no está íntegramente habilitado para producción con estas condiciones.
-
-Pruebas ejecutadas: suite de 372 pruebas backend aprobada en PostgreSQL local aislado y 78 pruebas frontend aprobadas; compilación Vite, Django check y ausencia de migraciones comprobadas. Además, pasaron 23 pruebas enfocadas de Storage/preflight/configuración, incluidas tres nuevas de destino Vercel. Se probaron bucket público rechazado, errores sin secretos, redirecciones rechazadas, límites, copia sin cambios y bloqueo de cargas tanto en API como en interfaz. Falta validación en Vercel real, Storage/RLS, entrega SMTP y copias externas de objetos. No se promete gratuidad ilimitada ni elegibilidad institucional automática para Hobby.
 
 ## Lista de comprobación para la entrega
 

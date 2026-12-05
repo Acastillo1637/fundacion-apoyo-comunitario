@@ -32,10 +32,8 @@ class Command(BaseCommand):
             if issue.level >= WARNING:
                 record(issue.id, False, str(issue.msg), warning=issue.level < ERROR)
         frontend = options['frontend_dir'].resolve()
-        record('frontend', settings.DEPLOYMENT_TARGET == 'vercel' or ((frontend / 'index.html').is_file() and any((frontend / 'assets').glob('*.js'))),
+        record('frontend', (frontend / 'index.html').is_file() and any((frontend / 'assets').glob('*.js')),
                'Frontend compilado: se requieren index.html y assets; no usar Vite en producción.')
-        if settings.DEPLOYMENT_TARGET == 'vercel':
-            record('frontend_deployment', True, 'Frontend en otro proyecto Vercel: comprobar su URL y las reescrituras antes de publicar.', warning=True)
         static = Path(settings.STATIC_ROOT)
         record('static', (static / 'admin' / 'css' / 'base.css').is_file(),
                'Estáticos Django: ejecutar collectstatic antes de iniciar el servicio.')

@@ -56,7 +56,7 @@ El acceso técnico se realiza por **https://aula.alumnos.itlopez.com**, con la c
 
 > Dos certificados diferentes: HTTPS público lo administra la institución. La CA de Supabase valida la conexión PostgreSQL. No se intercambian ni resuelven el mismo problema.
 
-No se utiliza Vercel ni Supabase Auth en este despliegue. La autenticación de usuarios la gestiona Django.
+La autenticación de usuarios la gestiona Django. Supabase proporciona PostgreSQL y el almacenamiento privado de documentos.
 
 ## Prepara accesos y recursos
 

@@ -60,7 +60,7 @@ La interfaz oculta el contenido privado mientras se ejecuta `POST /api/logout/`.
 - Ejecutar `npm ci` en `frontend` tras actualizar. React Router es dependencia de ejecución; jsdom es solo para las pruebas DOM. Para ejecutar todo el conjunto de pruebas, usar Node **22.22.2 o superior dentro de 22**, **24.15 o superior dentro de 24**, o una versión posterior compatible. El equipo y CI usan Node 24.
 - Aplicar `accounts.0010_pendingemailchange`: crea una tabla de intenciones pendientes y no cambia cuentas, correos, contraseñas, roles ni factores existentes. Se aplicó en Supabase tras respaldo privado y prueba local. La consulta de metadatos confirmó RLS activado y ninguna política de acceso a filas en la tabla nueva; no se modificaron políticas existentes.
 - Reiniciar Django y React. No es necesario recrear usuarios ni cambiar variables de conexión.
-- Vite ya sirve el fallback SPA para rutas directas. En producción, Nginx debe servir `frontend/dist/index.html` para rutas de React, reservando `/api/`, `/accounts/`, `/admin/` y `/static/` para sus destinos actuales. La plantilla `deploy/nginx.conf.example` ya mantiene esa separación mediante `try_files`.
+- Vite ya sirve el fallback SPA para rutas directas. En producción, Nginx sirve `frontend/dist/index.html` para rutas de React, reservando `/api/`, `/accounts/`, `/admin/` y `/static/` para sus destinos actuales. La plantilla `deploy/nginx-course.conf.example` mantiene esa separación mediante `try_files`.
 - No se instaló el despliegue en un hosting ni se probó un SMTP real. La comprobación de correo para MFA o cambio de dirección no convierte en obligatorio el correo para el registro normal.
 
 ## Verificación
@@ -69,7 +69,7 @@ La interfaz oculta el contenido privado mientras se ejecuta `POST /api/logout/`.
 - 45 pruebas frontend aprobadas; compilación Vite correcta. Incluyen rutas por rol, destinos directos, retorno seguro, estado inicial sin otra pantalla, hover/clic/Escape/flechas/táctil, retirada de opciones laterales y exclusión de seguridad de la caché de presentación.
 - En navegador, sobre cuentas ficticias y PostgreSQL aislado: abrir notificaciones sin sesión, login y retorno a esa sección, cambiar a perfil/catálogos, Atrás/Adelante, recargar catálogos sin cambiar de sección, abrir seguridad nativa, menú móvil sin desbordamiento, logout, Atrás tras logout, URL privada sin sesión y rechazo de usuarios al entrar como voluntario. La pantalla inicial sin contenido incorrecto se verifica también por renderizado automatizado.
 - Las operaciones de contraseña, correo y factores se ejecutaron mediante pruebas API aisladas; no se cambiaron credenciales o factores reales por automatización del navegador. No se envió correo externo de pruebas.
-- Evidencia sintética: [seguridad y menú](evidencias/seguridad-cuenta.jpg), [menú móvil](evidencias/menu-cuenta-movil.jpg). No contienen secretos de configuración ni códigos de recuperación.
+- Evidencia sintética: [seguridad y menú](evidencias/historico-2026-11/seguridad-cuenta.jpg), [menú móvil](evidencias/historico-2026-11/menu-cuenta-movil.jpg). No contienen secretos de configuración ni códigos de recuperación.
 
 ## Archivos principales
 

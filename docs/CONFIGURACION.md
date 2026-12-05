@@ -7,9 +7,7 @@ Django lee variables del proceso, no carga archivos `.env` automáticamente. Nin
 | Uso | Plantilla versionada | Archivo privado / lector |
 |---|---|---|
 | Desarrollo compartido en Windows | `config/shared-database.env.example` | `.env.shared` en la raíz; scripts `load-shared-env.ps1`, inicio y administración compartidos |
-| Vercel Django | `.env.example` | Variables privadas del proyecto Django, Root Directory `backend` |
-| Vercel React | No usa secretos del backend | Solo `BACKEND_ORIGIN`, origen HTTPS de Django |
-| Servidor Linux alternativo | `.env.example` adaptado a `DEPLOYMENT_TARGET=server` | Fuera de la web; systemd o `scripts/production-manage.py --env-file` |
+| Servidor Debian del curso | `.env.example`, `DEPLOYMENT_TARGET=server` | `/etc/fundacion/backend.env`; systemd o `scripts/production-manage.py --env-file` |
 | Local/pruebas aisladas | No requiere archivo privado | `manage-local.ps1` configura SQLite temporalmente; CI configura PostgreSQL desechable |
 
 `.env.example` es la **única plantilla de producción**. No es un archivo de credenciales listo para arrancar y no se debe copiar a `.env.shared`. El lector compartido admite un conjunto acotado de claves y fija DEBUG, URL local y correo de consola; rechaza variables de producción no admitidas.
@@ -26,7 +24,7 @@ Completar las variables de `.env.example` y ejecutar los controles descritos en 
 
 | Variables | Propósito |
 |---|---|
-| `DEPLOYMENT_TARGET` | `vercel` para funciones; `server` para el servidor tradicional. En Vercel se rechaza almacenamiento en disco local. |
+| `DEPLOYMENT_TARGET` | `server`, único destino admitido; configuración Debian, Nginx y Gunicorn. |
 | `DOCUMENT_STORAGE_BACKEND` | `supabase` usa un bucket privado. `filesystem` conserva el comportamiento local/tradicional. No hay cambio automático ni copia implícita de documentos. |
 | `SUPABASE_URL`, `SUPABASE_PRIVATE_BUCKET`, `SUPABASE_SERVICE_ROLE_KEY` | Origen HTTPS del proyecto, bucket privado y credencial legacy service_role, solo en Django. Esa clave omite RLS: nunca frontend, chat, logs ni Git. Los permisos por usuario se aplican antes de acceder a Storage. |
 | `DJANGO_DEBUG`, `DJANGO_SECRET_KEY` | DEBUG debe ser `false`; clave privada conservada si se mantiene la base actual. |
@@ -92,9 +90,9 @@ Todos los administradores activos reciben las solicitudes. Una persona administr
 
 Una obligación de conservación o investigación justificada suspende la eliminación de los datos afectados, con motivo documentado, acceso limitado y revisión posterior. Los datos eliminados pueden seguir presentes en respaldos hasta su caducidad. Mantener un registro mínimo protegido de eliminaciones pendientes de reaplicación y, antes de volver a operar tras una restauración, reaplicar esas eliminaciones. No restaurar automáticamente cuentas desactivadas por una solicitud.
 
-No se han activado trabajos de borrado, anonimización, desactivación ni rotación automática. La configuración publica los plazos; el cumplimiento operativo requiere asignar responsables y ejecutar revisiones manuales. No se borraron datos existentes para aplicar esta aprobación. Si posteriormente se automatiza, probar primero sobre copia aislada y prever excepciones, integridad y registro de acciones. Los respaldos externos actuales incluyen cinco referencias documentales sin originales; esa limitación permanece independiente de esta política.
+No se han activado trabajos de borrado, anonimización, desactivación ni rotación automática. La configuración publica los plazos; el cumplimiento operativo requiere asignar responsables y ejecutar revisiones manuales. No se borraron datos existentes para aplicar esta aprobación. Si posteriormente se automatiza, probar primero sobre copia aislada y prever excepciones, integridad y registro de acciones. La copia verificada del 4 de diciembre contiene tres originales disponibles y dos originales históricos declarados no disponibles; esa limitación permanece independiente de esta política.
 
 
 ## Archivos de entorno conservados para la entrega
 
-En la raíz quedan .env.shared (desarrollo compartido en Windows), .env.servidor (copia privada de configuración del servidor) y .env.example (plantilla pública de producción orientada a Debian). config/shared-database.env.example es la plantilla pública del desarrollo compartido: no es un duplicado de la de producción. .env.vercel se eliminó localmente porque el destino Vercel fue reemplazado por el servidor del curso. No se borraron archivos históricos de respaldo ni configuraciones activas del servidor. Solo las plantillas sin secretos se versionan. Los scripts no cargan .env.servidor automáticamente como configuración de desarrollo.
+En la raíz quedan .env.shared (desarrollo compartido en Windows), .env.servidor (copia privada de configuración del servidor) y .env.example (plantilla pública de producción orientada a Debian). config/shared-database.env.example es la plantilla pública del desarrollo compartido: no es un duplicado de la de producción. Solo las plantillas sin secretos se versionan. Los scripts no cargan .env.servidor automáticamente como configuración de desarrollo. Se conservan las copias privadas de recuperación y las configuraciones activas del servidor.

@@ -8,4 +8,5 @@
 
 # Estos archivos tienen huellas SHA-256 incluidas en la entrega.
 docs/evidencias/ensayo-final-2026-12-04/** -text
+docs/evidencias/validacion-entrega-2026-12-04/** -text
 docs/entrega/*.sha256 -text

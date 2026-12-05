@@ -4,7 +4,7 @@
 
 Sistema de gestión de voluntariados PRO-12: React/Vite, Django REST Framework y PostgreSQL en Supabase. La autenticación pertenece a Django; no se usa Supabase Auth. Publicada y comprobada el 04-12-2026 en [la plataforma del curso](https://apoyo-comunitario.alumnos.itlopez.com).
 
-Despliegue vigente (04-12-2026): **React y Django en el servidor Debian del curso**, detrás de su dominio HTTPS; PostgreSQL sigue en Supabase. El servidor escucha por Nginx en 80 y Gunicorn solo en loopback. Vercel y Oracle ya no son necesarios para esta entrega; su configuración se conserva como alternativa. Consulta la [configuración del servidor del curso](docs/DESPLIEGUE_PRO12.md#1-arquitectura-y-alcance).
+Despliegue vigente (04-12-2026): **React y Django en el servidor Debian del curso**, detrás de su dominio HTTPS; PostgreSQL y documentos privados en Supabase. Nginx escucha en 80 y Gunicorn solo en loopback. Consulta el [manual de despliegue](docs/DESPLIEGUE_PRO12.md) y el [estado de entrega](docs/ENTREGA_PRO12.md).
 
 ## Ejecutar en Windows
 
@@ -50,8 +50,6 @@ Sin `.env.shared`, el inicio usa SQLite local y prepara sus tablas/roles. SQLite
 |---|---|---|
 | Desarrollo con Supabase | `.env.shared`, desde `config/shared-database.env.example` | Scripts `start-backend.ps1` o `manage-shared.ps1` |
 | Pruebas/local aislado | Variables temporales de `manage-local.ps1` | Siempre SQLite; nunca la base compartida |
-| Vercel Django | Valores de `.env.example` | Variables privadas del proyecto con Root Directory `backend` |
-| Vercel React | Solo `BACKEND_ORIGIN`, URL HTTPS del proyecto Django | Proyecto con Root Directory en la raíz del repositorio |
 | Servidor Debian del curso (vigente) | `.env.servidor`, preparado desde `.env.example` | Copia privada en `/etc/fundacion/backend.env`, cargada por systemd |
 
 Django no carga automáticamente archivos `.env`. No copies la plantilla de producción a `.env.shared`: tienen propósitos y lectores diferentes. Las claves nunca llevan prefijo `VITE_` ni se suben a GitHub. [Variables, formatos y valores necesarios](docs/CONFIGURACION.md).
@@ -64,11 +62,11 @@ Django no carga automáticamente archivos `.env`. No copies la plantilla de prod
 - Solicitudes, convocatorias, requisitos y cupos por función; postulaciones, invitaciones, asistencia, espera y respaldos.
 - Matching determinista configurable, distancias aproximadas en línea recta y mapa sincronizado. Geoapify calcula referencias por dirección con consentimiento; no se conserva el domicilio completo.
 - WhatsApp por enlaces oficiales: envío humano y seguimiento manual, sin automatización ni confirmación de entrega.
-- Notificaciones con historial y lectura individual; solicitudes de privacidad para todos los administradores activos y exportación de datos propios.
+- Notificaciones con historial y lectura individual; solicitudes de privacidad para todos los administradores activos y exportación administrativa de voluntarios con reautenticación.
 
 La solicitud pública anónima mantiene su verificación independiente. En desarrollo los correos aparecen en la terminal: **no llegan a Gmail sin SMTP**. Los permisos, privacidad y límites están descritos en las [guías de módulos](docs/README.md).
 
-Los archivos privados viven fuera de PostgreSQL. Compartir Supabase no comparte PDF/imágenes entre equipos. No publiques `backend/private_media/` ni los respaldos.
+Los archivos privados viven fuera de PostgreSQL: producción utiliza el bucket privado de Supabase. Compartir solo la conexión de base de datos en desarrollo no configura ese almacenamiento. No publiques `backend/private_media/` ni los respaldos.
 
 ## Probar y administrar
 
@@ -92,7 +90,7 @@ El primer comando usa SQLite y omite comprobaciones exclusivas de PostgreSQL. Gi
 
 Con un checkout limpio y las dependencias instaladas, crea un ZIP identificado por commit en `backups/releases/`, con frontend/estáticos compilados y manifiesto SHA-256. Excluye secretos, base de datos y documentos. La plantilla única de producción es **`.env.example`**.
 
-El servidor del curso ya sirve React y Django por HTTPS, con Supabase y ClamAV operativo. Gmail SMTP y recuperación de contraseña ya se comprobaron en la web publicada. Política provisional de conservación aprobada y publicada; respaldo cifrado de las 50 tablas restaurado y verificado desde Drive. Se recuperaron tres originales y se registraron dos originales históricos no disponibles, conservando su historial. La copia del estado actual está restaurada y verificada; no hay borrados ni respaldos automáticos. PostgreSQL ya verifica certificado y nombre del servidor con `verify-full`. El diagnóstico del servidor debe repetirse antes de cada entrega; los avisos y limitaciones se registran con fecha en la guía de despliegue. [Instalación, requisitos del plan y recuperación](docs/DESPLIEGUE_PRO12.md).
+El ensayo del 04-12-2026 comprobó el servidor HTTPS, Supabase, ClamAV, Gmail y recuperación de contraseña. Un respaldo anterior a las acciones finales del ensayo restauró 50 tablas y tres originales, con dos originales históricos declarados no disponibles. No es una copia de cambios posteriores; no hay borrados ni respaldos automáticos. PostgreSQL valida certificado y nombre mediante `verify-full`. Las revisiones de código posteriores y la versión observada en el servidor se distinguen en el [estado de entrega](docs/ENTREGA_PRO12.md). [Instalación, actualización y recuperación](docs/DESPLIEGUE_PRO12.md).
 
 ## Documentación
 

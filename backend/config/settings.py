@@ -4,9 +4,9 @@ from pathlib import Path
 from django.core.exceptions import ImproperlyConfigured
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-DEPLOYMENT_TARGET = os.environ.get('DEPLOYMENT_TARGET', 'vercel' if os.environ.get('VERCEL') == '1' else 'server')
-if DEPLOYMENT_TARGET not in ['server', 'vercel'] or (os.environ.get('VERCEL') == '1' and DEPLOYMENT_TARGET != 'vercel'):
-    raise ImproperlyConfigured('DEPLOYMENT_TARGET debe coincidir con el entorno real: server o vercel.')
+DEPLOYMENT_TARGET = os.environ.get('DEPLOYMENT_TARGET', 'server')
+if DEPLOYMENT_TARGET != 'server':
+    raise ImproperlyConfigured('DEPLOYMENT_TARGET debe ser server; utiliza el despliegue Debian documentado.')
 DEBUG = os.environ.get('DJANGO_DEBUG', 'false').lower() == 'true'
 SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', '')
 if not SECRET_KEY:
@@ -79,8 +79,7 @@ else:
         'DISABLE_SERVER_SIDE_CURSORS': os.environ.get('POSTGRES_PORT', '5432') == '6543',
         'OPTIONS': {'sslmode': os.environ.get('POSTGRES_SSLMODE', 'prefer'), 'connect_timeout': 10,
                     'prepare_threshold': None,
-                    'pool': {'min_size': 0 if DEPLOYMENT_TARGET == 'vercel' else 1,
-                             'max_size': 2 if DEPLOYMENT_TARGET == 'vercel' else 4, 'timeout': 10, 'max_idle': 60}},
+                    'pool': {'min_size': 1, 'max_size': 4, 'timeout': 10, 'max_idle': 60}},
     }}
     if os.environ.get('POSTGRES_SSLROOTCERT'):
         DATABASES['default']['OPTIONS']['sslrootcert'] = os.environ['POSTGRES_SSLROOTCERT']
@@ -153,8 +152,6 @@ PRIVATE_DOCUMENT_ROOT = Path(os.environ.get('PRIVATE_DOCUMENT_ROOT') or BASE_DIR
 DOCUMENT_STORAGE_BACKEND = os.environ.get('DOCUMENT_STORAGE_BACKEND', 'filesystem')
 if DOCUMENT_STORAGE_BACKEND not in ['filesystem', 'supabase']:
     raise ImproperlyConfigured('DOCUMENT_STORAGE_BACKEND debe ser filesystem o supabase.')
-if DEPLOYMENT_TARGET == 'vercel' and DOCUMENT_STORAGE_BACKEND != 'supabase':
-    raise ImproperlyConfigured('Vercel requiere Storage privado persistente; no puede usar el disco local.')
 SUPABASE_URL = os.environ.get('SUPABASE_URL', '')
 SUPABASE_SERVICE_ROLE_KEY = os.environ.get('SUPABASE_SERVICE_ROLE_KEY', '')
 SUPABASE_PRIVATE_BUCKET = os.environ.get('SUPABASE_PRIVATE_BUCKET', 'volunteer-documents')

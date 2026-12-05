@@ -1,6 +1,6 @@
 # Una base de datos para Amaro y Almendra
 
-PostgreSQL administrado en Supabase es la base de datos definitiva del proyecto. Actualmente se utiliza como base compartida del equipo; el hosting también se conectará a Supabase. Django conserva usuarios, contraseñas, roles y reglas de negocio; no se cambia la autenticación a Supabase Auth. Consulta [la decisión de arquitectura y el texto para el informe](ARQUITECTURA_BD.md).
+PostgreSQL administrado en Supabase es la base de datos definitiva del proyecto. Actualmente se utiliza como base compartida del equipo; el servidor del curso también se conecta a Supabase. Django conserva usuarios, contraseñas, roles y reglas de negocio; no se cambia la autenticación a Supabase Auth. Consulta [la decisión de arquitectura y el texto para el informe](ARQUITECTURA_BD.md).
 
 ## 1. Crear el proyecto
 
@@ -55,11 +55,11 @@ Los mensajes de correo siguen saliendo en la terminal del equipo que ejecutó la
 
 ## 5. Conectar el hosting a la base definitiva
 
-La decisión aprobada es conservar PostgreSQL en Supabase. No se exportará la base para instalarla en el hosting. El servidor web recibirá las variables privadas de conexión al proyecto Supabase del entorno de producción, además de su configuración HTTPS, dominio, correo y almacenamiento privado.
+La decisión aprobada es conservar PostgreSQL en Supabase. No se exportará la base para instalarla en el hosting. El servidor Debian carga sus variables privadas desde /etc/fundacion/backend.env. HTTPS, correo y Storage privado fueron comprobados en el ensayo del 4 de diciembre; consulta el manual de despliegue para actualizarlo.
 
-Los scripts `start-shared-backend.ps1` y `manage-shared.ps1` son herramientas de desarrollo: fuerzan DEBUG y el correo de consola. No se usan para ejecutar producción. La plantilla `.env.example` documenta las variables que deberá cargar el servicio del backend en el hosting.
+Los scripts `start-shared-backend.ps1` y `manage-shared.ps1` son herramientas de desarrollo: fuerzan DEBUG y el correo de consola. No se usan para ejecutar producción. La plantilla `.env.example` documenta las variables cargadas por el servicio del backend.
 
-Antes de publicar, separar el entorno de pruebas del entorno de producción, configurar una cuenta de conexión con permisos mínimos y preparar respaldo y restauración de PostgreSQL y de los archivos privados. Las exportaciones lógicas mediante `pg_dump` quedan como herramienta de respaldo o recuperación, no como un traslado obligatorio al hosting. No se deben copiar indiscriminadamente los roles/esquemas internos administrados por Supabase.
+Las pruebas automáticas utilizan destinos aislados. Desarrollo compartido y producción siguen utilizando el mismo proyecto: para operación institucional con datos reales falta separar esos entornos y revisar los permisos mínimos de conexión. Existe respaldo y restauración comprobada de PostgreSQL y archivos privados, con los límites indicados en el manual técnico. Las exportaciones lógicas mediante `pg_dump` quedan como herramienta de respaldo o recuperación, no como un traslado obligatorio al hosting. No se deben copiar indiscriminadamente los roles/esquemas internos administrados por Supabase.
 
 Estado al 1 de noviembre de 2026: se conectó el proyecto configurado en `.env.shared` y se importaron 3 usuarios, 1 perfil de voluntario, 3 direcciones de correo, 9 registros de auditoría y los catálogos locales (1 tipo documental, 4 habilidades y 2 profesiones). Se compararon conteos y contenido tras la importación. No había documentos privados ni factores MFA para trasladar. SQLite se conservó intacto.
 

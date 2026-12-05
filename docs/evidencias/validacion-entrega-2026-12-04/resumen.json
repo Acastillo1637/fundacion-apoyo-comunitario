@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-04",
+  "scope": "local_cleanup_validation_not_production_deployment",
+  "backend": {
+    "database": "isolated_sqlite",
+    "tests": 392,
+    "skipped": 9,
+    "passed": true
+  },
+  "frontend": {
+    "tests": 79,
+    "skipped": 0,
+    "passed": true
+  },
+  "build": {
+    "passed": true,
+    "index_sha256": "50efe59dfbb08c81d712591923d3b55006c9331751646dbfb05d3dd543f92503"
+  },
+  "migrations_created": false,
+  "source_files": [
+    {
+      "path": "backend/config/settings.py",
+      "sha256": "1dee7820de9d73531f352f0a87412343dc62a621d0e9900bf81bfbe95cb22386"
+    },
+    {
+      "path": "backend/documents/storage.py",
+      "sha256": "99decea05c6564f5bb6b64d841a07027eb898d6e2a36eb12bb4079c76b5d5ec0"
+    },
+    {
+      "path": "backend/documents/tests.py",
+      "sha256": "713decea6444f28c2e35a89e2dcbace1ec841563496221d17b2439fc498286ac"
+    },
+    {
+      "path": "backend/accounts/test_production_preflight.py",
+      "sha256": "18ee28c8170c4910cd6fb4a5820bb8a65e9756ac98a94370ef958f24279b8677"
+    },
+    {
+      "path": "backend/accounts/management/commands/preflight_production.py",
+      "sha256": "41a4a0ae867bf25bc5c06f94c555c1ffc1432c9cdb14e5ac6fa203404012fe19"
+    },
+    {
+      "path": "scripts/check-nginx-template.py",
+      "sha256": "ff3d07af8c9c237915800cdc89487d73bda0becc578dbdc39a8c49d90d593ddb"
+    },
+    {
+      "path": "scripts/build-delivery.py",
+      "sha256": "a0fcd08ea72e7a175b164be26ad90cf9386ea35ada6095c82e30611ae58c5342"
+    }
+  ]
+}

@@ -44,4 +44,6 @@ Las copias exactas que sí requiere la arquitectura se conservan: `__init__.py` 
 
 La entrega de aceptación incluye [informe del ensayo](entrega/Informe_ensayo_final_PRO12.pdf), [paquete de evidencias](entrega/Evidencias_entrega_PRO12.zip) y [manifiesto de capturas](evidencias/ensayo-final-2026-12-04/manifest.json).
 
-El ZIP de evidencias conserva su contenido histórico y checksum, incluido el manual técnico 1.0 del ensayo. Para entregar la documentación vigente, acompáñalo de las ediciones 1.1 enlazadas aquí; no se modificó ese archivo de evidencia para reemplazar su historial.
+El ZIP se regeneró con los manuales vigentes 1.1, las guías y las evidencias fechadas; se retiraron las ediciones antiguas de su contenido. MANIFEST.json verifica los archivos incluidos y el .zip.sha256 identifica el paquete. Puede reproducirse con `python scripts/build-delivery.py`. Las versiones anteriores del paquete quedan en Git; las capturas y los resultados históricos no se alteran para aparentar nuevas verificaciones.
+
+Consulta el [estado de entrega](ENTREGA_PRO12.md) para distinguir documentación, versión observada en el servidor y tareas de recepción aún abiertas.

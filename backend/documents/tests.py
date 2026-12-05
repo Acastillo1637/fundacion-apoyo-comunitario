@@ -275,8 +275,8 @@ class DocumentTests(TestCase):
         self.assertEqual(self.upload().status_code, 503)
         self.assertFalse(VolunteerDocument.objects.exists())
 
-    @override_settings(DEPLOYMENT_TARGET='vercel')
-    def test_vercel_reports_and_enforces_upload_block_without_losing_history(self):
+    @override_settings(DEBUG=False, SECURE_SSL_REDIRECT=False, DOCUMENT_SCAN_REQUIRED=True, CLAMAV_HOST='')
+    def test_missing_scanner_reports_and_enforces_upload_block_without_losing_history(self):
         info = self.client.get('/api/documents/').json()
         self.assertFalse(info['upload_available'])
         self.assertIn('temporalmente bloqueada', info['upload_unavailable_reason'])

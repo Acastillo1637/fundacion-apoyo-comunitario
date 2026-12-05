@@ -61,7 +61,7 @@ Eventos de auditoría: carga, descarga, validación y rechazo, con actor/recurso
 
 Se prueban formatos falsos, PDF activo/cifrado, límites, carga múltiple, CSRF, perfiles ajenos, MFA, autorrevisión, versiones, expiración, cuota, requisitos y fallos/detecciones del scanner. Las pruebas con archivos necesitan un directorio temporal escribible; el sandbox de Windows impidió esa escritura y se ejecutaron fuera de él.
 
-El matching evalúa los requisitos documentales de funciones, habilidades y profesiones, y las revisiones generan notificaciones internas. No se transforma una declaración de profesión en una acreditación universal. Ver [matching](MATCHING_MAPAS_WHATSAPP.md) y [validación](VALIDACION_SEGURIDAD_PRO12.md); no se acredita una revisión completa de todos los dispositivos ni un antivirus real desplegado.
+El matching evalúa los requisitos documentales de funciones, habilidades y profesiones, y las revisiones generan notificaciones internas. No se transforma una declaración de profesión en una acreditación universal. Ver [matching](MATCHING_MAPAS_WHATSAPP.md) y [validación](VALIDACION_SEGURIDAD_PRO12.md); ClamAV está desplegado en el servidor del curso; el ensayo visual no cubre todos los dispositivos ni sustituye una evaluación externa de seguridad.
 
 ## Requisitos de resguardo y formación
 

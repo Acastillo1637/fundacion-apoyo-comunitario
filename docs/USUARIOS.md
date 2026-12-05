@@ -69,7 +69,7 @@ Cobertura: permisos, MFA, CSRF, filtros, campos prohibidos, roles, autorrestricc
 
 Una prueba con PostgreSQL enfrenta dos administradores que intentan retirarse mutuamente: una operación obtiene 200 y la otra 403, conservando un administrador activo. Cada worker cierra su propia conexión antes de limpiar la base de pruebas.
 
-La revisión visual puntual y la cobertura vigente figuran en [validación](VALIDACION_SEGURIDAD_PRO12.md). No se ha comprobado SMTP real ni todos los dispositivos.
+La revisión visual puntual y la cobertura vigente figuran en [validación](VALIDACION_SEGURIDAD_PRO12.md). Gmail y recuperación fueron comprobados el 4 de diciembre; las revisiones visuales no cubren todos los dispositivos.
 
 ## Exportación administrativa de voluntarios
 

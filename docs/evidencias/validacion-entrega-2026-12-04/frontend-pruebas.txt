@@ -1,0 +1,6 @@
+Comando: npm --prefix frontend test
+ℹ tests 79
+ℹ pass 79
+ℹ fail 0
+ℹ skipped 0
+ℹ duration_ms 4375.3278

@@ -18,8 +18,6 @@ class ScannerUnavailable(APIException):
 
 
 def upload_block_reason():
-    if settings.DEPLOYMENT_TARGET == 'vercel':
-        return 'La carga de documentos está temporalmente bloqueada. El equipo debe habilitar el servicio seguro de archivos. Tu historial se conserva.'
     if not settings.CLAMAV_HOST and (settings.DOCUMENT_SCAN_REQUIRED or not settings.DEBUG):
         return 'La carga de documentos está temporalmente bloqueada porque el análisis antimalware no está disponible.'
     return ''

@@ -58,7 +58,7 @@ jobs:
         with:
           python-version: '3.13'
       - run: python scripts/check-docs.py
-      - run: sudo apt-get update && sudo apt-get install -y nginx openssl
+      - run: sudo apt-get update && sudo apt-get install -y nginx
       - run: python scripts/check-nginx-template.py
   release:
     name: Paquete de entrega validado
