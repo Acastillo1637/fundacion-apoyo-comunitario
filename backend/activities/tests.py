@@ -108,6 +108,47 @@ class ActivityTests(TestCase):
         return self.client.post(f'/api/activities/operations/events/{item.pk}/transition/',
                                 {'revision': item.revision if revision is None else revision, 'status': status, 'reason': reason}, content_type='application/json')
 
+    def test_expired_events_finish_once_with_system_audit(self):
+        from .services import finalize_expired_events
+        source = self.make_request()
+        now = timezone.now()
+        event = Event.objects.create(request=source, title='Actividad terminada',
+            starts_at=now-timedelta(hours=2), ends_at=now, status='open')
+        with patch('activities.services.timezone.now', return_value=now):
+            finalize_expired_events()
+            finalize_expired_events()
+        event.refresh_from_db()
+        self.assertEqual((event.status, event.revision), ('finished', 1))
+        transition = event.transitions.get()
+        self.assertIsNone(transition.actor)
+        self.assertEqual((transition.from_status, transition.to_status), ('open', 'finished'))
+        self.assertEqual(AuditEvent.objects.filter(action='event.finished.automatic', resource=f'event:{event.pk}', actor=None).count(), 1)
+
+    def test_automatic_finish_leaves_future_draft_and_cancelled_unchanged(self):
+        from .services import finalize_expired_events
+        source = self.make_request()
+        now = timezone.now()
+        events = [Event.objects.create(request=source, title='Control de estado',
+            starts_at=now-timedelta(hours=2), ends_at=end, status=status)
+            for status, end in [('open', now+timedelta(hours=1)), ('draft', now), ('cancelled', now)]]
+        finalize_expired_events()
+        for event in events:
+            previous = event.status
+            event.refresh_from_db()
+            self.assertEqual((event.status, event.revision), (previous, 0))
+            self.assertFalse(event.transitions.exists())
+
+    def test_only_authorized_list_access_triggers_automatic_finish(self):
+        source = self.make_request()
+        event = Event.objects.create(request=source, title='Actividad terminada',
+            starts_at=timezone.now()-timedelta(hours=2), ends_at=timezone.now()-timedelta(hours=1), status='open')
+        self.assertIn(self.public.get('/api/activities/operations/events/').status_code, [401, 403])
+        event.refresh_from_db()
+        self.assertEqual(event.status, 'open')
+        self.assertEqual(self.client.get('/api/activities/operations/events/?compact=1').status_code, 200)
+        event.refresh_from_db()
+        self.assertEqual(event.status, 'finished')
+
     def test_public_submission_saves_private_request_and_sends_confirmation(self):
         response = self.submit()
         self.assertEqual(response.status_code, 202)

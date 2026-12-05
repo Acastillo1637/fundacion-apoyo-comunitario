@@ -107,3 +107,5 @@ Pruebas ejecutadas: suite de 372 pruebas backend aprobada en PostgreSQL local ai
 - Conservar el respaldo cifrado externo y su clave por separado. Dos originales históricos están declarados no disponibles: no se recrean ni se presentan como documentos recuperados.
 - Repetir respaldos tras cambios relevantes y aplicar manualmente la política de conservación. No hay automatización de Drive, despliegue ni eliminación.
 - Los proveedores de correo, geocodificación y mapas tienen disponibilidad y límites propios. Las pruebas no constituyen pentest externo, certificación de accesibilidad ni dictamen legal.
+
+La integración de Almendra incorpora la finalización automática de convocatorias abiertas cuyo término ya pasó. Se ejecuta al consultar el listado autorizado de actividades, no mediante una tarea programada. Registra transición y auditoría como sistema, incrementa revisión y no duplica trazas al repetir la consulta. No modifica borradores, canceladas ni actividades futuras. La migración `activities.0011` permite autor nulo para esta actuación automática.
