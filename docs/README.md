@@ -38,7 +38,7 @@ Las copias exactas que sí requiere la arquitectura se conservan: `__init__.py` 
 
 ## Manual para entregar
 
-[Manual de usuarios por perfil](MANUAL_USUARIOS.md) y [copia PDF para entregar](entrega/Manual_usuarios_PRO12.pdf). Incluye voluntario, solicitante, secretaría y administrador, con capturas del ensayo; explica cómo opera la fundación mediante estos perfiles y qué falta confirmar para la entrega institucional.
+[Manual de usuarios por perfil](MANUAL_USUARIOS.md) y [copia PDF para entregar](entrega/Manual_usuarios_PRO12.pdf), versión 1.1: 19 páginas con identidad institucional, índice enlazado, instrucciones breves y capturas ampliadas. Incluye voluntario, solicitante, secretaría y administrador, además de la operación de la fundación y los aspectos por confirmar para la entrega institucional.
 
 [Manual de despliegue y operación en Word](entrega/Manual_despliegue_PRO12.docx) y [copia PDF](entrega/Manual_despliegue_PRO12.pdf), nueve páginas revisadas visualmente. Su fuente vigente es [DESPLIEGUE_PRO12.md](DESPLIEGUE_PRO12.md). Las copias de entrega no contienen credenciales.
 

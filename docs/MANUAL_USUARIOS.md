@@ -1,209 +1,364 @@
-# Manual de usuarios PRO-12
+# Manual de usuarios
 
 Fundación Apoyo Comunitario
 
 Conectamos personas, multiplicamos la ayuda
 
-Versión 1.0, 4 de diciembre de 2026. Plataforma: https://apoyo-comunitario.alumnos.itlopez.com
+Sistema de Gestión de Voluntariados, PRO-12. Versión 1.1, 4 de diciembre de 2026.
 
-Esta guía explica las acciones de cada perfil. Las capturas corresponden al ensayo del 4 de diciembre y muestran cuentas ficticias; las fechas, cantidades y nombres pueden cambiar. No contiene contraseñas. Consulte el manual de despliegue para instalación, respaldos y recuperación técnica.
+Una guía para participar, solicitar apoyo y coordinar la ayuda de tu comunidad.
 
-**Dónde encontrar cada tema en el PDF**
+Plataforma: https://apoyo-comunitario.alumnos.itlopez.com
 
-- Acceso, registro y recuperación: página 2.
-- Voluntario, perfil, ubicación, documentos y participación: páginas 3 a 5.
-- Solicitante, empresas e instituciones: página 6.
-- Secretaría, actividades, matching, WhatsApp y reemplazos: páginas 7 a 10.
-- Administrador, usuarios y configuración: página 11.
-- Problemas frecuentes: página 12.
-- Entrega y operación de la fundación: página 13.
+Las capturas corresponden al ensayo del 4 de diciembre de 2026 y muestran cuentas ficticias. Los nombres, fechas y cantidades pueden cambiar. Este manual no contiene contraseñas; la instalación y los respaldos se explican en el manual de despliegue.
 
-## 1. Elegir el perfil y entrar
+## Encuentra tu recorrido
 
-- **Voluntario:** completa sus antecedentes, disponibilidad y documentos; consulta oportunidades y sus participaciones.
-- **Solicitante:** persona, empresa, institución o fundación que necesita apoyo; presenta y consulta sus propias solicitudes.
-- **Secretaría:** coordina solicitudes, actividades, candidatos, documentos, invitaciones y asistencia, según sus permisos.
-- **Administrador general:** administra cuentas, roles, catálogos y criterios de recomendación. Para coordinar actividades necesita acceso al espacio de operaciones.
+**Para:** Todos los perfiles
 
-No existe un quinto rol llamado Fundación. El equipo interno de Fundación Apoyo Comunitario utiliza Administración general o Secretaría. Una fundación externa que solicita voluntarios utiliza Solicitante. Una cuenta con varios perfiles puede cambiar de espacio mediante el selector lateral; el cambio no concede permisos nuevos.
+No necesitas leer el manual completo. Busca tu perfil y sigue el recorrido que corresponde a lo que quieres hacer.
 
-**Entrar:** abra la plataforma, seleccione Iniciar sesión, escriba su correo y contraseña y pulse Continuar a mi cuenta. Si configuró un segundo factor, complete el desafío. Use el menú lateral para navegar y Cerrar sesión cuando termine, especialmente en equipos compartidos.
+- **Voluntario.** Completa tus datos, indica cuándo puedes ayudar y revisa oportunidades y participaciones. Capítulos 3 a 7.
+- **Solicitante.** Pide apoyo para ti, una empresa, institución o fundación y consulta el avance de tu solicitud. Capítulo 8.
+- **Secretaría.** Organiza actividades, encuentra candidatos y coordina invitaciones, cupos y documentos. Capítulos 9 a 13.
+- **Administrador general.** Gestiona cuentas, roles, catálogos, criterios y solicitudes de privacidad. Capítulos 14 y 15.
 
-**Crear cuenta:** seleccione Regístrate aquí y elija Quiero ser voluntario o Necesito voluntariado. Complete los campos y consentimientos que correspondan. Para voluntarios son obligatorios el celular y una comuna válida del catálogo. El registro no exige confirmar el correo para entrar. Use un correo propio y escrito correctamente: lo necesitará para recuperar el acceso. La contraseña debe tener al menos 12 caracteres y superar las validaciones del formulario.
+### ¿Y el perfil de la fundación?
 
-**Recuperar acceso:** pulse ¿Olvidaste tu contraseña?, ingrese su correo y revise recibidos y spam. Abra el enlace completo del correo y establezca una contraseña nueva. No escriba manualmente la ruta de recuperación ni comparta el enlace. El mensaje de solicitud no garantiza que exista una cuenta con ese correo. Si no recibe el mensaje, compruebe la dirección y pida revisión al administrador; no necesita crear otra cuenta.
+El equipo de Fundación Apoyo Comunitario trabaja con Administración general y Secretaría. Una fundación externa que pide apoyo usa Solicitante. Si tu cuenta tiene más de un perfil, usa el selector de espacio del menú lateral.
 
-## 2. Voluntario: completar el perfil
+### Los lugares que más usarás
 
-1. Entre a Mi perfil o Mi cuenta desde su espacio de voluntario.
-2. Revise nombre y apellido. En Celular escriba únicamente los nueve dígitos chilenos, comenzando con 9; el prefijo +56 aparece separado. No lo repita en el campo.
-3. Escriba parte de su comuna, por ejemplo ren, y seleccione la comuna correcta de la lista. No use el campo para escribir un sector o una dirección.
-4. Pulse Guardar cambios y compruebe el mensaje de éxito. Si falta información obligatoria, corrija los campos señalados antes de continuar.
-5. Abra Preferencias de comunicación y compruebe el celular y la autorización de contacto por WhatsApp que solicita la plataforma. Guardar el número no envía mensajes.
+- **Menú lateral:** te lleva a las funciones de tu perfil.
+- **Mi cuenta o Mi perfil:** reúne tus datos personales y de contacto.
+- **Notificaciones:** muestra avisos y cambios que debes revisar.
 
-En Habilidades y profesión marque únicamente antecedentes que pueda respaldar. Las profesiones y competencias con requisitos documentales no quedan acreditadas por marcar una casilla. Cuando seleccione Otro oficio, escriba cuál es; también puede indicar que no tiene carrera universitaria. No se necesita una carrera para colaborar en funciones que no la exijan.
+> Consejo: Si una sección no aparece, comprueba primero el espacio seleccionado. Las opciones dependen de los permisos de tu cuenta.
 
-Apoyo escolar y primeros auxilios tienen requisitos de resguardo configurados: revise los documentos solicitados. Una habilidad declarada no sustituye un certificado aprobado y vigente. La revisión corresponde al personal autorizado; la plataforma no interpreta por sí sola antecedentes penales ni determina la idoneidad de una persona a partir del texto de un archivo.
+## Crea tu cuenta y entra
 
-En Disponibilidad marque los días y franjas en los que realmente puede participar, guarde y revise el resultado. Actualice las franjas si cambian sus horarios. Indicar disponibilidad no constituye una postulación ni reserva un cupo; además se comprueban superposiciones con actividades confirmadas.
+**Para:** Todos los perfiles
 
-![Panel del voluntario](evidencias/ensayo-final-2026-12-04/03-panel-voluntario.jpg)
+Abre la plataforma desde tu computador o celular y usa tu propio correo.
 
-## 3. Voluntario: ubicación y documentos
+1. Si es tu primera visita, selecciona **Regístrate aquí** y elige **Quiero ser voluntario** o **Necesito voluntariado**.
+2. Completa los datos y consentimientos. Si eres voluntario, debes indicar celular y comuna. La contraseña debe tener al menos **12 caracteres** y superar las validaciones del formulario.
+3. Con tu cuenta creada, escribe correo y contraseña y pulsa **Continuar a mi cuenta**. No necesitas confirmar el correo para entrar. Completa el segundo factor si lo configuraste.
 
-**Ubicación de referencia**
+### Si olvidaste la contraseña
 
-1. Abra Mi ubicación de referencia y compruebe la comuna.
-2. Complete los datos de dirección solicitados. Lea y acepte el consentimiento de geocodificación si desea calcular la ubicación a partir de su domicilio: el proveedor recibe la dirección para resolverla.
-3. Pulse Guardar y calcular ubicación. Si hay una coincidencia válida, la referencia se calcula y guarda; si aparecen alternativas, revise y use Confirmar este sector solo en la correcta. No invente coordenadas.
-4. Abra Ver mapa o elegir una referencia manual y compruebe el punto. Si es incorrecto, corrija dirección y comuna y vuelva a calcular. Si el servicio falla, puede elegir una referencia aproximada en el mapa y usar Guardar referencia manual, o informar al equipo.
-5. Compruebe el mensaje de guardado y actualice la referencia cuando cambie su ubicación. La comuna por sí sola no garantiza disponer de coordenadas calculadas.
+Pulsa **¿Olvidaste tu contraseña?**, escribe tu correo y revisa recibidos y spam. Abre el enlace completo del mensaje. Si no llega, comprueba la dirección y pide ayuda al administrador; no necesitas crear otra cuenta.
 
-Su ubicación se usa como referencia de proximidad para personal autorizado. No publique su domicilio en descripciones de actividades, solicitudes de ayuda o mensajes de soporte. El matching presenta distancia aproximada en línea recta, sin prometer recorridos ni tiempos de viaje.
+> Cuida tu acceso: No compartas contraseñas ni enlaces de recuperación. Selecciona Cerrar sesión al terminar en un equipo compartido.
 
-**Mis documentos**
+![Pantalla de inicio de sesión](evidencias/ensayo-final-2026-12-04/02-acceso.jpg)
 
-1. Seleccione el tipo de documento y cargue el archivo correspondiente. Se admiten PDF, JPEG y PNG hasta 10 MB, sujetos a los controles de carga.
-2. Complete las fechas o antecedentes exigidos y envíe. Compruebe que aparece el registro; no cierre la página mientras se procesa.
-3. Consulte el estado y las observaciones. La carga no equivale a aprobación; el análisis de seguridad tampoco acredita el contenido del certificado.
-4. Si fue rechazado o venció, corrija el problema y cargue una nueva versión según lo solicitado. No altere un documento ni presente certificados inventados.
+## Completa tu perfil de voluntario
 
-Los documentos pendientes, rechazados, vencidos o con original no disponible no satisfacen requisitos obligatorios. Si aparece Original no disponible, conserve el registro histórico y aporte una nueva copia cuando la tenga. Los archivos son privados; no comparta enlaces de descarga ni credenciales.
+**Para:** Voluntario
 
-## 4. Voluntario: oportunidades y participación
+Tu perfil permite al equipo saber cómo contactarte y en qué comuna puedes colaborar.
 
-1. Abra Oportunidades, revise fecha, horario, lugar, funciones y requisitos de la convocatoria.
-2. Use Postular si desea participar y la acción está disponible. Compruebe el resultado en Mis participaciones; una postulación no garantiza cupo.
-3. Si recibió una invitación dentro de la plataforma, abra su participación y revise sus condiciones antes de aceptar o rechazar.
-4. Después de aceptar, lea el estado resultante. El sistema comprueba requisitos, disponibilidad y capacidad; puede quedar en espera. Considere reservado su cupo únicamente cuando figure Confirmado.
-5. Si ya no puede asistir, use la cancelación disponible y avise al equipo para que gestione el reemplazo. No dé por cancelada su participación solamente por enviar un WhatsApp.
+1. Entra a **Mi perfil** o **Mi cuenta** y revisa nombre y apellido.
+2. En **Celular**, escribe nueve dígitos comenzando con 9. El prefijo **+56** ya está separado: no lo repitas.
+3. En **Comuna**, escribe parte del nombre y elige una opción. Por ejemplo, escribe **ren** y selecciona **Renca** si esa es tu comuna.
+4. Pulsa **Guardar cambios**. Corrige los campos señalados si aparece un error.
+5. En **Preferencias de comunicación**, comprueba el celular y la autorización de contacto por WhatsApp requerida para la coordinación.
 
-Una invitación como respaldo no ocupa un cupo titular. Su activación puede requerir una nueva invitación y aceptación. Consulte siempre el estado actual en la web, aunque antes haya conversado con secretaría.
+> Listo cuando: Ves el mensaje de guardado y tus datos se mantienen al volver a abrir el perfil. Guardar el celular no envía mensajes.
 
-Revise Notificaciones y Mis participaciones para conocer cambios. Las invitaciones pueden vencer: el plazo de una invitación ordinaria es hasta 48 horas o el inicio de la actividad, lo que ocurra primero. Si venció, solicite al equipo que revise una nueva invitación; no reutilice enlaces antiguos.
+![Panel del voluntario y menú de navegación](evidencias/ensayo-final-2026-12-04/03-panel-voluntario.jpg)
 
-En Solicitudes de privacidad puede pedir acceso, rectificación o eliminación, explicando lo necesario sin incluir contraseñas ni documentos de terceros. Todos los administradores activos reciben la solicitud en la plataforma. Pedir eliminación no borra automáticamente la cuenta. La descarga administrativa de la base no está disponible para voluntarios.
+## Cuenta qué sabes hacer y cuándo puedes ayudar
 
-![Oportunidades del voluntario](evidencias/ensayo-final-2026-12-04/04-oportunidades-voluntario.jpg)
+**Para:** Voluntario
 
-## 5. Solicitante: persona, empresa o institución
+No necesitas una carrera universitaria para todas las actividades. Lo importante es declarar tus conocimientos con honestidad y cumplir los requisitos de la función.
 
-1. Regístrese seleccionando Necesito voluntariado, o entre a su cuenta con rol Solicitante.
-2. Complete Mi cuenta con el tipo de entidad y sus datos reales de contacto. Si representa una empresa, institución o fundación, indique la entidad que efectivamente representa.
-3. Abra Nueva solicitud. Describa la necesidad, fecha y horario, ubicación, cantidad de personas y funciones requeridas. Revise los datos antes de enviar.
-4. Envíe una sola vez y espere la confirmación. Si hay un error de conexión, revise Mis solicitudes antes de crear otra para evitar duplicados.
-5. Abra Mis solicitudes y consulte el detalle, estado e información de actividades asociadas que la plataforma le permita ver.
+### Habilidades y profesión
 
-Presentar una solicitud no garantiza aprobación, convocatoria ni disponibilidad de voluntarios. La fundación evalúa los antecedentes y coordina el alcance. Si necesita corregir una solicitud ya enviada y no hay una acción de edición disponible, comuníquelo al equipo con la referencia de la solicitud.
+1. Abre **Habilidades y profesión** y marca tus antecedentes reales.
+2. Revisa si alguna opción pide un documento. Si eliges **Otro oficio**, escribe cuál es; también puedes indicar que no tienes carrera universitaria.
+3. Guarda y continúa en **Mis documentos** si debes presentar un certificado.
 
-Este perfil consulta sus propias solicitudes. No tiene acceso al catálogo privado de voluntarios, sus documentos o domicilios. Si además desea colaborar personalmente, un administrador puede asignar el rol de Voluntario; cambie de espacio para completar ese perfil.
+Marcar una profesión o habilidad no la acredita automáticamente. Cuando se exige un respaldo, debe estar aprobado y vigente. **Primeros auxilios** pide su certificado específico. **Apoyo escolar** exige certificado de antecedentes y consulta de inhabilidades para trabajar con menores de edad.
 
-La opción pública Solicitar apoyo tiene un circuito distinto y puede pedir confirmación del correo de la solicitud. Eso no significa que el registro de cuentas requiera verificar correo. Utilice su cuenta para mantener el seguimiento de nuevas solicitudes; solicitudes públicas antiguas no se incorporan automáticamente por coincidir el correo.
+### Disponibilidad
 
-![Panel del solicitante](evidencias/ensayo-final-2026-12-04/05-panel-solicitante.jpg)
+1. Abre **Disponibilidad** y marca los días y franjas en que puedes participar.
+2. Guarda y comprueba los horarios elegidos.
+3. Actualízalos cuando cambie tu disponibilidad.
 
-## 6. Secretaría: solicitudes y convocatorias
+> Recuerda: Marcar disponibilidad no reserva un cupo. Antes de confirmar una participación también se revisan requisitos y posibles cruces con otras actividades confirmadas.
 
-1. Cambie al espacio Secretaría y operaciones y abra Solicitudes y eventos.
-2. Revise cada solicitud, sus datos de contacto y necesidades. Registre la evaluación mediante las acciones de estado disponibles y deje una observación clara cuando corresponda.
-3. Para organizar la ayuda, cree o gestione la actividad vinculada. Defina nombre, fecha, horario, modalidad, ubicación y funciones con sus cupos.
-4. Configure los requisitos obligatorios, habilidades deseables y documentos exigidos. Si hay trabajo con niños u otra tarea sensible, aplique los requisitos y la revisión de resguardo correspondientes antes de confirmar personas.
-5. Revise el punto de la actividad en el mapa y corrija los datos si no corresponde. Distinga actividades presenciales y remotas; no asigne una dirección ficticia a una actividad remota.
-6. Guarde y revise el detalle. Abra la convocatoria cuando sus condiciones estén definidas; un borrador no equivale a una convocatoria abierta.
+### Antes de continuar
 
-Antes de cambiar fechas, funciones o requisitos de una convocatoria con participantes, revise el efecto sobre las personas ya invitadas y confirmadas, y comunique el cambio. No cambie fechas históricas para volver a usar una actividad finalizada en una exposición: cree una actividad futura autorizada.
+Comprueba que tus habilidades, documentos y horarios reflejen tu situación actual. Así el equipo podrá encontrarte para actividades adecuadas.
 
-Al cancelar, rechazar o finalizar, lea la confirmación y registre el motivo cuando se solicite. Consulte el historial para comprobar responsable, fecha y cambios. Una solicitud aprobada y una actividad con cupos confirmados son estados distintos.
+## Registra tu ubicación de referencia
 
-![Panel de secretaría](evidencias/ensayo-final-2026-12-04/06-panel-secretaria.jpg)
+**Para:** Voluntario
 
-## 7. Secretaría: matching y mapa
+La ubicación ayuda a estimar qué actividades están cerca de ti. No necesitas escribir coordenadas.
 
-1. Abra Matching y convocatoria y elija Encontrar candidatos en la actividad correcta.
-2. Revise los requisitos de la función y mantenga el filtro de elegibles para seleccionar personas que cumplen las condiciones evaluadas.
-3. Lea la puntuación y sus motivos: afinidad de habilidades, experiencia disponible y proximidad aproximada. Una puntuación alta no acredita por sí sola un requisito ni garantiza asistencia.
-4. Si necesita revisar exclusiones, quite el filtro de elegibles. Podrá consultar perfiles no elegibles y sus motivos; mostrarlos no autoriza confirmarlos.
-5. Seleccione una persona en el listado para destacar su punto en el mapa. Consulte los marcadores para identificar al candidato autorizado. El mapa corresponde a los resultados de la página actual; cambie de página para revisar otros.
-6. Si una persona no tiene coordenadas válidas, revise el aviso y solicite que actualice su ubicación. No todos los usuarios antiguos aparecen automáticamente en el mapa por tener comuna.
-7. Seleccione manualmente a quién contactar, comprobando función, condiciones y disponibilidad. La recomendación no asigna cupos automáticamente.
+1. Abre **Mi ubicación de referencia** y selecciona comuna y, si corresponde, sector.
+2. Escribe calle y número. Lee la información de privacidad y autoriza enviar la dirección a **Geoapify** para calcularla.
+3. Pulsa **Guardar y calcular ubicación**. Una coincidencia válida guarda la referencia; si aparecen alternativas, usa **Confirmar este sector** solo en la correcta.
+4. Abre **Ver mapa o elegir una referencia manual** para comprobar el punto. Si no corresponde, corrige los datos y vuelve a calcular.
 
-La distancia mostrada es en línea recta, no por calles. No la use como tiempo de traslado. La ausencia de mapa por una falla externa no acredita ni descarta requisitos documentales; revise los avisos y reintente la visualización.
+### Si no encuentra la dirección
 
-Los candidatos no elegibles pueden tener documentos pendientes o vencidos, restricciones, falta de disponibilidad o conflictos de horario. Corrija la causa real y vuelva a evaluar; no cambie el estado para forzar una asignación.
+Comprueba calle, número y comuna. Si falla el servicio, puedes elegir un punto aproximado en el mapa y usar **Guardar referencia manual**, o pedir ayuda al equipo.
 
-![Matching con filtro de elegibles desactivado](evidencias/ensayo-final-2026-12-04/08-mapa-todos.jpg)
+### Cómo se protege tu referencia
 
-## 8. Secretaría: WhatsApp e invitaciones
+La plataforma guarda un punto redondeado, no el domicilio completo de este formulario. El proveedor recibe la dirección para calcularlo. Solo tú y coordinación autorizada pueden consultar la referencia; otros voluntarios no pueden verla.
 
-1. Desde el candidato o ficha autorizada, revise el celular y la preferencia de comunicación. Prepare el contacto para la actividad y función correctas.
-2. Pulse la acción de WhatsApp. Se abre un mensaje personalizado en WhatsApp Web o en la aplicación; revise destinatario, fecha y lugar antes de enviarlo allí.
-3. Si cerró WhatsApp o no envió, vuelva a abrirlo desde el mismo contacto. La reapertura no crea una nueva invitación ni acredita un envío.
-4. Solamente después de enviarlo realmente, regrese a la plataforma y pulse Confirmar envío. Revise la confirmación antes de aceptarla. Esta es una declaración manual del personal, no una constancia de entrega o lectura de WhatsApp.
-5. Registre después la respuesta real: aceptación, rechazo o sin respuesta, según corresponda. Registrar aceptación en el seguimiento de contacto no asigna por sí solo un cupo.
-6. Use Confirmar participación cuando corresponda. El sistema vuelve a comprobar requisitos, disponibilidad y cupos. Compruebe el estado final en Participantes y asistencia.
+> Listo cuando: Aparece el mensaje de guardado y el punto corresponde a tu sector. Elegir comuna por sí solo no garantiza tener coordenadas.
 
-El seguimiento distingue Pendiente de contacto, Contacto iniciado, Invitación enviada, Aceptada, Rechazada, Sin respuesta y Cancelada. La apertura de WhatsApp y la confirmación manual conservan registros separados con responsable y fecha. Actualizar la página conserva el seguimiento guardado.
+> Recuerda: Las distancias del matching son en línea recta, no por calles ni tiempos de viaje.
 
-No confirme envíos para probar el botón. Si registró algo incorrecto, deje una corrección explícita o cancele el seguimiento según las acciones disponibles, conservando su historial. Nunca borre auditoría ni afirme que el voluntario recibió o leyó el mensaje sin evidencia.
+## Sube y revisa tus documentos
 
-La integración utiliza enlaces oficiales y envío manual. No envía automáticamente, no requiere WhatsApp Business Platform y no mantiene una conexión que observe lo que sucede dentro de WhatsApp.
+**Para:** Voluntario
 
-![Acciones de seguimiento de WhatsApp](evidencias/ensayo-final-2026-12-04/09-ranking-whatsapp-pendiente.jpg)
+Los certificados permiten revisar requisitos de determinadas funciones. Cada documento debe corresponder a su titular y al tipo solicitado.
 
-## 9. Secretaría: documentos, cupos y reemplazos
+1. Abre **Mis documentos** y selecciona el tipo de documento.
+2. Adjunta el archivo y completa los datos o fechas solicitados. Se admiten **PDF, JPEG y PNG de hasta 10 MB**, sujetos a controles de carga.
+3. Envía y espera a que termine el procesamiento.
+4. Revisa el estado y las observaciones. Si debes corregir o renovar, carga una nueva versión.
 
-**Revisión documental:** abra Revisión documental, seleccione el registro y compruebe titular, tipo, contenido y vigencia. Descargue únicamente cuando sea necesario para la revisión autorizada. Apruebe solo evidencia válida; rechace con observaciones concretas cuando deba corregirse. No incluya información sensible innecesaria en notas. Un análisis de seguridad limpio no demuestra autenticidad ni habilitación profesional.
+### Cómo interpretar el resultado
 
-Para tareas con menores, revise los antecedentes y verificaciones exigidos por la actividad y aplique las restricciones autorizadas cuando correspondan. No deduzca culpabilidad por una acusación ni confunda la carga de un certificado con autorización para trabajar con niños. Si falta evidencia, mantenga la participación sin confirmar y eleve la revisión al responsable autorizado.
+- **Pendiente:** el equipo aún debe evaluarlo; no cuenta como aprobado.
+- **Validado y vigente:** puede respaldar el requisito que le corresponde.
+- **Rechazado o vencido:** revisa la observación y presenta una nueva versión cuando corresponda.
+- **Original no disponible:** se conserva el historial, pero falta el archivo; aporta una nueva copia si la tienes.
 
-**Participantes y asistencia:** seleccione la actividad y función; revise confirmados, pendientes, espera y respaldos. Respete los estados: la invitación, el contacto, la aceptación registrada y el cupo confirmado no son equivalentes. Ante falta de capacidad no fuerce una confirmación: gestione espera o respaldo mediante las acciones habilitadas.
+> Importante: Subir un archivo no equivale a aprobarlo. El control de seguridad tampoco acredita la autenticidad del certificado.
 
-**Reemplazo:** registre primero la baja de la persona que no asistirá, con su motivo. Vuelva al matching para evaluar candidatos vigentes o revise un respaldo. Al activar un respaldo se genera una invitación titular que requiere su aceptación; no ocupa automáticamente el cupo. Compruebe nuevamente el resultado y comunique la coordinación a la persona seleccionada.
+### Cuida tus antecedentes
 
-**Asistencia e historial:** registre lo ocurrido, no una estimación previa, y consulte el historial de la actividad y participación. La finalización de la actividad no sustituye la asistencia individual. Si hay un error, use las correcciones autorizadas y deje trazabilidad.
+Los archivos son privados. No compartas enlaces de descarga, no subas documentos ajenos ni certificados inventados para completar requisitos.
 
-Los originales históricos declarados no disponibles se conservan como registros, pero no sirven para acreditar elegibilidad. Pida una nueva versión al titular; no genere documentos sustitutivos ficticios para completar la demostración.
+## Encuentra una actividad y revisa tu cupo
 
-## 10. Administrador: usuarios y configuración
+**Para:** Voluntario
 
-1. Abra Administrar usuarios. Busque por nombre o correo y use los filtros; entre al detalle antes de modificar.
-2. Para una cuenta nueva, use el alta por invitación con el correo correcto y los roles necesarios. El titular establece personalmente su contraseña mediante el correo y completa su incorporación; no acepte consentimientos por él.
-3. Para cambios de rol o estado, compruebe la cuenta afectada, registre un motivo claro y confirme. Si la ficha quedó desactualizada, recargue y revise los datos antes de reintentar.
-4. No utilice otra cuenta para eludir protecciones sobre su propio rol, cuentas técnicas o el último administrador activo. Una desactivación revoca sesiones desde las siguientes peticiones; no borra el historial.
-5. Si el titular perdió acceso, use el envío del enlace de recuperación disponible. No solicite ni comunique su contraseña.
+1. Abre **Oportunidades** y revisa fecha, horario, lugar, función y requisitos.
+2. Usa la acción de postulación disponible si deseas participar.
+3. En **Mis participaciones**, consulta el resultado. Si recibiste una invitación, revisa sus condiciones antes de aceptar.
+4. Comprueba el estado: tu cupo está reservado cuando figura **Confirmado**. También puedes quedar en espera.
+5. Si no podrás asistir, usa la cancelación disponible y avisa al equipo para que gestione un reemplazo.
 
-**Exportar voluntarios (CSV):** disponible para administración autorizada, con la comprobación de identidad que solicite la sesión. Abra el archivo en una herramienta compatible con CSV de separador punto y coma. Contiene datos de contacto: guárdelo de forma privada y no lo suba al repositorio ni lo distribuya como evidencia pública. La descarga queda registrada. No es una copia completa para restaurar el sistema.
+> Recuerda: Postular o conversar por WhatsApp no reserva un cupo. Aceptar como respaldo tampoco ocupa un cupo titular; revisa siempre el estado en la web.
 
-**Catálogos:** revise profesiones, habilidades y tipos documentales antes de crear elementos. Evite duplicados, distinga habilidad declarada de profesión acreditada y configure los respaldos correspondientes. Una opción nueva no debe permitir eludir certificados obligatorios.
+Las invitaciones ordinarias vencen a las 48 horas o al comenzar la actividad, lo que ocurra primero. Si venció, pide al equipo que revise una nueva invitación.
 
-**Criterios de recomendación:** revise los pesos configurables, guarde una combinación válida cuya suma sea 100 y compruebe el ranking. Los pesos cambian el orden de candidatos; no eliminan requisitos excluyentes ni autorizan cupos. Justifique cambios que afecten la selección.
+![Oportunidades disponibles para el voluntario](evidencias/ensayo-final-2026-12-04/04-oportunidades-voluntario.jpg)
 
-**Privacidad:** revise las solicitudes notificadas a los administradores activos, registre su gestión y respuesta. Una solicitud de eliminación requiere evaluar los datos y plazos aplicables; no equivale a desactivar o borrar automáticamente. Evite copiar documentos sensibles en las respuestas.
+## Solicita apoyo para ti o tu organización
 
-## 11. Problemas frecuentes y uso seguro
+**Para:** Solicitante
 
-- **No aparece una sección:** revise el espacio activo. Si no tiene el permiso, solicítelo al administrador; cambiar la dirección del navegador no concede acceso.
-- **No permite entrar:** compruebe correo y contraseña. Si hay un error de seguridad de sesión, recargue la página oficial y vuelva a intentar; si persiste, comunique el mensaje al equipo técnico, sin desactivar controles del navegador.
-- **No guarda el perfil:** complete los campos señalados, seleccione la comuna del catálogo y compruebe que el celular tenga nueve dígitos y comience con 9.
-- **No aparece un candidato en el mapa:** revise coordenadas, filtro y página de resultados. Un usuario existente puede carecer de ubicación calculada.
-- **No aparece como elegible:** revise el motivo, documentos vigentes y aprobados, restricciones, disponibilidad y superposiciones. Declarar una habilidad no satisface automáticamente sus requisitos.
-- **WhatsApp no abre:** revise bloqueos de ventanas, instalación o acceso a WhatsApp Web y celular autorizado. Puede reabrir el mismo contacto. No pulse Confirmar envío si no lo envió.
-- **Invitación vencida o cupo agotado:** actualice la actividad y solicite una nueva evaluación al equipo. Una conversación por WhatsApp no sobrepasa las validaciones de la plataforma.
-- **Archivo pendiente o no disponible:** espere el procesamiento cuando corresponda, revise observaciones y aporte una nueva versión si se requiere. No intente acceder a archivos de otra persona.
-- **Error al guardar por cambios de otro usuario:** recargue, compare el estado y repita solo si la acción sigue correspondiendo. Compruebe primero si ya quedó registrada.
+Este recorrido sirve para personas, empresas, instituciones y fundaciones que necesitan voluntarios.
 
-Use una cuenta personal por responsable, contraseñas distintas y segundo factor cuando esté configurado. No comparta sesiones, capturas con datos privados ni enlaces de recuperación. Informe un incidente con sección, hora y mensaje observado, omitiendo contraseñas, tokens y archivos personales. El equipo técnico necesita estos datos para investigar; el manual no promete tiempos de respuesta que la fundación no ha definido.
+1. Entra con tu perfil **Solicitante** y completa **Mi cuenta** con el tipo de entidad y sus datos de contacto.
+2. Abre **Nueva solicitud**. Describe necesidad, fecha, horario, ubicación, funciones y cantidad de personas.
+3. Revisa y envía una sola vez. Consulta el avance en **Mis solicitudes**.
 
-## 12. Lista de entrega y operación de la fundación
+> Recuerda: Solicitar apoyo no garantiza aprobación ni disponibilidad de voluntarios. La fundación evaluará el alcance.
 
-Antes de entregar accesos, acuerden quién administra cuentas, revisa documentos, coordina actividades y responde solicitudes de privacidad. Asignen responsables reales y suplentes; el sistema no designa personas por sí solo.
+Si necesitas corregir una solicitud y no aparece edición, comunica el cambio al equipo indicando su referencia. Ante un error de conexión, comprueba primero Mis solicitudes antes de repetir el envío.
 
-Para la demostración, elijan una convocatoria futura y cuentas ficticias autorizadas. Recorran perfil, disponibilidad, documentos, matching, mapa, contacto y estado de participación. Si no envían un mensaje real, deténganse antes de Confirmar envío. No presenten datos ficticios como beneficiarios o convenios reales.
+La opción pública Solicitar apoyo tiene un circuito separado que puede pedir confirmar el correo de la solicitud. Para mantener seguimiento propio, utiliza tu cuenta al presentar nuevas solicitudes.
 
-La entrega técnica dispone de manual de despliegue e informe de ensayo, con pruebas y límites documentados. Para el cierre operativo faltan confirmar responsables institucionales, periodicidad de respaldos y revisión de conservación, custodia externa de la clave de recuperación y transferencia privada de accesos. No incluyan secretos en este manual ni en GitHub.
+![Panel de seguimiento del solicitante](evidencias/ensayo-final-2026-12-04/05-panel-solicitante.jpg)
 
-Conserven un respaldo actualizado después de cambios relevantes y verifiquen su recuperación según el manual técnico. La evidencia de restauración existente es de una copia anterior a las acciones del último ensayo; no acredita que esas acciones posteriores estén en esa copia. Dos originales históricos siguen declarados no disponibles y no se recuperan a partir de un registro sin archivo.
+## Organiza solicitudes y actividades
 
-El hosting corresponde al entorno académico del curso. Antes de utilizarlo como servicio permanente, acuerden su continuidad y quién asumirá operación, actualizaciones, correo, dominio y recuperación. La validación realizada no equivale a certificación de seguridad ni a garantía de ausencia de vulnerabilidades.
+**Para:** Secretaría
 
-Referencias de entrega: [manual técnico](DESPLIEGUE_PRO12.md), [ensayo final](CIERRE_WEB.md), [política de conservación](../config/retention-policy.json) e [índice documental](README.md).
+1. Selecciona **Secretaría y operaciones** y abre **Solicitudes y eventos**.
+2. Revisa la necesidad y registra la evaluación con las acciones disponibles.
+3. Crea o gestiona la actividad. Define fecha, horario, modalidad, ubicación, funciones y cupos.
+4. Configura habilidades y requisitos obligatorios, incluidos documentos. Comprueba la ubicación en el mapa.
+5. Guarda, revisa el detalle y abre la convocatoria cuando sus condiciones estén listas.
+
+> Antes de confirmar: Si hay trabajo con menores u otras tareas sensibles, aplica los requisitos documentales y la revisión de resguardo correspondientes.
+
+Si cambias una actividad con personas invitadas o confirmadas, revisa el efecto y comunica el cambio. Para rechazar, cancelar o finalizar, lee la confirmación y deja el motivo solicitado.
+
+![Panel de coordinación de secretaría](evidencias/ensayo-final-2026-12-04/06-panel-secretaria.jpg)
+
+## Encuentra candidatos con el matching
+
+**Para:** Secretaría
+
+El matching recomienda personas según requisitos, habilidades, experiencia disponible y proximidad. La selección final corresponde al equipo autorizado.
+
+1. Abre **Matching y convocatoria** y pulsa **Encontrar candidatos** en la actividad correcta.
+2. Revisa función y requisitos. Con el filtro de elegibles ves quienes cumplen las condiciones evaluadas.
+3. Lee puntuación y motivos. Selecciona una persona para destacar su punto en el mapa.
+4. Desactiva el filtro si necesitas revisar exclusiones: verás perfiles no elegibles y sus motivos; mostrarlos no permite confirmarlos.
+
+> Cómo leer el mapa: Muestra la página actual de resultados. Si falta un punto, revisa la ubicación del perfil. La distancia es aproximada y en línea recta, sin tiempos de traslado.
+
+![Candidatos y mapa con el filtro de elegibles desactivado](evidencias/ensayo-final-2026-12-04/08-mapa-todos.jpg)
+
+## Invita por WhatsApp y registra lo ocurrido
+
+**Para:** Secretaría
+
+1. Revisa el celular y prepara el contacto para la actividad y función correctas.
+2. Pulsa **Contactar por WhatsApp** y envía el mensaje manualmente allí. Si no lo enviaste, usa **Volver a abrir WhatsApp** desde el mismo contacto.
+3. Solo después de enviarlo, regresa a la web y pulsa **Confirmar envío**.
+4. Registra la respuesta real. **Registrar aceptación** guarda la respuesta, pero no asigna cupo. Usa **Confirmar participación** cuando corresponda y comprueba el resultado.
+
+> Son tres acciones distintas: Abrir WhatsApp inicia el contacto. Confirmar envío registra tu declaración de envío. Confirmar participación vuelve a revisar requisitos, disponibilidad y cupos.
+
+La web no comprueba entrega ni lectura. Apertura y confirmación conservan fecha y responsable por separado, incluso después de recargar. Reabrir el mismo contacto no crea otra invitación.
+
+![Acciones para reabrir WhatsApp y confirmar el envío](evidencias/ensayo-final-2026-12-04/09-ranking-whatsapp-pendiente.jpg)
+
+## Gestiona cupos, reemplazos y asistencia
+
+**Para:** Secretaría
+
+### Confirma lo que realmente está acordado
+
+1. Abre **Participantes y asistencia** y elige actividad y función.
+2. Revisa confirmados, pendientes, espera y respaldos.
+3. Usa la confirmación disponible. Se comprueban otra vez requisitos, horarios y capacidad.
+4. Si no hay cupo, gestiona espera o respaldo; no cambies datos para forzar una confirmación.
+
+### Si una persona se baja
+
+1. Registra la cancelación de su participación y el motivo.
+2. Busca nuevos candidatos en matching o revisa un respaldo.
+3. Al activar un respaldo se genera una nueva invitación titular que requiere su aceptación; no ocupa el cupo automáticamente.
+4. Comprueba el estado final y comunica la coordinación a la persona elegida.
+
+### Después de la actividad
+
+Registra la asistencia según lo ocurrido. Finalizar la actividad no reemplaza la asistencia individual. Consulta el historial ante dudas.
+
+> Si te equivocaste: Usa las correcciones autorizadas y deja una observación clara. Conserva el historial; no borres registros para ocultar el error.
+
+Un contacto iniciado, envío confirmado o respuesta registrada no equivale a cupo confirmado sin revisar la participación.
+
+## Revisa documentos con criterio y resguardo
+
+**Para:** Secretaría y personal autorizado
+
+1. Abre **Revisión documental** y selecciona el registro.
+2. Comprueba titular, tipo, contenido y vigencia. Descarga solo lo necesario para la revisión.
+3. Aprueba únicamente evidencia válida para el requisito correspondiente.
+4. Si hay un problema, rechaza con una observación concreta que permita corregirlo.
+5. Comprueba el resultado y el historial.
+
+### Actividades con menores
+
+Aplica los antecedentes y verificaciones exigidos antes de confirmar personas. Un certificado cargado no equivale a autorización para trabajar con niños. Si falta evidencia o hay una situación que requiere evaluación, mantén la participación sin confirmar y consulta al responsable autorizado.
+
+Al revisar los documentos de resguardo, comprueba identidad, autenticidad y consulta oficial. Completa la confirmación expresa de ausencia de impedimentos, una conclusión breve y la fecha futura de renovación solicitadas. No transcribas datos penales sensibles.
+
+La plataforma no interpreta automáticamente antecedentes penales ni determina culpabilidad por acusaciones. La revisión y las restricciones corresponden al personal autorizado, con información pertinente.
+
+### Originales históricos no disponibles
+
+Conserva su historial y pide una nueva versión al titular. Un registro sin archivo no satisface un requisito documental.
+
+> Cuida la privacidad: Evita copiar datos sensibles en observaciones o capturas. Un archivo que pasa el control de seguridad todavía requiere revisar contenido y autenticidad.
+
+## Administra cuentas y accesos
+
+**Para:** Administrador general
+
+1. Abre **Administrar usuarios**, busca por nombre o correo y entra al detalle correcto.
+2. Para una cuenta nueva, usa el alta por invitación con correo y roles necesarios. El titular recibe el enlace para establecer su contraseña.
+3. Para cambiar roles o estado, revisa la cuenta, escribe el motivo y confirma. Si la ficha cambió, recarga antes de reintentar.
+4. Si perdió acceso, envía el enlace de recuperación disponible. No pidas su contraseña.
+
+> Ten presente: Desactivar no borra el historial. El sistema protege cambios sobre tu propio rol, las cuentas técnicas y el último administrador activo.
+
+Los consentimientos los completa su titular. Asigna solo los accesos necesarios; para coordinar actividades la cuenta debe tener acceso a operaciones.
+
+![Búsqueda de cuentas desde administración](evidencias/ensayo-final-2026-12-04/13-administracion-filtro.jpg)
+
+## Configura catálogos y atiende privacidad
+
+**Para:** Administrador general
+
+### Catálogos
+
+Antes de crear una profesión, habilidad o tipo documental, comprueba si ya existe. Distingue habilidad declarada de profesión acreditada y configura sus respaldos. Una opción nueva no debe permitir eludir certificados obligatorios.
+
+### Criterios de recomendación
+
+Guarda pesos válidos que sumen **100** y comprueba el ranking. Justifica cambios que afecten la selección. Los pesos ordenan candidatos; no eliminan requisitos obligatorios ni asignan cupos.
+
+### Exportación de voluntarios
+
+Usa **Exportar voluntarios (CSV)** cuando sea necesario y completa la comprobación de identidad solicitada. El archivo usa separador punto y coma y contiene datos de contacto: guárdalo de forma privada. La descarga queda registrada y no es un respaldo completo del sistema.
+
+### Solicitudes de privacidad
+
+Los usuarios pueden pedir acceso, rectificación o eliminación desde **Solicitudes de privacidad**. Los administradores activos reciben la notificación y deben registrar gestión y respuesta. Pedir eliminación no borra una cuenta automáticamente.
+
+> Importante: No publiques exportaciones, documentos ni contraseñas en GitHub. Resuelve las solicitudes de privacidad según los plazos y responsabilidades de la fundación.
+
+## Resuelve las dudas más frecuentes
+
+**Para:** Todos los perfiles
+
+### No puedo entrar
+
+Comprueba correo y contraseña. Ante un error de seguridad de sesión, recarga la página oficial. Si persiste, informa el mensaje al equipo; no desactives protecciones del navegador.
+
+### No puedo guardar mi perfil
+
+Revisa los campos señalados, elige la comuna de la lista y escribe nueve dígitos de celular comenzando con 9, sin repetir +56.
+
+### No aparece en el mapa o no es elegible
+
+Revisa ubicación, filtro y página. Para elegibilidad, consulta el motivo: documentos, disponibilidad, restricciones o cruces de horario. Declarar una habilidad no reemplaza certificados.
+
+### WhatsApp no abre o la invitación venció
+
+Revisa ventanas emergentes y acceso a WhatsApp Web o la aplicación. Puedes reabrir el mismo contacto. Si la ronda venció, secretaría debe revisar una nueva ronda con justificación. No confirmes un envío que no hiciste.
+
+### El archivo está pendiente o no disponible
+
+Espera el procesamiento cuando corresponda y revisa observaciones. Si falta el original o debes renovarlo, aporta una nueva versión.
+
+> Para pedir ayuda: Indica sección, hora y mensaje observado. No envíes contraseñas, enlaces de recuperación ni documentos por canales no autorizados.
+
+Si otra persona cambió un registro mientras trabajabas, recarga y revisa antes de repetir: la acción puede haber quedado guardada.
+
+## Mantén una operación ordenada
+
+**Para:** Equipo de la fundación
+
+### Al comenzar la jornada
+
+- Revisa notificaciones y cambios en solicitudes o actividades.
+- Comprueba fechas, cupos, invitaciones y documentos pendientes.
+- Usa tu propia cuenta y el espacio correspondiente a tu tarea.
+
+### Al terminar una gestión
+
+- Comprueba el mensaje de guardado y el estado final.
+- Registra solo lo que ocurrió y deja el motivo solicitado.
+- Cierra sesión en equipos compartidos.
+
+### Para entregar y continuar el servicio
+
+Acuerden responsables y suplentes de usuarios, documentos, actividades y privacidad; calendario de respaldos; revisión de conservación y custodia de la clave de recuperación. Entreguen accesos por un canal privado.
+
+El manual técnico explica respaldos y recuperación; el informe de ensayo conserva resultados y límites. Dos originales históricos siguen no disponibles. La restauración de prueba corresponde a una copia anterior al último ensayo: generen una copia actualizada tras cambios relevantes.
+
+Para la exposición, usen una convocatoria futura y cuentas ficticias autorizadas. Si no envían un WhatsApp real, deténganse antes de Confirmar envío. Acuerden la continuidad del hosting académico antes de usarlo de forma permanente.
+
+> Documentos de apoyo: Manual de despliegue, informe del ensayo y política de conservación. Esta guía explica el uso; no es una certificación de seguridad ni reemplaza decisiones institucionales.
