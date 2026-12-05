@@ -50,6 +50,8 @@ export { default as Notifications } from './Notifications';
 
 export default function Participants({ mode = 'participants', initialEventId = null, onEventChange }) {
   const candidateRequest = useRef(0);
+  const candidateAbort = useRef(null);
+  const participantRequest = useRef(0), participantAbort = useRef(null);
   const [pendingDecision, setPendingDecision] = useState(null);
   const [eventFilters, setEventFilters] = useState(emptyFilters);
   const [candidatesLoading, setCandidatesLoading] = useState(false);
@@ -69,24 +71,30 @@ export default function Participants({ mode = 'participants', initialEventId = n
   useEffect(() => { if (initialEventId) open(initialEventId); }, [initialEventId]);
   async function load() {
     if (!event) return;
+    const version = ++participantRequest.current;
+    participantAbort.current?.abort();
+    const controller = new AbortController(); participantAbort.current = controller;
     setError('');
-    try { const [main, reserve] = await Promise.all([api(`activities/operations/events/${event.id}/participants/?page=${page}${mode === 'participants' ? '&assignment=primary' : '&compact=1'}`), mode === 'participants' ? api(`activities/operations/events/${event.id}/participants/?page=${backupPage}&assignment=backup`) : Promise.resolve(null)]); setParticipants(main); setBackups(reserve); }
-    catch (err) { setError(err.message); }
+    try { const [main, reserve] = await Promise.all([api(`activities/operations/events/${event.id}/participants/?page=${page}${mode === 'participants' ? '&assignment=primary' : '&compact=1'}`, {signal:controller.signal}), mode === 'participants' ? api(`activities/operations/events/${event.id}/participants/?page=${backupPage}&assignment=backup`, {signal:controller.signal}) : Promise.resolve(null)]); if (version === participantRequest.current) { setParticipants(main); setBackups(reserve); } }
+    catch (err) { if (err.name !== 'AbortError' && version === participantRequest.current) setError(err.message); }
   }
   async function loadCandidates() {
     if (mode !== 'matching' || !event || !position) return;
     const requestId = ++candidateRequest.current;
+    candidateAbort.current?.abort();
+    const controller = new AbortController();
+    candidateAbort.current = controller;
     const path = `activities/operations/events/${event.id}/positions/${position}/candidates/?page=${candidatePage}&eligible_only=${eligibleOnly ? '1' : '0'}`;
     const snapshot = readSnapshot(path);
     setCandidates(snapshot);
     setCandidatesLoading(true);
-    try { const data = await api(path); if (requestId === candidateRequest.current) setCandidates(data); }
-    catch (err) { if (requestId === candidateRequest.current) setError(err.message); }
+    try { const data = await api(path, {signal:controller.signal}); if (requestId === candidateRequest.current) setCandidates(data); }
+    catch (err) { if (err.name !== 'AbortError' && requestId === candidateRequest.current) setError(err.message); }
     finally { if (requestId === candidateRequest.current) setCandidatesLoading(false); }
   }
-  useEffect(() => { setParticipants(null); load(); }, [event?.id, page, backupPage]);
+  useEffect(() => { setParticipants(null); load(); return () => { participantRequest.current++; participantAbort.current?.abort(); }; }, [event?.id, page, backupPage]);
   useEffect(() => { setCandidates(null); setSelectedCandidate(null); }, [event?.id, position, candidatePage, eligibleOnly]);
-  useEffect(() => { loadCandidates(); return () => { candidateRequest.current++; }; }, [event?.id, event?.revision, position, candidatePage, mode, eligibleOnly]);
+  useEffect(() => { loadCandidates(); return () => { candidateRequest.current++; candidateAbort.current?.abort(); }; }, [event?.id, event?.revision, position, candidatePage, mode, eligibleOnly]);
   async function invite(profileId, assignment = 'primary', positionId = position) {
     setBusy(true); setError(''); setMessage('');
     try { await api(`activities/operations/events/${event.id}/participants/`, { method: 'POST', body: JSON.stringify({ profile_id: profileId, position_id: Number(positionId), assignment }) }); setMessage(`Invitación como ${assignment === 'backup' ? 'respaldo' : 'titular'} creada. La persona puede responder desde su cuenta.`); await load(); await loadCandidates(); }

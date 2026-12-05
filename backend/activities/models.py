@@ -79,6 +79,8 @@ class Event(models.Model):
     status = models.CharField(max_length=20, choices=Status.choices, default=Status.DRAFT)
     revision = models.PositiveIntegerField(default=0)
     created_at = models.DateTimeField(auto_now_add=True)
+    creation_key = models.UUIDField(null=True, blank=True, unique=True, editable=False)
+    creation_fingerprint = models.CharField(max_length=64, blank=True, default='', editable=False)
 
     class Meta:
         ordering = ['starts_at', 'pk']

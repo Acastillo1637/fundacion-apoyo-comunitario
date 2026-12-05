@@ -1,7 +1,12 @@
+import hashlib
+import json
+from uuid import UUID
+
 from django.conf import settings
+from django.core.serializers.json import DjangoJSONEncoder
 from django.core import signing
 from django.core.mail import send_mail
-from django.db import transaction, models
+from django.db import IntegrityError, transaction, models
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from rest_framework.exceptions import APIException, PermissionDenied, ValidationError
@@ -14,6 +19,13 @@ from .models import Event, EventChange, EventPosition, EventTransition, RequestT
 class Conflict(APIException):
     status_code = 409
     default_detail = 'La información cambió en otra sesión. Recarga antes de continuar.'
+
+
+class CreationEncoder(DjangoJSONEncoder):
+    def default(self, value):
+        if isinstance(value, models.Model):
+            return {'model': value._meta.label_lower, 'pk': str(value.pk)}
+        return super().default(value)
 
 
 def require_operator(request):
@@ -135,10 +147,33 @@ def transition_request(request, request_id, data):
 def create_event(request, request_id, data):
     require_operator(request)
     source = get_object_or_404(ServiceRequest.objects.select_for_update(), pk=request_id)
+    key = request.headers.get('Idempotency-Key')
+    fingerprint = ''
+    if key:
+        try:
+            key = UUID(key)
+        except (ValueError, AttributeError):
+            raise ValidationError('Idempotency-Key debe ser un UUID válido.')
+        fingerprint = hashlib.sha256(json.dumps([str(request.user.pk), str(request_id), data],
+            cls=CreationEncoder, sort_keys=True).encode()).hexdigest()
+        previous = Event.objects.filter(creation_key=key).first()
+        if previous:
+            if previous.creation_fingerprint != fingerprint:
+                raise Conflict('La clave de envío ya se utilizó con otros datos. Revisa el evento creado.')
+            return previous
     if source.status != 'approved' or (not source.email_verified_at and not source.requester_id):
         raise ValidationError('Solo una solicitud aprobada y verificada puede generar eventos.')
     positions = data.pop('positions')
-    item = Event.objects.create(request=source, **data)
+    try:
+        with transaction.atomic():
+            item = Event.objects.create(request=source, creation_key=key,
+                creation_fingerprint=fingerprint, **data)
+    except IntegrityError:
+        # Different source requests do not share the source lock. A unique
+        # creation key still prevents duplication across them.
+        if key and Event.objects.filter(creation_key=key).exists():
+            raise Conflict('La clave de envío ya se utilizó. Revisa las convocatorias antes de repetir.')
+        raise
     replace_positions(item, positions)
     AuditEvent.objects.create(actor=request.user, action='event.created', resource=f'event:{item.pk}')
     return item
@@ -228,26 +263,25 @@ def transition_event(request, event_id, data):
 
 @transaction.atomic
 def finalize_expired_events():
-    expired_events = Event.objects.select_for_update().filter(
+    # Independent requests must not wait for events another worker is already
+    # processing. SQLite's no-op locks remain only a development fallback.
+    from django.db import connection
+    lock_options = {'skip_locked': True} if connection.features.has_select_for_update_skip_locked else {}
+    expired_events = list(Event.objects.select_for_update(**lock_options).filter(
         status=Event.Status.OPEN,
         ends_at__lte=timezone.now()
-    ).order_by('pk')
-
+    ).order_by('pk')[:100])
+    if not expired_events:
+        return
+    EventTransition.objects.bulk_create([EventTransition(
+        event=item, actor=None, from_status=item.status,
+        to_status=Event.Status.FINISHED,
+        reason='Finalización automática por término de la actividad.'
+    ) for item in expired_events])
     for item in expired_events:
-        EventTransition.objects.create(
-            event=item,
-            actor=None,
-            from_status=item.status,
-            to_status=Event.Status.FINISHED,
-            reason='Finalización automática por término de la actividad.'
-        )
-
         item.status = Event.Status.FINISHED
         item.revision += 1
-        item.save(update_fields=['status', 'revision'])
-
-        AuditEvent.objects.create(
-            actor=None,
-            action='event.finished.automatic',
-            resource=f'event:{item.pk}'
-        )
+    Event.objects.bulk_update(expired_events, ['status', 'revision'])
+    AuditEvent.objects.bulk_create([AuditEvent(
+        actor=None, action='event.finished.automatic', resource=f'event:{item.pk}'
+    ) for item in expired_events])

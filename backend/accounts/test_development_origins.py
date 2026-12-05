@@ -4,10 +4,10 @@ import subprocess
 import sys
 
 from django.conf import settings
-from django.test import Client, SimpleTestCase
+from django.test import Client, TestCase
 
 
-class DevelopmentOriginTests(SimpleTestCase):
+class DevelopmentOriginTests(TestCase):
     def configured_origins(self, debug):
         env = {**os.environ, 'DJANGO_DEBUG': 'true' if debug else 'false',
                'DJANGO_CSRF_TRUSTED_ORIGINS': 'https://fundacion.example.test',

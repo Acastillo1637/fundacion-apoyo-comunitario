@@ -6,6 +6,8 @@ La [entrega vigente](ENTREGA_PRO12.md) reúne los manuales; el [acta de entrega]
 
 ## Guías vigentes
 
+Preparación para evaluación, todavía sin publicar: [concurrencia y carga EVA3](EVA3_CONCURRENCIA_CARGA.md).
+
 La [revisión de requisitos y duplicación](REVISION_REQUISITOS_PRO12.md) reúne evidencia por módulo, límites funcionales y comprobaciones del acceso público.
 
 | Tema | Guía |

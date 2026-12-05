@@ -117,7 +117,7 @@ def requests(request):
         rows = ServiceRequest.objects.filter(requester=owner).prefetch_related('transitions', 'events')
         page, items = pagination(request, rows)
         return Response({'results': [request_data(item) for item in items], 'count': rows.count(), 'page': page})
-    if limited(request, 'owned-request', 5):
+    if limited(request, 'owned-request', 5, identity=str(request.user.pk)):
         return Response({'detail': 'Demasiadas solicitudes. Intenta más tarde.'}, status=429)
     serializer = OwnedRequestSerializer(data=request.data)
     serializer.is_valid(raise_exception=True)

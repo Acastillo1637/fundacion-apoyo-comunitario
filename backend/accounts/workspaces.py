@@ -151,6 +151,7 @@ def summary(request):
 
 class CatalogSerializer(StrictSerializer):
     id = serializers.IntegerField(min_value=1, required=False)
+    revision = serializers.IntegerField(min_value=0, default=0)
     name = serializers.CharField(max_length=100)
     description = serializers.CharField(max_length=500, allow_blank=True, default='')
     is_active = serializers.BooleanField()
@@ -159,7 +160,7 @@ class CatalogSerializer(StrictSerializer):
 
 
 def catalog_data(item):
-    return {'id': item.pk, 'name': item.name, 'description': item.description, 'is_active': item.is_active,
+    return {'id': item.pk, 'name': item.name, 'description': item.description, 'is_active': item.is_active, 'revision': item.revision,
             **({'kind': item.kind} if isinstance(item, Profession) else {}),
             'required_documents': [document.pk for document in item.required_documents.all()] if hasattr(item, 'required_documents') else []}
 
@@ -181,6 +182,7 @@ def catalogs(request, kind):
     serializer.is_valid(raise_exception=True)
     values = dict(serializer.validated_data)
     identifier = values.pop('id', None)
+    revision = values.pop('revision')
     if (request.method == 'POST' and identifier is not None) or (request.method == 'PUT' and identifier is None):
         raise ValidationError('Envía un identificador solo al editar una entrada existente.')
     document_ids = values.pop('required_documents')
@@ -193,6 +195,9 @@ def catalogs(request, kind):
     try:
         with transaction.atomic():
             item = get_object_or_404(model.objects.select_for_update(), pk=identifier) if request.method == 'PUT' else model()
+            if identifier and item.revision != revision:
+                from activities.services import Conflict
+                raise Conflict('Este catálogo cambió en otra sesión. Recarga antes de guardar.')
             from volunteers.signals import DEGREE_NAME, SKILL_DOCUMENTS
             protected_documents = {DEGREE_NAME.casefold()} | {
                 name.casefold() for entries in SKILL_DOCUMENTS.values() for name, _ in entries}
@@ -210,6 +215,8 @@ def catalogs(request, kind):
                     item.kind = Profession.Kind.OTHER
                 elif item.kind == Profession.Kind.OTHER:
                     raise ValidationError('La opción Otro oficio no se puede convertir en una carrera. Crea una entrada nueva.')
+            if identifier:
+                item.revision += 1
             item.save()
             if kind != 'documents':
                 item.required_documents.set(document_ids)

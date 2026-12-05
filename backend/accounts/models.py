@@ -1,6 +1,6 @@
 import uuid
 from django.contrib.auth.models import AbstractUser, BaseUserManager
-from django.db import models
+from django.db import connections, models
 from django.db.models.functions import Lower
 from django.utils import timezone
 
@@ -25,6 +25,24 @@ class UserManager(BaseUserManager):
 
 
 class User(AbstractUser):
+    def _release_password_connection(self):
+        # PBKDF2/Argon2 work is CPU-bound and needs no database connection.
+        # Return a pooled connection before hashing, but NEVER close a live
+        # transaction or release row locks used by sensitive operations.
+        database = connections[self._state.db or 'default']
+        if (database.connection is not None and database.vendor == 'postgresql'
+                and not database.in_atomic_block and database.get_autocommit()
+                and database.settings_dict.get('OPTIONS', {}).get('pool')):
+            database.close()
+
+    def check_password(self, raw_password):
+        self._release_password_connection()
+        return super().check_password(raw_password)
+
+    def set_password(self, raw_password):
+        self._release_password_connection()
+        return super().set_password(raw_password)
+
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     username = None
     email = models.EmailField(unique=True)

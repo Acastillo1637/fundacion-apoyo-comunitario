@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { api } from '../api';
 import WhatsAppPhoneField from '../volunteers/WhatsAppPhoneField';
 import { Pagination } from './Participation';
@@ -64,9 +64,16 @@ export function GeneralWhatsappButton({ profileId }) {
 }
 
 export default function Contacts({ eventId, refreshKey = 0, onChanged }) {
+  const loadVersion = useRef(0), pendingLoad = useRef(null);
   const [data, setData] = useState(null), [page, setPage] = useState(1), [notes, setNotes] = useState({}), [error, setError] = useState(''), [busy, setBusy] = useState(false);
-  async function load() { try { setData(await api(`activities/operations/events/${eventId}/contacts/?page=${page}`)); } catch (err) { setError(err.message); } }
-  useEffect(() => { setData(null); setError(''); load(); }, [eventId, page, refreshKey]);
+  async function load() {
+    const version = ++loadVersion.current;
+    pendingLoad.current?.abort();
+    const controller = new AbortController(); pendingLoad.current = controller;
+    try { const result = await api(`activities/operations/events/${eventId}/contacts/?page=${page}`, {signal:controller.signal}); if (version === loadVersion.current) setData(result); }
+    catch (err) { if (err.name !== 'AbortError' && version === loadVersion.current) setError(err.message); }
+  }
+  useEffect(() => { setData(null); setError(''); load(); return () => { loadVersion.current++; pendingLoad.current?.abort(); }; }, [eventId, page, refreshKey]);
   async function action(item, value) {
     if (value !== 'start' && !window.confirm(value === 'sent' ? '¿Confirmas que enviaste el mensaje por WhatsApp? No registra aceptación ni asigna un cupo.' : value === 'confirm' ? '¿Confirmas que el voluntario aceptó y autorizó registrar su participación? Se volverán a revisar requisitos y cupos.' : '¿Confirmas que esta actualización representa lo ocurrido? El sistema no verifica el envío ni la recepción en WhatsApp.')) return;
     const popup = value === 'start' ? reserveWindow() : null;

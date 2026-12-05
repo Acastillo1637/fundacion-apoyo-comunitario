@@ -50,10 +50,10 @@ def user_data(user):
             )}
 
 
-def limited(request, scope, limit, identity=None):
+def limited(request, scope, limit, identity=None, window_seconds=900):
     # Claves sin datos de contacto/IP en claro; no se confía en X-Forwarded-For.
     now = timezone.now()
-    window = int(now.timestamp()) // 900
+    window = int(now.timestamp()) // window_seconds
     raw = f'{scope}:{identity if identity is not None else request.META.get("REMOTE_ADDR", "")}:{window}'
     key = hashlib.sha256(raw.encode()).hexdigest()
     # One atomic upsert, preserving a shared counter across workers/devices.
@@ -122,12 +122,17 @@ def register(request):
 @require_POST
 @csrf_protect
 def sign_in(request):
-    if limited(request, 'login', 10):
-        return JsonResponse({'detail': 'Demasiados intentos. Intenta más tarde.'}, status=429)
     data = read_json(request)
     email, password = data.get('email', ''), data.get('password', '')
     if not isinstance(email, str) or not isinstance(password, str) or len(password) > 256:
         return JsonResponse({'detail': 'Credenciales no válidas.'}, status=400)
+    # Keep the strict account budget across IPs without locking out unrelated
+    # legitimate accounts behind the same institutional proxy/NAT.
+    if (limited(request, 'login-account', 10, identity=email.strip().lower())
+            or limited(request, 'login-network', 300)):
+        response = JsonResponse({'detail': 'Demasiados intentos. Intenta más tarde.'}, status=429)
+        response['Retry-After'] = '900'
+        return response
     user = authenticate(request, username=email.strip().lower(), password=password)
     if user is None:
         return JsonResponse({'detail': 'No pudimos iniciar sesión. Revisa tu correo y contraseña.'}, status=400)

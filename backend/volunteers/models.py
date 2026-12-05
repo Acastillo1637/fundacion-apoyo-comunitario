@@ -6,6 +6,7 @@ class CatalogEntry(models.Model):
     name = models.CharField('nombre', max_length=100)
     description = models.CharField('descripción', max_length=500, blank=True)
     is_active = models.BooleanField('activo', default=True)
+    revision = models.PositiveIntegerField(default=0)
 
     class Meta:
         abstract = True

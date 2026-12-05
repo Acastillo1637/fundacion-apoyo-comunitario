@@ -1,0 +1,113 @@
+{
+  "scope": "source snapshot at evidence preparation; UTF-8 bytes with CRLF normalized to LF",
+  "files": [
+    {
+      "path": "backend/accounts/api_protection.py",
+      "sha256_lf": "2aba428957211141a69717978fd3473504ea17cfbbabfb0eb881ed9d739ceec5"
+    },
+    {
+      "path": "backend/accounts/backends.py",
+      "sha256_lf": "2d22266872e1fd9e56d12f26bcf6fa0d4e5e879042b604c971ee9d5d0e4dd0f8"
+    },
+    {
+      "path": "backend/accounts/models.py",
+      "sha256_lf": "0a0cddca38d2ee2fae57850dd12d4603ffb044310db955b1852738c888600a7c"
+    },
+    {
+      "path": "backend/accounts/requesters.py",
+      "sha256_lf": "bd07a0dc023343fbdc92eb778a7f16e60cb77e1f0126bfe641080f7163e81728"
+    },
+    {
+      "path": "backend/accounts/test_api_protection.py",
+      "sha256_lf": "66994e8f40f40065214da0553ed61a2e6da912b9fa981631abf9ac003e71b2ba"
+    },
+    {
+      "path": "backend/accounts/test_development_origins.py",
+      "sha256_lf": "9efcdac7dd558cab9e9bd57266ea972fb289f6afa631476f39ed1692850d39f5"
+    },
+    {
+      "path": "backend/accounts/test_password_connections.py",
+      "sha256_lf": "6b2486d314e146b58ea6e776bd7e73388d4410604503048a2477099b46171965"
+    },
+    {
+      "path": "backend/accounts/views.py",
+      "sha256_lf": "2d6e328e1e19c88c2e132cb36e80f7b3a84cbc3df07633aecc24fe4f96a07e0e"
+    },
+    {
+      "path": "backend/accounts/workspaces.py",
+      "sha256_lf": "90793f0151d67eb0cf3c15d8bb6d514e252a99026a3e09c7474d9d87f0491ea6"
+    },
+    {
+      "path": "backend/activities/migrations/0013_event_creation_idempotency.py",
+      "sha256_lf": "6c42c64bab2708b38222a2564a9a30c2a5b4ae6edccaa935e52e8d448e9728ea"
+    },
+    {
+      "path": "backend/activities/models.py",
+      "sha256_lf": "c50dd67e0c8201e8650a18c2ef6e075acc60e6cbf1196cf34d08b2f1eb83bc22"
+    },
+    {
+      "path": "backend/activities/services.py",
+      "sha256_lf": "ece2670021e4bb992b23ecac40b741513cdd7221afdb503a2da545095cf83ce3"
+    },
+    {
+      "path": "backend/activities/test_eva3_concurrency.py",
+      "sha256_lf": "8e595e618a1b72df40f72d105576c18531e136cc8e8972d854ebc3774bdeeea2"
+    },
+    {
+      "path": "backend/config/settings.py",
+      "sha256_lf": "e72ea6442b60910ecaa29c6b78d66e4a0668c922d6a95f168211f72b74974985"
+    },
+    {
+      "path": "backend/documents/views.py",
+      "sha256_lf": "7b83dcccd96a74df8bae209130d44a17a3bb6290e9fcd02b7309f94123721319"
+    },
+    {
+      "path": "backend/volunteers/migrations/0005_catalog_revision.py",
+      "sha256_lf": "3e44be0c666fb86642e542a42072acdbd3cbd45cb1251961741265503144fdc2"
+    },
+    {
+      "path": "backend/volunteers/models.py",
+      "sha256_lf": "a6e5f1a356eb84201a81ef9d445b5e8839ef9dca80fdd92abb6c81166be53ea1"
+    },
+    {
+      "path": "frontend/src/accounts/Workspace.jsx",
+      "sha256_lf": "413dc2e3c3feef56676fab79f34f99c8c514cd51db8eae46fdd546f8e1cce834"
+    },
+    {
+      "path": "frontend/src/activities/Contacts.jsx",
+      "sha256_lf": "35cc4f392ae5b2ca3e49875a9ac03b3e80667d213a45641db19fa4cd8f364bad"
+    },
+    {
+      "path": "frontend/src/activities/Operations.jsx",
+      "sha256_lf": "dc0a0f983711ebe6cd67191e47056b2658c6a77a74977d732b013ffcdf967067"
+    },
+    {
+      "path": "frontend/src/activities/Participation.jsx",
+      "sha256_lf": "4c3bc76ca7d5dd134582749aa5cc89fa24f0e7b7ed0452cb4b65dae9990baa75"
+    },
+    {
+      "path": "frontend/src/api.js",
+      "sha256_lf": "a5f44031011a8f9bc974dfc1470a65541fa8625b583d8f8a89eab417e43e5e28"
+    },
+    {
+      "path": "frontend/src/api.test.js",
+      "sha256_lf": "661b9aeb8c7b8b3a30d2523556a92d21fb3bbd4c3fc105958fada0fa9e4e4919"
+    },
+    {
+      "path": "scripts/eva3/benchmark_finalization.py",
+      "sha256_lf": "c9bc6e997a763fee075f8daefe64b453b9daa1525df300bb973c44bbd2690180"
+    },
+    {
+      "path": "scripts/eva3/fixtures.py",
+      "sha256_lf": "0766f975b56096fd6f93322ab072f115d9052d42db2eb5c1add77f6be89039b3"
+    },
+    {
+      "path": "scripts/eva3/http_load.py",
+      "sha256_lf": "64b2d1ad137738d1bdf0ab11bd2f7988f860e1602ece49faddc64129ac48b179"
+    },
+    {
+      "path": "scripts/eva3/run-isolated.py",
+      "sha256_lf": "74a7ab5ba6ee291991f9f6c74ea596f904677471d85a826ddae94f9207b12e13"
+    }
+  ]
+}

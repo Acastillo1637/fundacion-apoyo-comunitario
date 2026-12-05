@@ -41,6 +41,7 @@ MIDDLEWARE = [
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
+    'accounts.api_protection.ApiProtectionMiddleware',
     'accounts.middleware.SessionVersionMiddleware',
     'allauth.account.middleware.AccountMiddleware',
     'accounts.middleware.AdminMfaMiddleware',
@@ -166,6 +167,7 @@ DOCUMENT_SCAN_REQUIRED = not DEBUG
 CLAMAV_HOST = os.environ.get('CLAMAV_HOST', '')
 CLAMAV_PORT = int(os.environ.get('CLAMAV_PORT', '3310'))
 REST_FRAMEWORK = {
+    'EXCEPTION_HANDLER': 'accounts.api_protection.exception_handler',
     'DEFAULT_AUTHENTICATION_CLASSES': ['rest_framework.authentication.SessionAuthentication'],
     'DEFAULT_PERMISSION_CLASSES': ['rest_framework.permissions.IsAuthenticated'],
     'DEFAULT_RENDERER_CLASSES': ['rest_framework.renderers.JSONRenderer'],

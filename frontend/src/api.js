@@ -1,6 +1,7 @@
 let csrfToken = '';
 const pendingReads = new Map();
 const snapshots = new Map();
+const pendingWrites = new Set();
 let generation = 0;
 
 // Only initial display data: api() still fetches on every visit/refresh.
@@ -25,7 +26,16 @@ export function api(path, options = {}) {
   // Share only simultaneous reads. Completed responses are never cached, and
   // mutations (including login/logout) prevent reuse of earlier requests.
   if (method !== 'GET') invalidateReads();
-  if (!shareable) return method === 'GET' ? sendRequest(path, options) : sendRequest(path, options).finally(invalidateReads);
+  if (!shareable) {
+    if (method === 'GET') return sendRequest(path, options);
+    const signature = options.body instanceof FormData
+      ? JSON.stringify([...options.body.entries()].map(([name,value]) => [name, typeof value === 'string' ? value : [value.name,value.size,value.type,value.lastModified]]))
+      : options.body || '';
+    const key = `${method}:${path}:${signature}`;
+    if (pendingWrites.has(key)) return Promise.reject(new Error('Esta operación sigue en proceso. Espera su resultado antes de volver a enviarla.'));
+    pendingWrites.add(key);
+    return sendRequest(path, options).finally(() => { pendingWrites.delete(key); invalidateReads(); });
+  }
   if (pendingReads.has(path)) return pendingReads.get(path);
   const startedGeneration = generation;
   const pending = sendRequest(path, options).then(data => {
@@ -58,21 +68,34 @@ function describeError(value, prefix = '') {
 
 async function sendRequest(path, options = {}) {
   let response;
+  const controller = new AbortController();
+  const abort = () => controller.abort();
+  if (options.signal?.aborted) controller.abort();
+  else options.signal?.addEventListener('abort', abort, { once: true });
+  let timedOut = false;
+  const timer = setTimeout(() => { timedOut = true; controller.abort(); }, 45000);
+  const cleanup = () => { clearTimeout(timer); options.signal?.removeEventListener('abort', abort); };
   try {
     response = await fetch(`/api/${path}`, {
       credentials: 'same-origin',
       cache: 'no-store',
       ...options,
+      signal: controller.signal,
       headers: { ...(options.body instanceof FormData ? {} : { 'Content-Type': 'application/json' }), ...(options.method && options.method !== 'GET' ? { 'X-CSRFToken': csrfToken } : {}), ...options.headers },
     });
-  } catch {
-    throw new Error('No hay conexión con el servidor. Comprueba que Django esté iniciado y vuelve a intentarlo.');
+  } catch (cause) {
+    cleanup();
+    if (timedOut) throw new Error('El servidor tardó demasiado. Comprueba si la operación se completó antes de volver a enviarla.');
+    if (options.signal?.aborted) throw cause;
+    throw new Error('No hay conexión con el servidor. Comprueba tu conexión y el estado de la operación antes de volver a enviarla.');
   }
   let data;
   if ([401, 403].includes(response.status)) invalidateReads();
   try {
     data = await response.json();
-  } catch {
+  } catch (cause) {
+    if (timedOut) throw new Error('El servidor tardó demasiado. Comprueba si la operación se completó antes de volver a enviarla.');
+    if (options.signal?.aborted) throw cause;
     if (response.status === 403) {
       throw new Error('No se pudo validar la seguridad de la sesión. Recarga la página y vuelve a intentarlo.');
     }
@@ -80,13 +103,21 @@ async function sendRequest(path, options = {}) {
       throw new Error('El servidor no pudo completar la solicitud. Revisa la terminal de Django.');
     }
     throw new Error('El servidor devolvió una respuesta inesperada. Recarga la página y verifica que Django esté iniciado.');
+  } finally {
+    cleanup();
   }
   if (!data || typeof data !== 'object' || (response.ok && Array.isArray(data))) {
     throw new Error('El servidor devolvió una respuesta inesperada. Recarga la página.');
   }
   if (data.csrf_token) csrfToken = data.csrf_token;
   if (!response.ok) {
-    const error = new Error(data.detail || describeError(data) || 'No fue posible completar la solicitud.');
+    const fallback = response.status === 429 ? 'Demasiadas solicitudes. Espera antes de continuar.'
+      : response.status === 409 ? 'Los datos cambiaron en otra sesión. Recarga antes de continuar.'
+      : response.status === 503 ? 'El servicio está ocupado. Revisa el estado antes de repetir la operación.' : 'No fue posible completar la solicitud.';
+    const error = new Error(data.detail || describeError(data) || fallback);
+    error.status = response.status;
+    error.code = data.code;
+    error.retryAfter = response.headers.get('Retry-After');
     error.continueUrl = data.continue_url;
     error.mfaRequired = data.mfa_required;
     throw error;

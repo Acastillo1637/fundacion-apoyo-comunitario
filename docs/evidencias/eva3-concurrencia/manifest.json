@@ -1,0 +1,34 @@
+{
+  "files": [
+    {
+      "path": "benchmark-finalizacion.json",
+      "bytes": 807,
+      "sha256": "87f3628f019a6cf8b36157141768b60d2ea88109b7b740da3e1977f7e4c823f4"
+    },
+    {
+      "path": "carga-presupuestos-acumulados.json",
+      "bytes": 12450,
+      "sha256": "ae065dc1a8192f4b9893ad868fde64a143a05573ade91ca5ed793496e9588f1a"
+    },
+    {
+      "path": "diagnosticos-anteriores.json",
+      "bytes": 16585,
+      "sha256": "1bf52e4c5bd514011b87e4abe76902210e37b91e135ebe399d49c77004d3ee62"
+    },
+    {
+      "path": "fuentes-propuesta.json",
+      "bytes": 4294,
+      "sha256": "9d2f106da2df5609082b469d232332f122f7ac0efca631b2d1c76dce42c3bddf"
+    },
+    {
+      "path": "pruebas.txt",
+      "bytes": 752,
+      "sha256": "7d7767fbd4e003429635637139ef553c7573195cf00cb5e57eead0860c61a97e"
+    },
+    {
+      "path": "resultados.json",
+      "bytes": 15304,
+      "sha256": "b4d8852e24018d099974b9e3d5f27b14a3abf4b074bfaf4c9e2077c85cc4130c"
+    }
+  ]
+}

@@ -15,6 +15,7 @@ export default function Operations() {
   const [section, setSection] = useState('requests');
   const [filters, setFilters] = useState(emptyFilters);
   const listVersion = useRef(0);
+  const creationRequest = useRef(null);
   const [data, setData] = useState(() => readSnapshot('activities/operations/requests/?page=1&compact=1'));
   const [page, setPage] = useState(1);
   const [selected, setSelected] = useState(null);
@@ -74,7 +75,17 @@ export default function Operations() {
       const logistical = !creating && selected.status === 'open';
       if (logistical && !window.confirm('¿Guardar las nuevas condiciones? Las confirmaciones anteriores requerirán una nueva aceptación y se liberarán sus cupos.')) { setBusy(false); return; }
       const url = creating ? `activities/operations/requests/${selected.id}/events/` : `activities/operations/events/${selected.id}/${logistical ? "logistics/" : ""}`;
-      await api(url, { method: creating ? 'POST' : 'PUT', body: JSON.stringify(creating ? body : { ...body, revision: selected.revision }) });
+      if (creating && creationRequest.current?.source !== selected.id) {
+        const storageKey = `fac:event-create:${selected.id}`;
+        let key;
+        try { key = sessionStorage.getItem(storageKey); } catch { /* Storage can be unavailable in a private browser. */ }
+        key ||= crypto.randomUUID();
+        creationRequest.current = {source:selected.id, key};
+        try { sessionStorage.setItem(storageKey,key); } catch { /* The in-memory key still protects this form. */ }
+      }
+      await api(url, { method: creating ? 'POST' : 'PUT', headers:creating ? {'Idempotency-Key':creationRequest.current.key} : {}, body: JSON.stringify(creating ? body : { ...body, revision: selected.revision }) });
+      if (creating) { try { sessionStorage.removeItem(`fac:event-create:${selected.id}`); } catch { /* No private payload is stored. */ } }
+      creationRequest.current = null;
       setSelected(null); setMode('detail'); setMessage(creating ? 'Evento creado como borrador. Puedes revisarlo y abrirlo en Eventos.' : logistical ? 'Condiciones actualizadas. Se notificó la necesidad de reconfirmar las participaciones.' : 'Borrador actualizado.');
       await load();
     } catch (err) { setError(err.message); }

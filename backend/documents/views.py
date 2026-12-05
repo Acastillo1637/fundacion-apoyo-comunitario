@@ -51,7 +51,7 @@ def documents(request):
     blocked = upload_block_reason()
     if blocked:
         return Response({'detail': blocked}, status=503)
-    if limited(request, 'document-upload', 20):
+    if limited(request, 'document-upload', 20, identity=str(request.user.pk)):
         return Response({'detail': 'Demasiadas cargas. Intenta más tarde.'}, status=429)
     serializer = UploadSerializer(data=request.data)
     if getattr(request, 'document_upload_rejected', False):
@@ -62,6 +62,10 @@ def documents(request):
     data, mime, extension, scan = validate_upload(serializer.validated_data['file'])
     storage_key = None
     try:
+        # Network/storage work must not hold profile or catalog row locks.
+        # Quota and next version are still checked under the profile lock;
+        # failed transactions remove the unreferenced uploaded object.
+        storage_key, checksum = save_file(data, extension)
         with transaction.atomic():
             profile = VolunteerProfile.objects.select_for_update().get(pk=profile.pk)
             document_type = get_object_or_404(DocumentType.objects.select_for_update(), pk=type_id, is_active=True)
@@ -69,7 +73,6 @@ def documents(request):
             if (totals['total'] or 0) + len(data) > settings.DOCUMENT_USER_QUOTA_BYTES or profile.documents.count() >= settings.DOCUMENT_MAX_VERSIONS:
                 raise ValidationError('Alcanzaste el límite de almacenamiento. Contacta al equipo antes de cargar más versiones.')
             version = (profile.documents.filter(document_type=document_type).aggregate(latest=Max('version'))['latest'] or 0) + 1
-            storage_key, checksum = save_file(data, extension)
             document = VolunteerDocument.objects.create(
                 profile=profile, document_type=document_type, version=version,
                 storage_key=storage_key, checksum=checksum, mime_type=mime,

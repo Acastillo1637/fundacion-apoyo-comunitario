@@ -138,3 +138,60 @@ test('los archivos multipart conservan el boundary del navegador', async () => {
   };
   assert.equal((await api('documents/', { method: 'POST', body })).status, 'pending');
 });
+
+test('un doble envío simultáneo no produce dos escrituras y permite volver a enviar al terminar', async () => {
+  let finish, calls = 0;
+  globalThis.fetch = async () => { calls++; return new Promise(resolve => { finish = () => resolve(Response.json({saved:true})); }); };
+  const first = api('double-write/', {method:'POST', body:'{}'});
+  await assert.rejects(api('double-write/', {method:'POST', body:'{}'}), /sigue en proceso/);
+  assert.equal(calls,1);
+  finish(); await first;
+  const again = api('double-write/', {method:'POST', body:'{}'});
+  finish(); await again;
+  assert.equal(calls,2);
+});
+
+test('el fallo libera la escritura sin reintentar y expone conflicto y espera al consumidor', async () => {
+  let calls = 0;
+  globalThis.fetch = async () => { calls++; return Response.json({detail:'Otra sesión cambió el registro',code:'concurrent_conflict'}, {status:409}); };
+  await assert.rejects(api('conflict-write/',{method:'PUT'}), e => e.status === 409 && e.code === 'concurrent_conflict');
+  assert.equal(calls,1);
+  globalThis.fetch = async () => Response.json({detail:'Espera un minuto'},{status:429,headers:{'Retry-After':'60'}});
+  await assert.rejects(api('conflict-write/',{method:'PUT'}), e => e.status === 429 && e.retryAfter === '60');
+});
+
+test('permite operaciones distintas simultáneas sobre una misma colección', async () => {
+  const finishes = [];
+  globalThis.fetch = async () => new Promise(resolve => { finishes.push(()=>resolve(Response.json({saved:true}))); });
+  const a = api('different-volunteers/',{method:'POST',body:'{"profile_id":1}'});
+  const b = api('different-volunteers/',{method:'POST',body:'{"profile_id":2}'});
+  assert.equal(finishes.length,2);
+  finishes.forEach(finish=>finish());
+  await Promise.all([a,b]);
+});
+
+test('la cancelación de una consulta obsoleta conserva AbortError', async () => {
+  globalThis.fetch = async (_, options) => {
+    assert.equal(options.signal.aborted,true);
+    throw new DOMException('Aborted','AbortError');
+  };
+  const controller = new AbortController(); controller.abort();
+  await assert.rejects(api('obsolete-read/',{signal:controller.signal}),e=>e.name==='AbortError');
+});
+
+test('el timeout incluye leer el cuerpo y no reenvía una escritura con resultado desconocido', async t => {
+  t.mock.timers.enable({apis:['setTimeout']});
+  let calls = 0;
+  globalThis.fetch = async (_,options) => {
+    calls++;
+    return {status:200,ok:true,json:()=>new Promise((resolve,reject)=>{
+      options.signal.addEventListener('abort',()=>reject(new DOMException('Aborted','AbortError')),{once:true});
+    })};
+  };
+  const request = api('timeout-write/',{method:'POST'});
+  await Promise.resolve();
+  const rejected = assert.rejects(request,/tardó demasiado.*Comprueba si la operación se completó/);
+  t.mock.timers.tick(45000);
+  await rejected;
+  assert.equal(calls,1);
+});

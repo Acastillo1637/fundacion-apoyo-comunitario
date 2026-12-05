@@ -1,0 +1,33 @@
+{
+  "environment": "isolated-loopback-postgresql",
+  "baseline_commit": "c3dc030ac00688e5f22fc4732410f71582973fe8",
+  "proposed_function_sha256": "af97d1eccb6e250af02765622b6ff31959a07896d0285d63f0b01d115efcf53e",
+  "includes_transaction_begin_commit": true,
+  "rows": [
+    {
+      "version": "committed_baseline",
+      "events": 20,
+      "queries": 63,
+      "elapsed_ms": 19.758
+    },
+    {
+      "version": "proposed",
+      "events": 20,
+      "queries": 6,
+      "elapsed_ms": 7.584
+    },
+    {
+      "version": "committed_baseline",
+      "events": 100,
+      "queries": 303,
+      "elapsed_ms": 83.735
+    },
+    {
+      "version": "proposed",
+      "events": 100,
+      "queries": 6,
+      "elapsed_ms": 27.696
+    }
+  ],
+  "production_latency_verified": false
+}

@@ -1,0 +1,10 @@
+EVA3: pruebas locales aisladas, 2026-12-05.
+PostgreSQL: 429 pruebas aprobadas en 97.539 segundos; cero omisiones.
+Django check: sin incidencias. Makemigrations --check --dry-run: sin cambios.
+Frontend: 86 pruebas aprobadas, cero fallos; Vite compiló correctamente.
+Cinco niveles 5/10/25/50/100, 15 segundos por nivel e inicio gradual de 2 segundos.
+Todos autenticados; cero errores inesperados, duplicados y sobreasignaciones.
+Conflictos 409 intencionales se registran por separado; no se presentan como HTTP 200.
+Recuperación de salud y lectura API con acceso al pool: 200 después de cada nivel.
+Gunicorn: pendiente de Linux/CI; no ejecutable en Windows.
+Sin pruebas contra servidor del curso ni Supabase compartido; sin commits ni push.
