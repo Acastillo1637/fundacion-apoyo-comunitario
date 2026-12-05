@@ -21,6 +21,14 @@ from .portals import can_access_portal
 from .security import portal_authenticated
 
 
+def audit_actor_name(entry):
+    if entry.actor is not None:
+        return entry.actor.get_full_name() or 'Cuenta autenticada'
+    if entry.action in {'request.created', 'request.email_verified'}:
+        return 'Portal público'
+    return 'Sistema'
+
+
 class AccountProfileSerializer(StrictSerializer):
     first_name = serializers.CharField(max_length=80)
     last_name = serializers.CharField(max_length=80)
@@ -137,7 +145,7 @@ def summary(request):
         audit = AuditEvent.objects.select_related('actor').order_by('-created_at', '-pk')
         if portal != 'administration' or not request.user.has_perm('accounts.manage_accounts'):
             audit = audit.filter(Q(action__startswith='event.') | Q(action__startswith='request.') | Q(action__startswith='participation.') | Q(action__startswith='document.'))
-        result['audit'] = [{'id': row.pk, 'action': row.action, 'actor': row.actor.get_full_name() if row.actor else 'Portal público', 'created_at': row.created_at, 'resource': row.resource} for row in audit[:10]]
+        result['audit'] = [{'id': row.pk, 'action': row.action, 'actor': audit_actor_name(row), 'created_at': row.created_at, 'resource': row.resource} for row in audit[:10]]
     return Response(result)
 
 

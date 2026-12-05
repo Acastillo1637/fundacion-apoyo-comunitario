@@ -71,6 +71,23 @@ class WorkspaceTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json()['metrics'][0]['value'], 1)
 
+    def test_audit_distinguishes_system_public_and_authenticated_actions(self):
+        expected = {}
+        for action, actor, label in [
+            ('event.finished.automatic', None, 'Sistema'),
+            ('document.original_unavailable', None, 'Sistema'),
+            ('request.created', None, 'Portal público'),
+            ('request.email_verified', None, 'Portal público'),
+            ('event.created', self.user, 'Cuenta autenticada'),
+        ]:
+            row = AuditEvent.objects.create(action=action, actor=actor)
+            expected[row.pk] = label
+        response = self.client.get('/api/workspace-summary/?portal=administration')
+        self.assertEqual(response.status_code, 200)
+        actual = {row['id']: row['actor'] for row in response.json()['audit']}
+        for key, label in expected.items():
+            self.assertEqual(actual[key], label)
+
     def test_volunteer_cannot_read_staff_summary_or_catalogs(self):
         profile = make_profile('workspace-volunteer@example.org')
         self.client.force_login(profile.user)
