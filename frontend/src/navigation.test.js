@@ -3,11 +3,11 @@ import assert from 'node:assert/strict';
 import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter, useLocation } from 'react-router-dom';
 import { JSDOM } from 'jsdom';
 import { createServer } from 'vite';
 
-let vite,AccountMenu,App,SessionScreen,HelpNavigation,dom,host,root;
+let vite,AccountMenu,App,SessionScreen,HelpNavigation,Dashboard,dom,host,root;
 before(async()=>{
   dom=new JSDOM('<div id="test-root"></div>',{url:'http://localhost/notificaciones',pretendToBeVisual:true});
   globalThis.window=dom.window;globalThis.document=dom.window.document;
@@ -17,6 +17,7 @@ before(async()=>{
   vite=await createServer({server:{middlewareMode:true,hmr:{port:24681}},appType:'custom'});
   AccountMenu=(await vite.ssrLoadModule('/src/accounts/AccountMenu.jsx')).default;
   HelpNavigation=(await vite.ssrLoadModule('/src/volunteers/Dashboard.jsx')).HelpNavigation;
+  Dashboard=(await vite.ssrLoadModule('/src/volunteers/Dashboard.jsx')).default;
   const app=await vite.ssrLoadModule('/src/App.jsx');App=app.default;SessionScreen=app.SessionScreen;
   host=document.querySelector('#test-root');
 });
@@ -135,4 +136,46 @@ test('Nuestra comunidad abre y desplaza a la sección de la portada desde el acc
     const link=[...host.querySelectorAll('button')].find(node=>node.textContent==='Nuestra comunidad');assert.ok(link);
     await act(()=>link.click());assert.ok(host.querySelector('#como-funciona'));assert.deepEqual(scrolled,['como-funciona']);
   }finally{await act(()=>root.unmount());root=null;globalThis.fetch=original;dom.window.HTMLElement.prototype.scrollIntoView=originalScroll;}
+});
+
+const multiRoleUser={...user,available_portals:['administration','operations','volunteer','requester'],
+  has_requester_profile:true,can_manage_users:true,can_manage_catalogs:true,can_manage_activities:true,can_review_documents:true};
+function LocationProbe(){const location=useLocation();return React.createElement('output',{'data-testid':'location'},location.pathname+location.search);}
+
+test('privacidad conserva el espacio elegido en cuentas con varios roles',async()=>{
+  const original=globalThis.fetch;
+  try{
+    for(const portal of multiRoleUser.available_portals){
+      const requests=[];
+      globalThis.fetch=async url=>{
+        requests.push(url);
+        return Response.json(url==='/api/session/'?{user:multiRoleUser,csrf_token:'test',foundation_name:'Fundación'}:{results:[],total:0,unread:0});
+      };
+      if(root)await act(()=>root.unmount());root=createRoot(host);
+      await act(()=>root.render(React.createElement(MemoryRouter,{initialEntries:[`/ayuda?espacio=${portal}`]},
+        React.createElement(React.Fragment,null,React.createElement(App),React.createElement(LocationProbe)))));
+      const button=[...host.querySelectorAll('button')].find(node=>node.textContent.trim()==='Solicitudes de privacidad');
+      assert.ok(button,portal);await act(()=>button.click());
+      assert.equal(host.querySelector('[data-testid="location"]').textContent,`/solicitudes-privacidad?espacio=${portal}`);
+      assert.ok(requests.includes(`/api/privacy/requests/?scope=${portal==='administration'?'all':'mine'}&page=1`));
+      assert.match(host.textContent,portal==='administration'?/Bandeja administrativa de privacidad/:/Mis solicitudes de privacidad/);
+    }
+  }finally{if(root)await act(()=>root.unmount());root=null;globalThis.fetch=original;}
+});
+
+test('una respuesta administrativa tardía no aparece al cambiar a privacidad del voluntario',async()=>{
+  const original=globalThis.fetch;let finishAdministrative;
+  globalThis.fetch=async url=>url.includes('privacy/requests/?scope=all')
+    ?new Promise(resolve=>{finishAdministrative=()=>resolve(Response.json({results:[{id:91,kind:'access',status:'pending',note:'Solicitud ajena de prueba',owner_name:'Otra persona'}],total:1}));})
+    :Response.json({results:[],total:0,unread:0});
+  try{
+    if(root)await act(()=>root.unmount());root=createRoot(host);
+    const props={user:multiRoleUser,setUser(){},onRoute(){}};
+    await act(()=>root.render(React.createElement(Dashboard,{...props,route:{portal:'administration',tab:'privacy-requests'}})));
+    assert.equal(typeof finishAdministrative,'function');
+    await act(()=>root.render(React.createElement(Dashboard,{...props,route:{portal:'volunteer',tab:'privacy-requests'}})));
+    await act(()=>finishAdministrative());
+    assert.match(host.textContent,/Mis solicitudes de privacidad/);
+    assert.doesNotMatch(host.textContent,/Solicitud ajena de prueba|Bandeja administrativa de privacidad|Registrar respuesta/);
+  }finally{await act(()=>root.unmount());root=null;globalThis.fetch=original;}
 });

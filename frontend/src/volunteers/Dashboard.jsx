@@ -71,7 +71,6 @@ export default function Dashboard({ user, setUser, initialPortal, initialTab, fo
   }, [portal, user.id, updateNotifications]);
   function navigate(target, eventId = null) {
     let nextPortal=portal;
-    if(target==='privacy-requests' && user.can_manage_users && portals.includes('administration')) nextPortal='administration';
     if (['operations', 'participants', 'matching', 'document-review','directory'].includes(target) && portals.includes('operations')) nextPortal='operations';
     if (['users','catalogs','matching-settings'].includes(target) && portals.includes('administration')) nextPortal='administration';
     if (['my-requests','new-request','requester-profile'].includes(target) && portals.includes('requester')) nextPortal='requester';
@@ -98,7 +97,7 @@ export default function Dashboard({ user, setUser, initialPortal, initialTab, fo
     {tab === 'notifications' && <Notifications initialData={readSnapshot('activities/notifications/')} onUpdate={updateNotifications} onNavigate={navigate}/>}
     {tab === 'catalogs' && user.can_manage_catalogs && <Catalogs/>}
     {tab === 'matching-settings' && user.can_manage_users && <MatchingConfiguration/>}
-    {tab === 'privacy-requests' && <PrivacyRequests admin={portal==='administration'&&user.can_manage_users}/>}
+    {tab === 'privacy-requests' && <PrivacyRequests key={portal} admin={portal==='administration'&&user.can_manage_users}/>}
     {['participants', 'matching'].includes(tab) && user.can_manage_activities && <Participants key={`${tab}-${route?.eventId || targetEvent || ''}`} initialEventId={route?.eventId || targetEvent} mode={tab} onEventChange={id => navigate(tab, id)}/>}
     {tab === 'directory' && user.can_manage_activities && <Directory/>}
     {portal === 'volunteer' && <>
