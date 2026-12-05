@@ -40,6 +40,8 @@ Las copias exactas que sí requiere la arquitectura se conservan: `__init__.py` 
 
 [Manual de usuarios por perfil](MANUAL_USUARIOS.md) y [copia PDF para entregar](entrega/Manual_usuarios_PRO12.pdf), versión 1.1: 19 páginas con identidad institucional, índice enlazado, instrucciones breves y capturas ampliadas. Incluye voluntario, solicitante, secretaría y administrador, además de la operación de la fundación y los aspectos por confirmar para la entrega institucional.
 
-[Manual de despliegue y operación en Word](entrega/Manual_despliegue_PRO12.docx) y [copia PDF](entrega/Manual_despliegue_PRO12.pdf), nueve páginas revisadas visualmente. Su fuente vigente es [DESPLIEGUE_PRO12.md](DESPLIEGUE_PRO12.md). Las copias de entrega no contienen credenciales.
+[Manual de despliegue y operación en Word](entrega/Manual_despliegue_PRO12.docx) y [copia PDF](entrega/Manual_despliegue_PRO12.pdf), edición 1.1 de 22 páginas, con diseño institucional, índice enlazado, comandos por entorno y comprobaciones de cada etapa. Su fuente vigente es [DESPLIEGUE_PRO12.md](DESPLIEGUE_PRO12.md). Las copias no contienen credenciales; incluyen instalación, actualización, respaldo, recuperación y verificación del manifiesto del artefacto.
 
 La entrega de aceptación incluye [informe del ensayo](entrega/Informe_ensayo_final_PRO12.pdf), [paquete de evidencias](entrega/Evidencias_entrega_PRO12.zip) y [manifiesto de capturas](evidencias/ensayo-final-2026-12-04/manifest.json).
+
+El ZIP de evidencias conserva su contenido histórico y checksum, incluido el manual técnico 1.0 del ensayo. Para entregar la documentación vigente, acompáñalo de las ediciones 1.1 enlazadas aquí; no se modificó ese archivo de evidencia para reemplazar su historial.

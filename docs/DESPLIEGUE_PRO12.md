@@ -1,200 +1,460 @@
 # Manual de despliegue y operación
 
-Fundación Apoyo Comunitario, PRO-12. Versión documental 1.0, 4 de diciembre de 2026. Dirigido al equipo técnico y al evaluador. No contiene contraseñas ni autoriza cambios de datos por sí mismo.
+Fundación Apoyo Comunitario
 
-## 1. Arquitectura y alcance
+Conectamos personas, multiplicamos la ayuda
 
-El sitio vigente es https://apoyo-comunitario.alumnos.itlopez.com. React compilado se sirve desde Nginx; Django y Gunicorn procesan la API y la autenticación. PostgreSQL y los archivos privados están en Supabase. No se utiliza Supabase Auth ni Vercel en este despliegue.
+Sistema de Gestión de Voluntariados, PRO-12. Versión documental 1.1, 4 de diciembre de 2026.
 
-| Componente | Ubicación y función |
+Guía del equipo técnico para instalar, actualizar, verificar y recuperar la plataforma.
+
+Sitio: https://apoyo-comunitario.alumnos.itlopez.com
+
+Este manual corresponde a Debian, Nginx y Gunicorn en el servidor del curso, con PostgreSQL y Storage en Supabase. No contiene credenciales. Documenta procedimientos; su edición no ejecuta cambios en el servidor.
+
+## Elige el procedimiento correcto
+
+**Para:** Responsable técnico
+
+Antes de abrir una terminal, identifica qué necesitas hacer. Instalar y actualizar son procedimientos diferentes.
+
+| Tu situación | Comienza aquí |
 |---|---|
-| Acceso administrativo | https://aula.alumnos.itlopez.com, conexión SSH del proyecto mediante Guacamole |
-| Servidor | Debian 12, dirección privada 10.71.0.10; Python 3.11.2 comprobado en la instalación |
-| Entrada pública | Proxy HTTPS del curso hacia Nginx en puerto 80; proxy observado 10.10.60.4 |
-| Aplicación | /srv/fundacion; Gunicorn en 127.0.0.1:8000, usuario sin login fundacion |
-| Frontend y estáticos | /srv/fundacion/frontend/dist y /srv/fundacion/backend/staticfiles |
-| Secretos | /etc/fundacion/backend.env, root:root, modo 600; directorio modo 700 |
-| Documentos | Bucket privado volunteer-documents, acceso únicamente mediante Django autorizado |
-| Antivirus | ClamAV interno, 127.0.0.1:3310; las cargas se bloquean si no puede analizar |
-| Correo y ubicación | Gmail SMTP con contraseña de aplicación; Geoapify desde el backend |
+| El sitio ya funciona y quieres publicar cambios | Capítulos 4 y 13: artefacto validado y actualización |
+| Preparas una máquina nueva | Capítulos 2 a 12: arquitectura e instalación inicial |
+| Compruebas una publicación | Capítulo 14: aceptación y evidencia |
+| Necesitas una copia o comprobar recuperación | Capítulos 15 y 16: respaldo cifrado y restauración aislada |
+| El sitio falla o debes volver a una versión previa | Capítulos 17 y 18: diagnóstico y reversión |
 
-No existe SSH público. No abrir puertos, instalar túneles ni cambiar el proxy institucional para seguir este manual. El certificado HTTPS público lo administra la institución; la CA de Supabase es un certificado diferente, utilizado para validar PostgreSQL.
+### Cómo leer los comandos
 
-El procedimiento distingue instalación inicial, actualización y recuperación. Sobre el servidor ya publicado se utiliza la sección 5: no reinstalar ni recrear usuarios. Desarrollo y producción comparten actualmente Supabase: modificar datos en desarrollo también afecta el sitio publicado. Las pruebas automáticas deben usar exclusivamente bases aisladas.
+- **Debian / Bash:** ejecútalos en la terminal del servidor, mediante Guacamole. La instalación requiere una sesión privilegiada.
+- **Windows / PowerShell:** ejecútalos en el computador autorizado, desde la raíz del repositorio.
+- **Archivo de configuración:** edita únicamente el archivo indicado; no pegues ese contenido como un comando.
+- Sustituye **COMMIT12** y **RUTA** por los valores reales antes de ejecutar. No son nombres de una versión existente.
+- Ejecuta un bloque por vez y continúa solo si terminó correctamente. Ante un fallo, conserva la salida y revisa la causa antes del siguiente paso.
 
-## 2. Preparación y responsabilidades
+> Antes de comenzar: Coordina mantenimiento y respaldo. Desarrollo y producción utilizan actualmente la misma base Supabase: un cambio de datos local también puede afectar el sitio publicado. Las pruebas deben usar bases aisladas.
 
-El responsable técnico necesita acceso autorizado a Guacamole y al repositorio privado, una ventana de mantenimiento y una copia verificada antes de aplicar migraciones. Las credenciales se entregan por canal privado separado; no se incluyen en el informe ni en capturas.
+## Comprende la arquitectura publicada
 
-Para una instalación nueva, preparar Debian con Python y venv, Nginx, ClamAV y certificados CA:
+**Para:** Equipo técnico y evaluador
+
+El navegador llega al proxy HTTPS del curso. Este reenvía a Nginx; Nginx sirve React y deriva API y autenticación a Django mediante Gunicorn. PostgreSQL y los documentos privados permanecen en Supabase.
+
+| Componente | Función y ubicación |
+|---|---|
+| Entrada pública | HTTPS del curso hacia Nginx, puerto 80 en 10.71.0.10 |
+| Servidor | Debian 12; Python 3.11.2 observado en la instalación |
+| Aplicación | /srv/fundacion; usuario de servicio fundacion |
+| Backend | Gunicorn en 127.0.0.1:8000, sin exposición directa |
+| Frontend | React compilado en frontend/dist; estáticos Django en backend/staticfiles |
+| Datos y archivos | PostgreSQL y bucket privado volunteer-documents en Supabase |
+| Servicios auxiliares | ClamAV interno, Gmail SMTP y Geoapify desde Django |
+
+El acceso técnico se realiza por **https://aula.alumnos.itlopez.com**, con la conexión SSH autorizada del proyecto. No hay SSH público. El proxy observado fue **10.10.60.4**: confirma ese dato con el curso antes de instalar en otro entorno.
+
+> Dos certificados diferentes: HTTPS público lo administra la institución. La CA de Supabase valida la conexión PostgreSQL. No se intercambian ni resuelven el mismo problema.
+
+No se utiliza Vercel ni Supabase Auth en este despliegue. La autenticación de usuarios la gestiona Django.
+
+## Prepara accesos y recursos
+
+**Para:** Instalación y mantenimiento
+
+Comprueba que cuentas con acceso autorizado al servidor y al repositorio privado, credenciales entregadas por un canal separado, espacio suficiente y una ventana acordada. No incluyas secretos en capturas o informes.
+
+### Solo en una máquina nueva
+
+Instala los componentes del sistema. Node se utiliza en CI o en el equipo de compilación; no hace falta en el servidor que recibe React ya compilado.
 
 ```bash
 apt-get update
-apt-get install -y python3 python3-venv python3-pip nginx clamav-daemon clamav-freshclam ca-certificates unzip
+apt-get install -y python3 python3-venv python3-pip \
+  nginx clamav-daemon clamav-freshclam \
+  ca-certificates unzip
 python3 --version
+free -h
+df -h
 ```
 
-La versión 3.11.2 y el lock de producción funcionaron en el servidor actual; CI utiliza Python 3.13. En otro servidor comprobar instalación del lock, pip check y pruebas antes de publicar. Node se necesita en el equipo de compilación o CI, no en el servidor que recibe el frontend compilado. Reservar recursos suficientes para aplicación y firmas de ClamAV; comprobar memoria y disco con free -h y df -h.
+### Qué comprobar
 
-Para respaldos se utiliza un computador autorizado con las dependencias Python del proyecto y clientes PostgreSQL 17 en PATH. La clave de cifrado se custodia separada de Drive y del respaldo.
+La instalación actual funcionó con Python 3.11.2; CI utiliza Python 3.13. En otra versión, comprueba dependencias y pruebas antes de publicar. Reserva memoria y disco para la aplicación, firmas de ClamAV, versiones anteriores y preparación de nuevas entregas.
 
-## 3. Obtener y verificar la entrega
+Para respaldar desde Windows se necesita el entorno Python del proyecto y los clientes PostgreSQL 17 en PATH, incluidos pg_dump, pg_restore, initdb y pg_ctl para la comprobación aislada.
 
-En GitHub, abrir Actions del repositorio Acastillo1637/fundacion-apoyo-comunitario. Seleccionar el commit de main que se desea instalar. Backend, frontend y deployment deben terminar correctamente; después aparece el trabajo Paquete de entrega validado.
+> Punto de control: No continúes si faltan accesos, capacidad o una copia recuperable. No abras puertos públicos ni instales túneles para evitar las restricciones del curso.
 
-Descargar el artefacto privado entrega-servidor-curso. Caduca al día: si expiró, generar otra ejecución validada. Registrar commit y ejecución. El artefacto exterior contiene un ZIP fundacion-COMMIT.zip y su archivo .sha256; no confundir ambos ZIP.
+## Obtén una versión aprobada
 
-Transferirlos mediante el panel de archivos autorizado de la conexión Guacamole y comprobar dónde quedaron. Si la conexión no ofrece transferencia, solicitar al administrador del curso un canal autorizado. No publicar el repositorio ni copiar un token permanente de GitHub al servidor. Colocar el ZIP interior y su .sha256 en un directorio privado, por ejemplo /root/entrega.
+**Para:** Instalación y actualización
 
-El paquete contiene código, frontend compilado, estáticos, locks, plantillas y manifiesto. No contiene la base, documentos, claves, entornos reales ni la recuperación de respaldos. Un ZIP de código no es un respaldo de datos.
+1. Abre **Actions** en el repositorio privado Acastillo1637/fundacion-apoyo-comunitario.
+2. Elige el commit de main que quieres publicar. Comprueba backend, frontend y deployment, y después **Paquete de entrega validado**.
+3. Descarga el artefacto **entrega-servidor-curso**. Se conserva un día; si expiró, genera otra ejecución validada y registra el commit.
+4. Dentro encontrarás **fundacion-COMMIT12.zip** y su **.zip.sha256**. Ese ZIP interior es la entrega; no lo confundas con el contenedor descargado de Actions.
+5. Transfiere ambos archivos por el canal de archivos autorizado de Guacamole. Si no está disponible, solicita un canal al administrador del curso. Guarda la entrega en un directorio privado, por ejemplo /root/entrega.
 
-Verificar en el servidor, sustituyendo el nombre por el del artefacto recibido:
+### Qué contiene y qué no
 
-```bash
-cd /root/entrega
-sha256sum -c fundacion-COMMIT.zip.sha256
-unzip -l fundacion-COMMIT.zip
-```
+Incluye código, React compilado, estáticos, locks, plantillas y RELEASE_MANIFEST.json. No contiene la base, documentos privados, dependencias instaladas ni secretos. El ZIP de código no es un respaldo de datos.
 
-El hash debe coincidir. Extraer en un directorio nuevo de preparación, nunca directamente sobre la instalación activa. Rechazar rutas absolutas, segmentos .., enlaces simbólicos y cualquier secreto dentro del paquete. Comprobar cada ruta y SHA-256 contra RELEASE_MANIFEST.json, y que su commit corresponde al CI seleccionado, antes de ejecutar código. Si falla una comprobación, detener la instalación y volver a obtener el artefacto.
-
-Para generar el mismo paquete desde un checkout limpio, con dependencias instaladas:
+Como alternativa, desde un checkout limpio y con dependencias instaladas puedes generar el paquete localmente:
 
 ```powershell
 .venv\Scripts\python.exe scripts/build-release.py
 ```
 
-La herramienta rechaza un checkout con cambios sin guardar. Preferir el artefacto de CI para evitar compilar con cambios locales ajenos a la versión entregada.
+> Recuerda: Subir un commit a GitHub no actualiza el servidor. La publicación sigue siendo manual y requiere verificar el artefacto elegido.
 
-## 4. Instalación inicial
+## Verifica y prepara el paquete
 
-Esta sección se aplica solo a una máquina nueva. Una vez verificado y extraído el paquete en /srv/fundacion, crear el usuario y las rutas privadas:
+**Para:** Instalación y actualización
+
+Sustituye COMMIT12 por los doce caracteres iniciales del commit seleccionado. Utiliza un directorio de preparación nuevo, fuera de la instalación activa.
+
+```bash
+cd /root/entrega
+sha256sum -c fundacion-COMMIT12.zip.sha256
+unzip -l fundacion-COMMIT12.zip
+```
+
+El checksum debe indicar **OK**. Antes de extraer, inspecciona las entradas: rechaza rutas absolutas, segmentos de subida de directorio, enlaces simbólicos y archivos de secretos. Confirma el contenido esperado, no solo el nombre del ZIP.
+
+```bash
+STAGE=/srv/fundacion-release-COMMIT12
+test ! -e "$STAGE" && mkdir -m 755 "$STAGE"
+unzip fundacion-COMMIT12.zip -d "$STAGE"
+```
+
+Comprueba el commit y cada ruta, tamaño y SHA-256 de **RELEASE_MANIFEST.json** contra el paquete recibido. El anexo del capítulo 20 permite hacerlo con Python estándar, sin ejecutar la aplicación. El manifiesto identifica archivos, pero no sustituye confiar en el origen privado del artefacto. Detente ante cualquier diferencia o archivo inesperado.
+
+### Permisos del código nuevo
+
+Después de verificar, asegura lectura del código por el servicio. Estos comandos se aplican solo al directorio nuevo, antes de crear el entorno virtual; nunca sobre documentos o secretos.
+
+```bash
+chown -R root:root "$STAGE"
+find "$STAGE" -type d -exec chmod 755 {} +
+find "$STAGE" -type f -exec chmod 644 {} +
+```
+
+> Punto de control: Conserva el ZIP, su checksum, el commit y el registro de verificación. El código nuevo todavía no debe sustituir /srv/fundacion.
+
+## Prepara usuario y entorno Python
+
+**Para:** Instalación inicial
+
+En una máquina nueva, crea la cuenta de servicio y las rutas privadas. Si ya existen, comprueba su configuración en vez de repetir el alta.
 
 ```bash
 adduser --system --group --no-create-home fundacion
 install -d -o root -g root -m 700 /etc/fundacion
-install -d -o fundacion -g fundacion -m 700 /var/lib/fundacion/documents
-python3 -m venv /srv/fundacion/.venv
-/srv/fundacion/.venv/bin/pip install -r /srv/fundacion/backend/requirements.production.lock
-/srv/fundacion/.venv/bin/pip check
+install -d -o fundacion -g fundacion -m 700 \
+  /var/lib/fundacion/documents
+install -d -o root -g root -m 755 /opt/fundacion/venvs
 ```
 
-El código y el entorno virtual deben ser legibles y ejecutables por fundacion, sin permitir escritura al servicio. No cambiar permisos recursivamente sobre documentos o secretos para resolver errores de acceso.
+### Un entorno que no cambie de ruta
 
-### 4.1 Configuración privada
+Los ejecutables de un entorno virtual guardan rutas absolutas. Para esta instalación y futuras actualizaciones, crea cada entorno en una ruta estable y enlázalo desde la versión preparada. Conserva STAGE del capítulo anterior.
 
-Copiar la plantilla pública .env.example a /etc/fundacion/backend.env, completar por canal privado y mantener root:root, modo 600. systemd lo lee antes de ejecutar Gunicorn como fundacion. El wrapper administrativo se invoca desde la terminal privilegiada: no conceder lectura del entorno a otros usuarios.
+```bash
+VENV=/opt/fundacion/venvs/COMMIT12
+test ! -e "$VENV" && python3 -m venv "$VENV"
+"$VENV/bin/pip" install \
+  -r "$STAGE/backend/requirements.production.lock"
+"$VENV/bin/pip" check
+ln -s "$VENV" "$STAGE/.venv"
+```
 
-| Grupo | Valores y origen |
+> Resultado esperado: pip check termina sin incompatibilidades y .venv apunta al entorno correcto. No muevas el entorno virtual al renombrar el directorio de código.
+
+El servidor actual puede enlazar a un entorno dentro de una versión anterior. Comprueba **readlink -f /srv/fundacion/.venv** antes de limpiar directorios: no borres su destino mientras esté en uso.
+
+## Configura secretos y conexión a Supabase
+
+**Para:** Instalación inicial
+
+Copia la plantilla pública **.env.example** al destino privado y completa los valores por el canal autorizado. El archivo no se carga automáticamente desde el repositorio.
+
+```bash
+install -o root -g root -m 600 "$STAGE/.env.example" \
+  /etc/fundacion/backend.env
+```
+
+| Grupo | Qué completar |
 |---|---|
-| Aplicación | DJANGO_DEBUG=false, DEPLOYMENT_TARGET=server, PUBLIC_APP_URL con el HTTPS real |
-| Hosts y CSRF | DJANGO_ALLOWED_HOSTS sin esquema; DJANGO_CSRF_TRUSTED_ORIGINS con el origen HTTPS exacto; no usar comodines |
-| Clave Django | Conservar DJANGO_SECRET_KEY existente si se conserva la base; una rotación exige un procedimiento aparte |
-| PostgreSQL | DATABASE_ENGINE=postgresql; host, puerto, usuario y contraseña desde Connect del proyecto Supabase |
-| TLS PostgreSQL | POSTGRES_SSLMODE=verify-full; POSTGRES_SSLROOTCERT=/usr/local/share/fundacion/supabase-ca.crt |
-| Storage | DOCUMENT_STORAGE_BACKEND=supabase; URL del proyecto, clave privada service_role y bucket volunteer-documents |
-| SMTP | smtp.gmail.com, puerto 587, TLS true y SSL false; usuario contactoapoyocomunitario@gmail.com y contraseña de aplicación |
-| Mapas | GEOAPIFY_API_KEY privada; no usar prefijo VITE_ para secretos |
-| Control documental | CLAMAV_HOST=127.0.0.1, CLAMAV_PORT=3310 y PRIVATE_DOCUMENT_ROOT=/var/lib/fundacion/documents |
-| Conservación | Copiar notice de config/retention-policy.json a DATA_RETENTION_NOTICE como una sola línea |
+| Aplicación | DJANGO_DEBUG=false; DEPLOYMENT_TARGET=server; PUBLIC_APP_URL con HTTPS real |
+| Dominio | DJANGO_ALLOWED_HOSTS sin esquema; DJANGO_CSRF_TRUSTED_ORIGINS con origen HTTPS exacto |
+| Clave Django | DJANGO_SECRET_KEY privada; conserva la existente si mantienes la base |
+| PostgreSQL | DATABASE_ENGINE=postgresql y host, puerto, base, usuario y contraseña de Connect en Supabase |
+| TLS PostgreSQL | POSTGRES_SSLMODE=verify-full y POSTGRES_SSLROOTCERT con la ruta de la CA |
+| Storage | DOCUMENT_STORAGE_BACKEND=supabase; URL del proyecto, clave privada service_role y bucket |
+| Documento temporal | PRIVATE_DOCUMENT_ROOT=/var/lib/fundacion/documents |
 
-DJANGO_TRUST_PROXY=true solo es apropiado con Gunicorn inaccesible desde internet y Nginx sobrescribiendo la cabecera del proxy confiable. No desactivar CSRF, HTTPS o validación TLS ante errores.
+Mantén el directorio privado con modo 700 y el archivo con modo 600, propiedad root:root. systemd lee el entorno antes de ejecutar Gunicorn como fundacion. No imprimas el archivo para incluirlo en evidencia.
 
-Descargar la CA desde el proyecto Supabase por canal confiable e instalarla en la ruta indicada, archivo modo 644 y directorio 755. La CA instalada vence el 26-04-2031; SHA-256 807025ad50d4ed219d2c9c7d299c004f824eb00cf7f65afef607d07b72e6cafa. Comprobar futuras renovaciones antes de sustituirla; no incorporar certificados ajenos al almacén global.
+> En una actualización: Conserva el archivo existente. Copiar otra vez la plantilla borraría su configuración. La clave Django también interviene en firmas, sesiones y cifrado de segundo factor; no la regeneres sin un procedimiento específico.
 
-El bucket debe ser privado, con PDF, PNG y JPEG y límite de 10 MB. Revisar también políticas generales de Storage: ningún cliente anónimo debe acceder. Django autoriza por usuario y objeto antes de usar la clave privada; esta nunca se entrega a React.
+## Instala la CA y protege los documentos
 
-### 4.2 ClamAV, Nginx y systemd
+**Para:** Instalación y revisión de configuración
 
-Configurar clamd para escuchar exclusivamente en loopback y mantener freshclam activo. En Debian con activación por socket, el socket también debe escuchar en 127.0.0.1:3310. El despliegue actual añade esa escucha mediante /etc/systemd/system/clamav-daemon.socket.d/local-tcp.conf, sin eliminar el socket Unix. Validar la configuración efectiva antes de reiniciar. Nunca escuchar en 0.0.0.0 ni exponer 3310.
+### Certificado de PostgreSQL
 
-Instalar deploy/fundacion.service.example como /etc/systemd/system/fundacion.service. Mantener usuario fundacion, restricciones de systemd, directorio privado escribible y Gunicorn en loopback. Instalar deploy/nginx-course.conf.example como /etc/nginx/sites-available/fundacion y habilitarlo en sites-enabled. Resolver cualquier default_server previo sin desactivar sitios ajenos. Confirmar con la institución la IP del proxy antes de aplicar la lista de acceso.
+Obtén la CA desde el proyecto Supabase por un canal confiable. Instálala como **/usr/local/share/fundacion/supabase-ca.crt**, con archivo 644 y directorio 755. Mantén **POSTGRES_SSLMODE=verify-full** para comprobar certificado y nombre del servidor.
 
-En el curso, HTTPS termina antes de Nginx: no instalar certificados ficticios ni utilizar deploy/nginx.conf.example como si fuera la plantilla del curso. Esa otra plantilla corresponde a un servidor que termina TLS por sí mismo.
+La CA documentada vence el **26 de abril de 2031**. Su SHA-256 es:
+
+```text
+807025ad50d4ed219d2c9c7d299c004f824eb00cf7f65afef607d07b72e6cafa
+```
+
+Compara la huella de tu archivo; ante una renovación, verifica su procedencia y registra el cambio. No rebajes la validación TLS para resolver un error de conexión.
+
+### Bucket privado
+
+1. En Supabase Storage, prepara **volunteer-documents** como bucket privado.
+2. Restringe a PDF, PNG y JPEG, con límite de 10 MB por archivo.
+3. Revisa las políticas globales y del bucket: ningún cliente anónimo debe poder obtener documentos.
+4. Guarda la clave service_role solo en Django. La aplicación valida usuario y documento antes de acceder al almacenamiento.
+
+> Punto de control: React no recibe contraseñas de PostgreSQL ni claves privadas de Storage. No uses prefijos VITE_ para secretos y no publiques el bucket para facilitar descargas.
+
+## Prepara correo, mapas y conservación
+
+**Para:** Instalación y mantenimiento
+
+### Recuperación de contraseña por Gmail
+
+Configura el backend SMTP, el remitente y la contraseña de aplicación en el archivo privado. No uses la contraseña normal de Google ni la publiques.
+
+| Variable | Configuración SMTP vigente |
+|---|---|
+| EMAIL_BACKEND | django.core.mail.backends.smtp.EmailBackend |
+| EMAIL_HOST y EMAIL_PORT | smtp.gmail.com y 587 |
+| EMAIL_USE_TLS y EMAIL_USE_SSL | true y false, respectivamente |
+| EMAIL_HOST_USER | contactoapoyocomunitario@gmail.com |
+| EMAIL_HOST_PASSWORD | Contraseña de aplicación, entregada de forma privada |
+| DEFAULT_FROM_EMAIL | Remitente autorizado para esa cuenta |
+
+OAuth no es el método activo. No completes variables OAuth para intentar corregir una conexión SMTP sin revisar antes el método configurado.
+
+### Ubicaciones
+
+Guarda **GEOAPIFY_API_KEY** en Django. El voluntario autoriza enviar su dirección al proveedor para calcular una referencia aproximada. Nominatim se reserva para lugares públicos; no lo utilices para domicilios particulares.
+
+### Conservación
+
+Copia el texto **notice** de config/retention-policy.json en **DATA_RETENTION_NOTICE**, en una sola línea. La política aprobada es provisional y su aplicación es manual; escribir el aviso no programa borrados ni respaldos.
+
+> Verifica con una cuenta autorizada: La conexión SMTP por sí sola no acredita que el correo llegó. La prueba funcional debe comprobar recepción y cambio de contraseña, sin incluir el enlace en capturas.
+
+## Habilita el análisis documental
+
+**Para:** Instalación inicial
+
+ClamAV debe funcionar solo dentro del servidor. Las cargas permanecen bloqueadas si no puede analizar; no suprimas ese control para completar una publicación.
+
+1. Revisa la configuración de clamd para usar **TCPSocket 3310** y **TCPAddr 127.0.0.1**.
+2. Mantén freshclam activo y comprueba que las firmas estén descargadas antes de validar una carga.
+3. Si Debian activa clamd por socket, añade la escucha loopback en el drop-in indicado, sin borrar el socket Unix existente.
+
+Archivo **/etc/systemd/system/clamav-daemon.socket.d/local-tcp.conf**:
+
+```ini
+[Socket]
+ListenStream=127.0.0.1:3310
+```
+
+Debian / Bash, una vez revisada la configuración efectiva:
 
 ```bash
 systemctl daemon-reload
+systemctl enable --now clamav-freshclam
+systemctl restart clamav-daemon.socket clamav-daemon
+systemctl enable clamav-daemon.socket clamav-daemon
+systemctl is-active clamav-daemon clamav-freshclam
+ss -ltn | grep ':3310'
+```
+
+> Resultado esperado: Servicios activos y escucha TCP solo en 127.0.0.1:3310. No uses 0.0.0.0 ni abras ese puerto al exterior. Si faltan firmas o memoria, revisa el servicio antes de continuar.
+
+El análisis del archivo no certifica su contenido, autenticidad o idoneidad del titular. La revisión documental autorizada sigue siendo necesaria.
+
+## Configura Nginx y el servicio Django
+
+**Para:** Instalación inicial
+
+Usa las plantillas del paquete verificado. La plantilla **nginx-course.conf.example** corresponde al curso: el HTTPS termina en su proxy, no en esta máquina.
+
+```bash
+install -m 644 "$STAGE/deploy/fundacion.service.example" \
+  /etc/systemd/system/fundacion.service
+install -m 644 "$STAGE/deploy/nginx-course.conf.example" \
+  /etc/nginx/sites-available/fundacion
+ln -s /etc/nginx/sites-available/fundacion \
+  /etc/nginx/sites-enabled/fundacion
+```
+
+Antes de habilitar, revisa un posible default_server previo y resuelve el conflicto sin desactivar sitios ajenos. Si el enlace ya existe, comprueba su destino en vez de crearlo de nuevo.
+
+### Comprueba estos límites
+
+- Gunicorn escucha en **127.0.0.1:8000**, como usuario fundacion; no utiliza runserver público.
+- Nginx sirve **/srv/fundacion/frontend/dist** y estáticos Django. No hay una ruta pública a documentos privados ni al entorno.
+- El acceso HTTP se limita al proxy confiable y loopback. Nginx sobrescribe Host y las cabeceras de origen según esa confianza.
+- Mantén las restricciones del servicio y su directorio privado escribible.
+
+```bash
 nginx -t
-systemctl enable --now clamav-freshclam clamav-daemon.socket clamav-daemon
+systemctl daemon-reload
 ```
 
-### 4.3 Esquema e inicio
+> Punto de control: nginx -t debe aprobar. DJANGO_TRUST_PROXY=true solo corresponde con esta cadena de confianza y Gunicorn inaccesible desde internet. No uses la plantilla de TLS propio ni certificados ficticios para este entorno.
 
-Desde /srv/fundacion, ejecutar con la configuración privada:
+## Aplica el esquema e inicia la instalación
+
+**Para:** Solo una instalación nueva
+
+Define una función de terminal para ejecutar comandos Django con el código preparado y el archivo privado. No ejecuta ninguna acción por sí sola.
 
 ```bash
-.venv/bin/python scripts/production-manage.py --env-file /etc/fundacion/backend.env check --deploy
-.venv/bin/python scripts/production-manage.py --env-file /etc/fundacion/backend.env migrate --plan
+manage_release() {
+  "$STAGE/.venv/bin/python" \
+    "$STAGE/scripts/production-manage.py" \
+    --env-file /etc/fundacion/backend.env "$@"
+}
+manage_release check --deploy
+manage_release migrate --plan
 ```
 
-Respaldar y revisar el plan antes de ejecutar migrate --noinput con el mismo wrapper. Si se conecta la base existente, no importar dumps, crear usuarios ni ejecutar semillas. En una base nueva y autorizada, aplicar migraciones y ejecutar setup_roles explícitamente; crear el primer administrador mediante el procedimiento privado de Django, sin contraseña en la línea de comandos.
+Revisa el plan y la copia antes de aplicar **manage_release migrate --noinput**. Si conectas la base existente, no importes dumps ni ejecutes semillas. Solo en una base nueva y autorizada, ejecuta **manage_release setup_roles** y **manage_release createsuperuser**; escribe la contraseña en el diálogo privado, nunca como argumento.
 
-El ZIP ya contiene frontend y estáticos. Si faltan, generar otro paquete; collectstatic --noinput mediante el wrapper permite regenerar estáticos Django, no compila React.
+Una vez revisada la instalación, comprueba que /srv/fundacion no existe antes de activar:
 
 ```bash
+test ! -e /srv/fundacion && mv "$STAGE" /srv/fundacion
 systemctl enable --now fundacion nginx
-systemctl reload nginx
-/srv/fundacion/.venv/bin/python /srv/fundacion/scripts/production-manage.py --env-file /etc/fundacion/backend.env preflight_production --services
+nginx -t && systemctl reload nginx
 ```
 
-El preflight no envía correo ni modifica datos. Comprueba configuración, archivos, CA, PostgreSQL, migraciones, Storage, SMTP y respuesta del antivirus. Su éxito no prueba entrega de correo, todas las reglas de Storage o un flujo completo de navegador. W005/W021 son avisos por HSTS de subdominios y preload: no extender políticas al dominio institucional para silenciarlos.
+El paquete ya contiene React y estáticos. Si falta la compilación, genera otra entrega. **collectstatic --noinput** con el wrapper regenera estáticos Django, pero no compila React.
 
-## 5. Actualizar el servidor existente
+> Resultado esperado: Servicio activo y código en /srv/fundacion, con .venv enlazado a la ruta estable. Continúa con la verificación del capítulo 14 antes de aceptar la publicación.
 
-Un push a GitHub no publica el sitio automáticamente. La actualización es manual y conserva /etc/fundacion/backend.env, la clave Django, PostgreSQL, Storage y los respaldos.
+## Actualiza el servidor publicado
 
-1. Seleccionar el commit con CI aprobado; descargar y verificar el artefacto según la sección 3. Registrar la versión instalada actual desde /srv/fundacion/RELEASE_MANIFEST.json.
-2. Generar y comprobar respaldo externo; coordinar que no cambien documentos durante la copia y las migraciones.
-3. Preparar /srv/fundacion-release-COMMIT sin sobrescribir el sitio. Comparar locks y crear un entorno virtual nuevo si cambian dependencias; ejecutar pip check. Revisar migrate --plan usando el código nuevo y la configuración privada.
-4. Revisar impactos de esquema y compatibilidad hacia atrás. Ante una migración destructiva, detenerse y obtener autorización específica. La actualización rutinaria no borra ni restaura tablas.
-5. Detener fundacion durante la ventana acordada. Aplicar únicamente las migraciones revisadas con el código nuevo, conservando el respaldo. Si fallan, no activar el código nuevo ni improvisar una reversión de datos.
-6. Conservar el directorio anterior como /srv/fundacion-before-COMMIT. Mover la preparación a /srv/fundacion y comprobar su .venv, propietario y permisos. Reiniciar fundacion. Nginx mantiene las mismas rutas; recargarlo solo si se modificó su configuración y nginx -t pasó.
-7. Ejecutar preflight y la lista de aceptación de la sección 6. Registrar commit, fecha, operador, resultado y ruta de la versión anterior. Conservarla hasta comprobar continuidad y respaldos.
+**Para:** Publicar una versión nueva
 
-En la instalación actual .venv puede ser un enlace a un directorio de una versión anterior. Comprobar readlink -f /srv/fundacion/.venv y no borrar ese destino al limpiar versiones. Una actualización no debe perder su intérprete ni cambiar secretos.
+1. Registra la versión activa desde **/srv/fundacion/RELEASE_MANIFEST.json**. Coordina mantenimiento y una copia verificada.
+2. Obtén, verifica y prepara el artefacto como en los capítulos 4 y 5. No sobrescribas el directorio activo.
+3. Crea para la nueva versión un entorno estable en **/opt/fundacion/venvs/COMMIT12**, instala su lock y comprueba pip check como en el capítulo 6. Conserva el entorno actual.
+4. Define manage_release con STAGE nuevo, como en el capítulo 12, y revisa **check --deploy** y **migrate --plan**. Mantén /etc/fundacion/backend.env y su clave Django.
+5. Detén fundacion durante la ventana acordada. Aplica únicamente las migraciones revisadas con **manage_release migrate --noinput**. Si fallan, no actives el código nuevo.
 
-## 6. Verificación y evidencia de entrega
+Debian / Bash, después de completar esos controles. PREVIOUS debe ser un directorio nuevo que identifique el cambio:
 
-| Comprobación | Criterio de aceptación |
+```bash
+PREVIOUS=/srv/fundacion-before-COMMIT12
+systemctl stop fundacion
+test ! -e "$PREVIOUS" && \
+  mv /srv/fundacion "$PREVIOUS"
+mv "$STAGE" /srv/fundacion
+systemctl start fundacion
+```
+
+Ejecuta cada paso solo si el anterior terminó bien. Recarga Nginx únicamente si cambió su configuración y nginx -t aprobó. Realiza la aceptación del capítulo 14 y registra commit, operador, fecha y ruta anterior.
+
+> Detente si hay riesgo de datos: Una migración destructiva o incompatible requiere revisión y autorización específicas. No borres versiones que contienen el destino real del entorno virtual activo.
+
+## Comprueba antes de aceptar
+
+**Para:** Toda publicación
+
+Ejecuta desde la terminal privilegiada del servidor:
+
+```bash
+/srv/fundacion/.venv/bin/python \
+  /srv/fundacion/scripts/production-manage.py \
+  --env-file /etc/fundacion/backend.env \
+  preflight_production --services
+systemctl is-active fundacion nginx clamav-daemon
+curl -fsS https://apoyo-comunitario.alumnos.itlopez.com/api/health/live/
+curl -fsS https://apoyo-comunitario.alumnos.itlopez.com/api/health/ready/
+```
+
+Preflight revisa configuración, CA, base, migraciones, Storage, SMTP y antivirus. No modifica datos ni envía correo. No sustituye la prueba real de recepción o los recorridos de navegador. W005/W021 son avisos de alcance HSTS: no cambies políticas del dominio institucional para silenciarlos.
+
+| Comprueba en la web | Resultado esperado |
 |---|---|
-| Servicios y salud | systemctl is-active fundacion nginx clamav-daemon; HTTPS /api/health/live/ y /api/health/ready/ con 200 |
-| Navegación | Portada, acceso y recarga directa de rutas; assets existentes; archivo .env nunca expuesto |
-| Cuentas y correo | Acceso y cierre por rol; recuperación recibida y cambio real con cuenta autorizada |
-| Documentos | Carga analizada y descarga propia; tercero o sesión ausente rechazados; no promover archivos sin análisis |
-| Matching y mapa | Elegibilidad, motivos, ubicación aproximada y selección; sin revelar ubicaciones a usuarios sin permisos |
-| Invitaciones | WhatsApp se puede reabrir; abrir no registra envío; Confirmar envío persiste sin asignar cupo |
-| Participación | Aceptación, cupo y disponibilidad se verifican de nuevo; cancelación y reemplazo mantienen historial |
-| Copias | Respaldo cifrado externo descargado con hash coincidente; restauración aislada satisfactoria |
+| Portada, acceso y recarga de rutas | Cargan sin errores ni exposición de archivos .env |
+| Acceso por perfil y recuperación | Permisos correctos; correo recibido y cambio autorizado |
+| Documentos | Análisis requerido; descarga propia, sin acceso ajeno |
+| Matching y mapa | Requisitos y motivos claros; ubicación aproximada autorizada |
+| WhatsApp y cupos | Apertura separada de envío; confirmación de cupo independiente |
 
-Versión funcional publicada al cierre del 04-12-2026: 941f523d282f. CI 47452819184 aprobó 391 pruebas backend en PostgreSQL, 81 frontend, compilación, auditorías de dependencias, despliegue y paquete. Preflight del servidor sin errores, con W005/W021; salud y acceso HTTPS respondieron 200. Se comprobó la búsqueda ren con sugerencia Renca en la solicitud publicada, sin guardar datos de prueba.
+Registra resultados y límites. El último ensayo documentado publicó **555bd4f8cda6**, con CI **47456948747**, 392 pruebas backend y 81 frontend, salud HTTPS 200 y sin migraciones pendientes. Commits posteriores no implican que el servidor se haya actualizado.
 
-El historial de revisiones anteriores y los límites de cobertura se consultan en VALIDACION_SEGURIDAD_PRO12.md. No se declara pentest externo, cumplimiento legal certificado ni ausencia total de vulnerabilidades. Las cuentas ficticias se conservan para demostración; no constituyen validación de títulos o certificados reales.
+## Genera un respaldo cifrado externo
 
-## 7. Respaldo externo y recuperación
+**Para:** Responsable autorizado de respaldos
 
-En Windows, desde la raíz del proyecto, con clientes PostgreSQL 17 en PATH:
+Desde Windows, en la raíz del proyecto, con clientes PostgreSQL 17 en PATH:
 
 ```powershell
-.venv\Scripts\python.exe scripts/backup-cloud.py --env-file .env.servidor --ca-file backups/prod-ca-2021.crt --output-dir backups/external-ready --key-dir backups/recovery-keys
+.venv\Scripts\python.exe scripts/backup-cloud.py `
+  --env-file .env.servidor `
+  --ca-file backups/prod-ca-2021.crt `
+  --output-dir backups/external-ready `
+  --key-dir backups/recovery-keys
 ```
 
-Se lee el entorno sin imprimirlo y se usa la CA local porque .env.servidor contiene una ruta Linux. La copia incluye dump custom de public, conteos y objetos privados con hashes; excluye secretos y esquemas internos administrados por Supabase. Storage y PostgreSQL no tienen snapshot conjunto: evitar cambios documentales y repetir si hubo modificaciones. El empaquetado actual tiene límite de 512 MiB en memoria.
+La CA local sustituye la ruta Linux del entorno del servidor. La copia incluye dump custom del esquema public, conteos y objetos privados con hashes. Excluye secretos y esquemas internos administrados por Supabase. El empaquetado actual está limitado a 512 MiB en memoria.
 
-La ausencia inesperada de un original detiene la copia. No utilizar --allow-missing-documents para presentar una entrega incompleta como completa. Las incidencias históricas declaradas se registran separadamente y no se ocultan.
+### Conserva dos piezas separadas
 
-Subir al Drive privado de contactoapoyocomunitario@gmail.com únicamente el .facbackup, sha256.txt y el informe de verificación. Conservar acceso Restringido. Guardar recovery.key en un medio privado distinto; nunca subirla al mismo Drive. Descargar el respaldo subido y comparar SHA-256 con Get-FileHash antes de dar la copia externa por comprobada.
+- **.facbackup:** respaldo cifrado. Súbelo al Drive privado autorizado con su sha256.txt e informe de verificación.
+- **recovery.key:** clave necesaria para abrirlo. Custódiala fuera de ese Drive y separada del respaldo, con un responsable identificado.
+
+Mantén el acceso de Drive como **Restringido**. Descarga la copia subida y compara su SHA-256 con el original, mediante **Get-FileHash -Algorithm SHA256 RUTA.facbackup**. No des por válida la copia solo porque aparece en Drive.
+
+> Punto de control: Evita cambios documentales durante la copia: base y Storage no tienen snapshot conjunto. Ante una ausencia inesperada, investiga y repite; no uses --allow-missing-documents para presentar una copia incompleta como completa.
+
+Las incidencias históricas declaradas permanecen identificadas. No se borran registros ni se inventan originales para obtener un resultado favorable.
+
+## Comprueba la restauración y prepara una recuperación
+
+**Para:** Responsable técnico de recuperación
+
+Sustituye RUTA por el respaldo y la clave correspondientes a la misma copia. Ejecuta en el computador autorizado:
 
 ```powershell
-.venv\Scripts\python.exe scripts/verify-cloud-backup.py --backup RUTA.facbackup --key-file RUTA/recovery.key --work-dir backups/restore-checks
+.venv\Scripts\python.exe scripts/verify-cloud-backup.py `
+  --backup RUTA.facbackup `
+  --key-file RUTA/recovery.key `
+  --work-dir backups/restore-checks
 ```
 
-Las rutas RUTA se sustituyen por los archivos concretos recién creados. La herramienta descifra y restaura en un clúster local temporal, no en Supabase; comprueba tablas, hashes e incidencias y elimina solo ese destino temporal al finalizar. No es un comando de restauración de producción.
+La herramienta descifra, verifica hashes y restaura en un clúster PostgreSQL temporal en localhost. Comprueba tablas y archivos y elimina solo ese destino temporal. **No restaura la base activa de Supabase.**
 
-Última copia comprobada: 20261204T234616Z-54c6dafc, 50 tablas, 3 archivos disponibles, 0 ausencias inesperadas y 2 originales históricos declarados no disponibles. complete=true describe el estado actual íntegro; all_historical_originals_available=false informa que esos originales siguen perdidos. SHA-256 cifrado b4f35b63ce2f403aab9520fecc3136d8104b80fbddcfce61b9b64a25c371526b. La descarga de Drive coincidió. No se recrearon originales ni se borró historial.
+### Evidencia disponible
 
-Para recuperar producción, preparar otra base vacía y un bucket privado nuevo; no apuntar herramientas de restauración a la base activa. Descifrar en espacio privado, verificar el manifiesto y restaurar public sin propietarios ni ACL ajenos, dentro de una transacción. Reponer objetos con sus mismas claves y hashes, conservando incidencias. Configurar aparte secretos, roles de acceso del proveedor y servicios; los respaldos no los contienen. Validar migraciones, conteos, permisos y descargas en ese destino antes de cambiar conexiones. Mantener el origen hasta aceptar la recuperación. La recuperación completa en un proveedor alternativo requiere una operación técnica supervisada; el verificador automático solo acredita la restauración aislada local.
+La copia **20261204T234616Z-54c6dafc** verificó 50 tablas, 3 archivos disponibles, ninguna ausencia inesperada y 2 originales históricos declarados no disponibles. La descarga de Drive coincidió con su hash. Es anterior a las acciones del último ensayo: no acredita que esas acciones posteriores estén respaldadas.
 
-## 8. Operación, fallos y reversión
+### Si necesitas recuperar el servicio
+
+Prepara otra base vacía y un bucket privado nuevo. En un espacio privado, descifra y verifica el manifiesto; restaura public sin propietarios ni ACL ajenos, en una transacción, y repón objetos con sus claves y hashes. Conserva las incidencias declaradas.
+
+Configura aparte secretos, permisos del proveedor y servicios. Valida esquema, conteos, permisos y descargas en el destino nuevo antes de cambiar conexiones. Conserva el origen hasta aceptar la recuperación. Este proceso requiere supervisión técnica; la comprobación automática local no ejecuta ese cambio de producción.
+
+> Recuerda: complete=true describe la integridad del estado respaldado. No significa que existan todos los originales históricos; all_historical_originals_available=false conserva esa limitación.
+
+## Diagnostica sin reducir protecciones
+
+**Para:** Operación e incidentes
 
 ```bash
 systemctl status fundacion nginx clamav-daemon clamav-freshclam
@@ -202,39 +462,100 @@ journalctl -u fundacion --since '30 minutes ago' --no-pager
 nginx -t
 free -h
 df -h
+readlink -f /srv/fundacion/.venv
 ```
 
-No copiar logs completos a documentos públicos: pueden contener datos operativos. Los logs de acceso configurados omiten URI para no registrar tokens de recuperación. La auditoría funcional se conserva en la base.
-
-| Síntoma | Diagnóstico y actuación |
+| Síntoma | Revisa primero |
 |---|---|
-| 502 o servicio caído | Revisar fundacion, ruta real de .venv, dependencias y journal; no arrancar runserver público |
-| Salud ready 503 | Revisar conexión, puerto, usuario, CA y nombre del host Supabase; no reducir verify-full |
-| Error CSRF al ingresar | Revisar dominio exacto, cookies, origen y cabecera del proxy confiable; no desactivar CSRF |
-| Recuperación sin correo | Revisar SMTP/STARTTLS, contraseña de aplicación, remitente y carpeta de spam; preflight no acredita recepción |
-| Cargas bloqueadas | Revisar clamd, socket, firmas y memoria; no omitir análisis ni marcar archivos como limpios manualmente |
-| Mapa sin referencias | Revisar ubicación, consentimiento y Geoapify; conservar el listado si el proveedor falla |
-| Fallo tras actualizar | Mantener el sitio detenido si hay incompatibilidad; decidir reversión según el esquema aplicado |
+| 502 o servicio caído | fundacion, ruta del intérprete, dependencias y journal |
+| Salud ready con 503 | Host, puerto, usuario, CA y disponibilidad de Supabase |
+| Error CSRF al entrar | Dominio, cookies, origen HTTPS y cabeceras del proxy confiable |
+| No llega recuperación | SMTP, STARTTLS, contraseña de aplicación, remitente y spam |
+| Cargas bloqueadas | Socket de ClamAV, firmas, estado y memoria |
+| Mapa sin referencias | Coordenadas, consentimiento, filtro, página y Geoapify |
 
-Para revertir solo código, comprobar primero que la base sigue siendo compatible. Detener fundacion, conservar el directorio fallido, devolver la versión anterior a /srv/fundacion con su entorno virtual y arrancar. Repetir salud y aceptación. No ejecutar migraciones inversas destructivas para improvisar un rollback. Si hubo cambios de datos incompatibles, recuperar en un destino nuevo según la sección 7 y evaluar con el responsable antes de sustituir producción.
+> No omitas los controles: Conserva CSRF, HTTPS, verify-full y análisis documental. No arranques runserver público ni marques archivos como limpios para evitar el error.
 
-La política provisional config/retention-policy.json está publicada. Su ejecución y los respaldos son manuales; no existe scheduler ni integración automática con Drive. Los respaldos se conservan 90 días según esa política, sujetos a retenciones justificadas; revisar antes de borrar. La gestión de solicitudes corresponde a los administradores activos, con actuación y respuesta registradas.
+Comparte solo extractos necesarios de logs, sin secretos ni datos personales. El formato de acceso omite URI para evitar registrar tokens de recuperación; la auditoría funcional permanece en la base.
 
-## 9. Pendientes de cierre institucional
+## Revierte con criterio y deja trazabilidad
 
-El sitio y el respaldo actual están operativos. Para una entrega formal falta completar la evidencia de aceptación con el evaluador, entregar accesos por canal privado y comprobar la custodia externa de la clave de recuperación. La segunda copia de esa clave corresponde al responsable; no se ha acreditado desde la plataforma.
+**Para:** Recuperación de una actualización fallida
 
-Asignar responsables nominales y calendario de respaldos, supervisión, restauraciones de ensayo, respuesta de privacidad y renovación de credenciales/certificados. No hay frecuencia automática ni objetivo RPO/RTO aprobado: acordar cuánto dato puede perderse y cuánto tiempo de recuperación es aceptable antes de una operación institucional continua. No inventar compromisos en el informe.
+### Si solo necesitas volver al código anterior
 
-Los dos originales históricos no disponibles son una limitación declarada, no un bloqueo que deba ocultarse. Una nueva carga requiere documento aportado por su titular y revisión normal. Cerrar el informe con esa limitación y con las tareas manuales indicadas; no afirmar recuperación de todos los originales ni certificación de seguridad.
+1. Comprueba que el esquema y los datos siguen siendo compatibles con la versión anterior.
+2. Detén fundacion y conserva el directorio fallido para investigar.
+3. Devuelve la versión anterior a /srv/fundacion y comprueba su .venv y permisos.
+4. Inicia el servicio y repite salud y aceptación. Registra motivo, versión y resultado.
 
-## 10. Documentos y recursos de la entrega
+Si hubo cambios incompatibles de datos, no improvises migraciones inversas: prepara recuperación en otro destino con el responsable y la copia verificada. Volver al código no revierte automáticamente una migración.
+
+### Operación que debe quedar acordada
+
+- Responsables y suplentes de publicación, copias, restauración y privacidad.
+- Calendario de respaldos y comprobaciones, renovación de credenciales y certificados.
+- Custodia externa de recovery.key y entrega privada de accesos.
+- Cuánta información puede perderse y cuánto tiempo se acepta para recuperar: RPO y RTO aún no están aprobados.
+
+La política config/retention-policy.json está publicada, pero su ejecución, los respaldos y la subida a Drive son manuales. Los respaldos tienen conservación provisional de 90 días, sujeta a retenciones justificadas; revisa antes de borrar.
+
+> Para el cierre: Confirma continuidad del servidor académico. Declara los dos originales históricos no disponibles y las tareas manuales. Las pruebas documentadas no equivalen a pentest externo ni certificación normativa.
+
+## Consulta los recursos de entrega
+
+**Para:** Equipo técnico y evaluador
+
+Usa estos documentos y archivos del mismo commit que vayas a instalar. Las credenciales siempre se entregan por separado.
 
 - [Configuración y variables](CONFIGURACION.md).
-- [Pruebas y límites de seguridad](VALIDACION_SEGURIDAD_PRO12.md).
-- [Plantilla de producción](../.env.example).
+- [Plantilla pública de producción](../.env.example).
 - [Nginx del curso](../deploy/nginx-course.conf.example) y [servicio systemd](../deploy/fundacion.service.example).
 - [Política de conservación](../config/retention-policy.json).
-- [CI de la versión funcional instalada](https://github.com/Acastillo1637/fundacion-apoyo-comunitario/actions/runs/47452819184).
+- [Pruebas y límites de seguridad](VALIDACION_SEGURIDAD_PRO12.md).
+- [Ensayo final y acta](CIERRE_WEB.md).
+- [CI de la versión observada en el ensayo](https://github.com/Acastillo1637/fundacion-apoyo-comunitario/actions/runs/47456948747).
+- [Manual de usuarios](MANUAL_USUARIOS.md).
 
-Las versiones históricas de esta guía se conservan en Git. Este manual sustituye las instrucciones antiguas de Vercel y las cifras de copias previas; no cambia secretos ni datos del servidor.
+### Registro mínimo de cada publicación
+
+Anota fecha y operador; commit y ejecución de CI; checksum del artefacto; ubicación de la versión anterior y del entorno virtual; respaldo utilizado; plan de migraciones; resultados de preflight, salud y recorridos; incidencias y decisión de aceptación o reversión.
+
+No rellenes la evidencia con resultados esperados: registra lo observado. No incluyas entorno privado, contraseña de aplicación, claves de Supabase, recovery.key ni enlaces de recuperación.
+
+> Versión documental: Esta edición 1.1 actualiza presentación y procedimientos. La referencia de despliegue observado es el ensayo del 04-12-2026; no afirma que el servidor ya ejecute los commits documentales o de colaboradores posteriores.
+
+## Anexo: verifica el manifiesto del ZIP
+
+**Para:** Validación del paquete
+
+En /root/entrega, después del checksum y antes de extraer, sustituye COMMIT12 en el nombre y ejecuta el bloque. Solo utiliza bibliotecas estándar de Python; lee el ZIP sin ejecutar su código ni escribir sus archivos.
+
+```bash
+python3 - fundacion-COMMIT12.zip <<'PY'
+import hashlib, json, stat, sys, zipfile
+from pathlib import PurePosixPath
+with zipfile.ZipFile(sys.argv[1]) as z:
+    names = z.namelist()
+    assert len(names) == len(set(names)), 'Rutas duplicadas'
+    for entry in z.infolist():
+        p = PurePosixPath(entry.filename)
+        assert not p.is_absolute() and '..' not in p.parts
+        assert '\\' not in entry.filename
+        assert not stat.S_ISLNK(entry.external_attr >> 16)
+    m = json.loads(z.read('RELEASE_MANIFEST.json'))
+    expected = {row['path'] for row in m['files']}
+    assert set(names) == expected | {'RELEASE_MANIFEST.json'}
+    assert len(expected) == len(m['files'])
+    for row in m['files']:
+        data = z.read(row['path'])
+        assert len(data) == row['bytes'], row['path']
+        assert hashlib.sha256(data).hexdigest() == row['sha256']
+    print('Manifiesto correcto. Commit:', m['commit'])
+    print('Archivos verificados:', len(expected))
+PY
+```
+
+Compara el commit completo impreso con el de Actions que autorizaste. Si aparece un error, no extraigas ni publiques. Revisa también la lista de archivos para descartar secretos: este bloque verifica estructura e integridad, no analiza el contenido de todos los archivos.
+
+> Resultado esperado: Manifiesto correcto, commit coincidente y número de archivos verificados. El ZIP debe proceder del artefacto privado cuyo checksum comprobaste; un hash no acredita por sí solo su procedencia.
