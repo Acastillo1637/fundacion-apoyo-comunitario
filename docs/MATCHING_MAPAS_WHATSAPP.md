@@ -11,7 +11,7 @@
 
 ## Algoritmo determinista
 
-La elegibilidad usa cuenta activa, pertenencia a voluntariado, restricciones vigentes, disponibilidad completa para la franja y excepciones, habilidades obligatorias, documentos aprobados y vigentes **para la fecha de la actividad**, ausencia de confirmaciones superpuestas y convocatoria abierta/futura. Las profesiones o habilidades que tienen requisitos documentales heredan esas exigencias. Incumplir una condición excluye la recomendación; coordinación puede consultar motivos operativos sin acceder a documentos desde el mapa.
+La elegibilidad usa cuenta activa, pertenencia a voluntariado, restricciones vigentes, disponibilidad completa para la franja y excepciones, profesiones y habilidades obligatorias, documentos aprobados y vigentes **para la fecha de la actividad**, ausencia de confirmaciones superpuestas y convocatoria abierta/futura. Las profesiones o habilidades que tienen requisitos documentales heredan esas exigencias. Incumplir una condición excluye la recomendación; coordinación puede consultar motivos operativos sin acceder a documentos desde el mapa.
 
 Para los elegibles:
 

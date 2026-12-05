@@ -94,6 +94,7 @@ class EventPosition(models.Model):
     name = models.CharField(max_length=100)
     capacity = models.PositiveIntegerField()
     required_skills = models.ManyToManyField('volunteers.Skill', blank=True)
+    required_professions = models.ManyToManyField('volunteers.Profession', blank=True)
     desired_skills = models.ManyToManyField('volunteers.Skill', blank=True, related_name='desirable_positions')
     required_documents = models.ManyToManyField('volunteers.DocumentType', blank=True)
 
@@ -133,6 +134,7 @@ class EventChange(models.Model):
 
 
 class Participation(models.Model):
+    requires_reconfirmation = models.BooleanField(default=False, db_default=False)
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     event = models.ForeignKey(Event, on_delete=models.PROTECT, related_name='participations')
     position = models.ForeignKey(EventPosition, on_delete=models.PROTECT, related_name='participations')

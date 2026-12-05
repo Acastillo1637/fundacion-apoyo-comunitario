@@ -38,8 +38,8 @@ def locked_profile(profile_id):
 
 def prepare_eligibility(profiles, positions):
     """Batch read-only matching data. Writes continue to use fresh locked queries."""
-    prefetch_related_objects(positions, 'required_skills__required_documents', 'required_documents')
-    prefetch_related_objects(profiles, 'user__groups', 'declared_skills', Prefetch('documents', queryset=VolunteerDocument.objects.select_related('document_type')),
+    prefetch_related_objects(positions, 'required_skills__required_documents', 'required_documents', 'required_professions__required_documents')
+    prefetch_related_objects(profiles, 'user__groups', 'declared_skills', 'declared_professions', Prefetch('documents', queryset=VolunteerDocument.objects.select_related('document_type')),
                              'unavailable_dates', 'availability_slots',
                              Prefetch('participations', queryset=Participation.objects.filter(
                                  status='confirmed', assignment='primary', event__status='open').select_related('event'),
@@ -50,8 +50,15 @@ def eligibility(profile, position, prepared=False):
     event = position.event
     reasons = []
     skills = list(position.required_skills.all() if prepared else position.required_skills.prefetch_related('required_documents'))
+    professions = list(position.required_professions.all() if prepared else position.required_professions.prefetch_related('required_documents'))
+    declared_professions = {entry.profession_id for entry in profile.declared_professions.all()} if professions else set()
+    if not {entry.pk for entry in professions}.issubset(declared_professions):
+        reasons.append('Faltan profesiones obligatorias para esta función')
     required_docs = list(position.required_documents.all())
-    inactive = (any(not skill.is_active for skill in skills)
+    for profession in professions:
+        required_docs.extend(profession.required_documents.all())
+    inactive = (any(not profession.is_active for profession in professions)
+                or any(not skill.is_active for skill in skills)
                 or any(not doc.is_active for doc in required_docs)
                 or any(not doc.is_active for skill in skills for doc in skill.required_documents.all()))
     if inactive:
@@ -107,7 +114,11 @@ def data(item, operator=False, prepared=False, include_eligibility=True):
               'status': 'expired' if expired else item.status, 'event_status': item.event.status,
               'starts_at': item.event.starts_at, 'ends_at': item.event.ends_at,
               'commune': item.event.commune, 'expires_at': item.expires_at,
-              'attendance': item.attendance, 'revision': item.revision, 'assignment': item.assignment}
+              'attendance': item.attendance, 'revision': item.revision, 'assignment': item.assignment,
+              'requires_reconfirmation': item.requires_reconfirmation}
+    if item.requires_reconfirmation and item.status == 'invited':
+        from .services import event_data
+        result['current_requirements'] = next(row for row in event_data(item.event)['positions'] if row['id'] == item.position_id)
     if item.status == 'confirmed' and item.assignment == 'primary' and item.event.status != 'cancelled':
         result['address'] = item.event.address
     if operator:
@@ -331,8 +342,10 @@ def decision(request, participation_id):
                     confirm(item)
                 else:
                     item.status = 'rejected'
+        if item.status != 'invited':
+            item.requires_reconfirmation = False
         item.revision += 1
-        item.save(update_fields=['status', 'assignment', 'expires_at', 'attendance', 'revision', 'updated_at'])
+        item.save(update_fields=['status', 'assignment', 'expires_at', 'attendance', 'revision', 'updated_at', 'requires_reconfirmation'])
         if action in ['invite-backup', 'activate-backup']:
             assignment = 'respaldo' if item.assignment == 'backup' else 'titular'
             notify(item.profile, f'{event.title}: recibiste una invitación como {assignment}. Revisa las condiciones y acepta o rechaza desde tu espacio.')

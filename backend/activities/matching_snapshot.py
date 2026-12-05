@@ -14,7 +14,7 @@ from django.utils import timezone
 
 from accounts.models import VolunteerProfile
 from documents.models import VolunteerDocument
-from volunteers.models import AvailabilitySlot, DocumentType, Skill, UnavailableDate, VolunteerSkill
+from volunteers.models import AvailabilitySlot, DocumentType, Profession, Skill, UnavailableDate, VolunteerSkill, VolunteerProfession
 from .models import Event, EventPosition, Participation
 
 
@@ -25,7 +25,10 @@ def json_rows(queryset, **fields):
 def positions():
     inherited = json_rows(DocumentType.objects.filter(skill=OuterRef('pk')), id='pk', active='is_active')
     skills = Skill.objects.filter(eventposition=OuterRef('pk')).annotate(documents=inherited)
+    professions = Profession.objects.filter(eventposition=OuterRef('pk')).annotate(documents=json_rows(
+        DocumentType.objects.filter(profession=OuterRef('pk')), id='pk', active='is_active'))
     return EventPosition.objects.select_related('event').annotate(
+        matching_professions=json_rows(professions, id='pk', active='is_active', documents='documents'),
         matching_required=json_rows(skills, id='pk', active='is_active', documents='documents'),
         matching_documents=json_rows(DocumentType.objects.filter(eventposition=OuterRef('pk')), id='pk', active='is_active'),
         matching_desired=ArraySubquery(Skill.objects.filter(desirable_positions=OuterRef('pk'), is_active=True).order_by().values('pk')))
@@ -34,7 +37,7 @@ def positions():
 def candidates(position):
     if not hasattr(position, 'matching_required'):
         loaded = positions().get(pk=position.pk)
-        for field in ['matching_required', 'matching_documents', 'matching_desired']:
+        for field in ['matching_required', 'matching_documents', 'matching_desired', 'matching_professions']:
             setattr(position, field, getattr(loaded, field))
     skills, document_ids = [], set()
     for row in position.matching_required:
@@ -43,9 +46,16 @@ def candidates(position):
         skill._prefetched_objects_cache = {'required_documents': documents}
         document_ids.update(doc.pk for doc in documents)
         skills.append(skill)
+    professions = []
+    for row in position.matching_professions:
+        profession = Profession(pk=row['id'], is_active=row['active'])
+        inherited = [DocumentType(pk=doc['id'], is_active=doc['active']) for doc in row['documents']]
+        profession._prefetched_objects_cache = {'required_documents': inherited}
+        document_ids.update(doc.pk for doc in inherited)
+        professions.append(profession)
     documents = [DocumentType(pk=row['id'], is_active=row['active']) for row in position.matching_documents]
     document_ids.update(doc.pk for doc in documents)
-    position._prefetched_objects_cache = {'required_skills': skills, 'required_documents': documents}
+    position._prefetched_objects_cache = {'required_skills': skills, 'required_documents': documents, 'required_professions': professions}
     desired, required = set(position.matching_desired), {skill.pk for skill in skills}
     reference = desired | required
     event = position.event
@@ -62,6 +72,7 @@ def candidates(position):
         safeguarding='safeguarding_confirmed', needs_safeguarding='document_type__requires_safeguarding_review')).values('payload')
     profiles = list(VolunteerProfile.objects.filter(user__is_active=True, user__groups__name='Voluntario').select_related('user').annotate(
         relevant_experience=Coalesce(Subquery(experience), 0),
+        matching_profession_ids=ArraySubquery(VolunteerProfession.objects.filter(profile_id=OuterRef('pk')).order_by().values('profession_id')),
         matching_skills=ArraySubquery(VolunteerSkill.objects.filter(profile_id=OuterRef('pk')).order_by().values('skill_id')),
         matching_docs=ArraySubquery(history),
         matching_slots=json_rows(slots, weekday='weekday', start='start_time', end='end_time'),
@@ -77,6 +88,7 @@ def candidates(position):
             status=row['status'], expires_on=date.fromisoformat(row['expires']) if row['expires'] else None,
             scan_status=row['scan'], original_unavailable_at=datetime.fromisoformat(row['unavailable']) if row['unavailable'] else None) for row in (profile.matching_docs or [])]
         profile._prefetched_objects_cache = {
+            'declared_professions': [VolunteerProfession(profile_id=profile.pk, profession_id=pk) for pk in profile.matching_profession_ids],
             'declared_skills': [VolunteerSkill(profile_id=profile.pk, skill_id=pk) for pk in profile.matching_skills],
             'documents': docs,
             'unavailable_dates': [UnavailableDate(date=start.date())] if profile.matching_unavailable else [],

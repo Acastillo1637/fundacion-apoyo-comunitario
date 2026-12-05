@@ -71,7 +71,7 @@ Cambiar título o descripción genera un aviso interno a los usuarios activos co
 
 La actualización, el historial y los avisos se guardan en la misma transacción. Si falla la operación, se revierten. Reintentar con una revisión antigua devuelve 409 y no duplica avisos. Los participantes consultan la descripción actual en Mis participaciones; el solicitante ve los eventos relacionados publicados desde Mis solicitudes, sin notas internas ni borradores.
 
-Este flujo no cambia horarios, dirección, funciones, cupos ni requisitos, y no elimina participantes. Esos cambios requieren un flujo de modificación logística y reconfirmación todavía pendiente. Los eventos comenzados, finalizados o cancelados no admiten estas correcciones. El endpoint es `PATCH /api/activities/operations/events/<uuid>/`; `PUT` conserva su uso para editar borradores.
+Este flujo informativo no cambia horarios, dirección, funciones, cupos ni requisitos. Para esos cambios existe un [circuito logístico con reconfirmación](EDICION_CONVOCATORIAS.md), separado y transaccional. Los eventos comenzados, finalizados o cancelados no admiten estas correcciones. El endpoint informativo es `PATCH /api/activities/operations/events/<uuid>/`; `PUT` sobre esa misma ruta conserva su uso para editar borradores.
 
 ## Endpoints
 
@@ -92,4 +92,4 @@ Este flujo no cambia horarios, dirección, funciones, cupos ni requisitos, y no 
 
 Pruebas de acceso unificado, TOTP y recuperación, permisos, CSRF, separación de espacios, propiedad, requisitos, vencimiento, revisiones, lista de espera, privacidad, asistencia, renovación y cancelación. Una prueba de PostgreSQL enfrenta dos aceptaciones por el último cupo: una confirma y otra queda en espera.
 
-Los catálogos son pequeños y se cargan completos para edición. La selección de candidatos pagina de 20 en 20 y evalúa cada candidato. Las notificaciones permiten recorrer el historial en páginas de 30 y filtrar sin leer. SMTP, HTTPS y respaldo fueron comprobados en el ensayo publicado; faltan la aceptación integral controlada de navegador y las tareas institucionales indicadas en el [estado de entrega](ENTREGA_PRO12.md). La edición logística y reconfirmación de convocatorias abiertas continúa fuera del circuito informativo descrito arriba.
+Los catálogos son pequeños y se cargan completos para edición. La selección de candidatos pagina de 20 en 20 y evalúa cada candidato. Las notificaciones permiten recorrer el historial en páginas de 30 y filtrar sin leer. SMTP, HTTPS y respaldo fueron comprobados en el ensayo publicado; faltan la aceptación integral controlada de navegador y las tareas institucionales indicadas en el [estado de entrega](ENTREGA_PRO12.md). La edición logística y las profesiones obligatorias están implementadas en una versión posterior, pendiente de publicación y ensayo real.

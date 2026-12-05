@@ -18,7 +18,7 @@ from rest_framework.response import Response
 
 from accounts.models import AuditEvent
 from accounts.views import limited
-from volunteers.models import DocumentType, Skill
+from volunteers.models import DocumentType, Profession, Skill
 from .models import Event, EventChange, ServiceRequest
 from .serializers import EditEventSerializer, EventSerializer, PublishedEventSerializer, RequestSerializer, TransitionSerializer
 from .services import create_event, edit_event, event_data, request_data, require_operator, send_verification, transition_event, transition_request, update_published_event, finalize_expired_events
@@ -189,7 +189,7 @@ def events(request):
         page, rows = pagination(request, queryset)
         return Response({'results': [event_card(item) for item in rows], 'page': page, 'page_size': 20, 'total': queryset.count()})
     queryset = Event.objects.prefetch_related(
-        'positions__required_skills__required_documents', 'positions__required_documents', 'positions__desired_skills', 'transitions',
+        'positions__required_skills__required_documents', 'positions__required_documents', 'positions__desired_skills', 'positions__required_professions__required_documents', 'transitions',
         Prefetch('changes', queryset=EventChange.objects.select_related('actor').all()[:20], to_attr='loaded_changes'))
     queryset = filter_operations(request, queryset, Event)
     page, rows = pagination(request, queryset)
@@ -225,7 +225,19 @@ def event_transition(request, event_id):
 def operator_options(request):
     require_operator(request)
     return Response({'skills': list(Skill.objects.filter(is_active=True).values('id', 'name')),
+                     'professions': list(Profession.objects.filter(is_active=True).values('id', 'name')),
                      'documents': list(DocumentType.objects.filter(is_active=True).values('id', 'name'))})
+
+
+@never_cache
+@api_view(['PUT'])
+def event_logistics(request, event_id):
+    from .serializers import PublishedLogisticsSerializer
+    from .logistics import edit_published_logistics
+    require_operator(request)
+    serializer = PublishedLogisticsSerializer(data=request.data)
+    serializer.is_valid(raise_exception=True)
+    return Response(event_data(edit_published_logistics(request, event_id, dict(serializer.validated_data)), private=True))
 
 
 @api_view(['GET'])
@@ -233,6 +245,6 @@ def operator_options(request):
 @permission_classes([AllowAny])
 def public_events(request):
     queryset = Event.objects.filter(status='open', starts_at__gt=timezone.now()).prefetch_related(
-        'positions__required_skills__required_documents', 'positions__required_documents', 'positions__desired_skills')
+        'positions__required_skills__required_documents', 'positions__required_documents', 'positions__desired_skills', 'positions__required_professions__required_documents')
     page, rows = pagination(request, queryset)
     return Response({'results': [event_data(item) for item in rows], 'page': page, 'page_size': 20, 'total': queryset.count()})

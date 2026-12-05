@@ -5,7 +5,7 @@ from django.conf import settings
 from django.utils import timezone
 from rest_framework import serializers
 
-from volunteers.models import DocumentType, Skill
+from volunteers.models import DocumentType, Profession, Skill
 from volunteers.serializers import StrictSerializer
 from accounts.communes import validate_commune
 
@@ -75,6 +75,8 @@ class RequestSerializer(LocalScheduleSerializer):
 
 
 class PositionSerializer(StrictSerializer):
+    id = serializers.IntegerField(min_value=1, required=False)
+    required_professions = serializers.ListField(child=serializers.IntegerField(min_value=1), max_length=30, default=list)
     name = serializers.CharField(max_length=100)
     capacity = serializers.IntegerField(min_value=1, max_value=500)
     required_skills = serializers.ListField(child=serializers.IntegerField(min_value=1), max_length=30)
@@ -82,6 +84,7 @@ class PositionSerializer(StrictSerializer):
     desired_skills = serializers.ListField(child=serializers.IntegerField(min_value=1), max_length=30, default=list)
 
     def validate(self, attrs):
+        attrs['required_professions'] = active_choices(Profession, attrs['required_professions'], 'required_professions')
         attrs['required_skills'] = active_choices(Skill, attrs['required_skills'], 'required_skills')
         attrs['required_documents'] = active_choices(DocumentType, attrs['required_documents'], 'required_documents')
         attrs['desired_skills'] = active_choices(Skill, attrs['desired_skills'], 'desired_skills')
@@ -121,6 +124,10 @@ class TransitionSerializer(StrictSerializer):
 
 class EditEventSerializer(EventSerializer):
     revision = serializers.IntegerField(min_value=0)
+
+
+class PublishedLogisticsSerializer(EditEventSerializer):
+    reason = serializers.CharField(min_length=8, max_length=1000)
 
 
 class PublishedEventSerializer(StrictSerializer):

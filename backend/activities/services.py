@@ -47,7 +47,7 @@ def request_data(item, detail=False):
 def event_data(item, private=False):
     from django.db.models import prefetch_related_objects
     positions = list(item.positions.all())
-    prefetch_related_objects(positions, 'required_skills__required_documents', 'required_documents', 'desired_skills')
+    prefetch_related_objects(positions, 'required_skills__required_documents', 'required_documents', 'desired_skills', 'required_professions__required_documents')
     data = {
         'id': str(item.pk), 'title': item.title, 'public_description': item.public_description,
         'commune': item.commune, 'status': item.status, **schedule_data(item),
@@ -55,11 +55,12 @@ def event_data(item, private=False):
         'starts_at': item.starts_at, 'ends_at': item.ends_at,
         'positions': [
             {'id': position.pk, 'name': position.name, 'capacity': position.capacity,
+             'required_professions': [{'id': profession.pk, 'name': profession.name} for profession in position.required_professions.all()],
              'required_skills': [{'id': skill.pk, 'name': skill.name} for skill in position.required_skills.all()],
              'required_documents': [{'id': document.pk, 'name': document.name} for document in position.required_documents.all()],
              'desired_skills': [{'id': skill.pk, 'name': skill.name} for skill in position.desired_skills.all()],
              'inherited_documents': list({document.pk: {'id': document.pk, 'name': document.name}
-                                          for skill in position.required_skills.all() for document in skill.required_documents.all()}.values())}
+                                          for requirement in [*position.required_skills.all(), *position.required_professions.all()] for document in requirement.required_documents.all()}.values())}
             for position in positions
         ],
     }
@@ -98,6 +99,7 @@ def replace_positions(event, positions):
     event.positions.all().delete()
     for data in positions:
         position = EventPosition.objects.create(event=event, name=data['name'], capacity=data['capacity'])
+        position.required_professions.set(data.get('required_professions', []))
         position.required_skills.set(data['required_skills'])
         position.required_documents.set(data['required_documents'])
         position.desired_skills.set(data.get('desired_skills', []))
@@ -206,7 +208,7 @@ def transition_event(request, event_id, data):
         if item.starts_at <= timezone.now() or not item.positions.exists():
             raise ValidationError('El evento debe ser futuro y tener funciones con cupos.')
         for position in item.positions.all():
-            if position.required_skills.filter(is_active=False).exists() or position.required_documents.filter(is_active=False).exists() or position.required_skills.filter(required_documents__is_active=False).exists():
+            if position.required_professions.filter(is_active=False).exists() or position.required_professions.filter(required_documents__is_active=False).exists() or position.required_skills.filter(is_active=False).exists() or position.required_documents.filter(is_active=False).exists() or position.required_skills.filter(required_documents__is_active=False).exists():
                 raise ValidationError('Revisa los requisitos desactivados antes de publicar.')
     if target == 'finished' and item.ends_at > timezone.now():
         raise ValidationError('No se puede finalizar una actividad que aún no termina.')

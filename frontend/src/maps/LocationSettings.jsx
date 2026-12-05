@@ -45,7 +45,7 @@ export function EventLocation({ event, onSaved }) {
   useEffect(() => { setData({ ...event.location, address:event.address, commune:event.commune }); }, [event.id, event.revision]);
   async function save(e) {
     e.preventDefault();
-    if (!window.confirm('¿Confirmas el cambio de ubicación? En una convocatoria abierta se notificará a sus participantes.')) return;
+    if (!window.confirm('¿Confirmas el cambio de ubicación? En una convocatoria abierta se liberarán los cupos confirmados y los participantes deberán aceptar nuevamente. Se conservará el historial y se les notificará.')) return;
     setBusy(true); setError('');
     try { onSaved(await api(`activities/operations/events/${event.id}/location/`, { method:'PUT', body:JSON.stringify({ ...data, reason, revision:event.revision }) })); setReason(''); }
     catch (err) { setError(err.message); } finally { setBusy(false); }

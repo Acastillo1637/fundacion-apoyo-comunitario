@@ -2,7 +2,7 @@
 
 Revisión del 4 de diciembre de 2026. Este documento distingue los archivos vigentes, la evidencia histórica y las tareas de operación aún abiertas. No contiene accesos ni secretos.
 
-La [matriz de requisitos y duplicación](REVISION_REQUISITOS_PRO12.md) contrasta el alcance con el código: conserva como parciales la edición logística de convocatorias abiertas y la aceptación integral en navegador, y explica la limitación del filtro por profesión específica. No se declara completitud sin esos matices.
+La [matriz de requisitos y duplicación](REVISION_REQUISITOS_PRO12.md) contrasta el alcance con el código: distingue implementación, pruebas y operación. La [edición logística con reconfirmación y las profesiones obligatorias](EDICION_CONVOCATORIAS.md) ya están incorporadas al código; faltan su ensayo real, capturas, actualización final de manuales PDF y publicación con la migración `activities.0012`. La aceptación integral en navegador sigue pendiente.
 
 ## Documentación que se entrega
 

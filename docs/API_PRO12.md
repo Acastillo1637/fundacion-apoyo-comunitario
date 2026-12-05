@@ -8,6 +8,7 @@ WhatsApp, 25-11-2026: contactos y candidatos autorizados incluyen `delivery`: `o
 
 | Método y ruta | Autorización y propósito |
 |---|---|
+| PUT `activities/operations/events/{uuid}/logistics/` | Coordinación; edición completa antes del inicio, motivo y revisión, preservando IDs de funciones y solicitando reconfirmación. [Contrato y efectos](EDICION_CONVOCATORIAS.md). |
 | GET/PUT `volunteer/location/` | Solo voluntario sobre su propio perfil. Comuna, sector, coordenadas aproximadas y revisión. |
 | POST `volunteer/location/address/` | Solo voluntario sobre su propio perfil; dirección, comuna, sector, consentimiento y revisión. Calcula y guarda referencia con Geoapify o devuelve opciones a confirmar. [Contrato, errores y privacidad](GEOCODIFICACION_DOMICILIOS.md). |
 | GET/PUT `volunteer/contact-preferences/` | Titular voluntario; teléfono, consentimiento WhatsApp, revisión. |

@@ -269,7 +269,8 @@ def contact_action(request, contact_id):
             item.profile = profile
             confirm(item)
             item.revision += 1
-            item.save(update_fields=['status', 'revision', 'updated_at'])
+            item.requires_reconfirmation = False
+            item.save(update_fields=['status', 'revision', 'updated_at', 'requires_reconfirmation'])
             notify(profile, f'{event.title}: coordinación registró tu aceptación por contacto y tu estado es {item.status}.')
         else:
             allowed = {'sent':['contact_started', 'no_response'], 'accepted':['contact_started', 'sent', 'no_response'],

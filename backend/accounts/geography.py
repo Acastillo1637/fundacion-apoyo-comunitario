@@ -139,6 +139,9 @@ def event_location(request, event_id):
         if event.status not in ['draft', 'open'] or event.starts_at <= timezone.now():
             raise ValidationError('Solo se actualiza la ubicación de actividades futuras en borrador o abiertas.')
         fields = ['latitude', 'longitude', 'is_remote', 'address', 'commune']
+        updated = {name: {'latitude': lat, 'longitude': lon}.get(name, values.get(name)) for name in fields}
+        if all(getattr(event, name) == updated[name] for name in fields):
+            raise ValidationError('No hay cambios de ubicación para guardar.')
         before = {'is_remote': event.is_remote, 'commune': event.commune}
         for name in fields:
             setattr(event, name, {'latitude': lat, 'longitude': lon}.get(name, values.get(name)))
@@ -147,9 +150,8 @@ def event_location(request, event_id):
         EventChange.objects.create(event=event, actor=request.user, revision=event.revision, reason=values['reason'],
             fields_changed=fields, before_public=before, after_public={'is_remote': event.is_remote, 'commune': event.commune})
         if event.status == 'open':
-            recipients = event.participations.filter(status__in=['applied', 'invited', 'confirmed', 'waitlisted']).values_list('profile__user_id', flat=True).distinct()
-            Notification.objects.bulk_create([Notification(user_id=pk, target='participations',
-                message=f'Se actualizó la ubicación de {event.title}. Revisa la convocatoria antes de participar.') for pk in recipients])
+            from activities.logistics import reconfirm_participants
+            reconfirm_participants(event, request.user)
         AuditEvent.objects.create(actor=request.user, action='event.location.updated', resource=f'event:{event.pk}')
     from activities.services import event_data
     return Response(event_data(event, private=True))

@@ -17,6 +17,7 @@ La [revisión de requisitos y duplicación](REVISION_REQUISITOS_PRO12.md) reúne
 | Habilidades, profesiones y disponibilidad | [Voluntarios](VOLUNTARIOS.md) |
 | Documentos, revisión y almacenamiento privado | [Documentos](DOCUMENTOS.md) |
 | Solicitudes y convocatorias | [Actividades](ACTIVIDADES.md) |
+| Cambiar condiciones, reconfirmación y profesiones obligatorias | [Edición de convocatorias](EDICION_CONVOCATORIAS.md) |
 | Postulaciones, cupos, espera, respaldos y asistencia | [Participación](PARTICIPACION.md) |
 | Ranking, mapas y seguimiento WhatsApp | [Matching](MATCHING_MAPAS_WHATSAPP.md) |
 | Cálculo de referencia por domicilio con consentimiento | [Geoapify](GEOCODIFICACION_DOMICILIOS.md) |

@@ -5,6 +5,7 @@ from . import contacts
 from accounts.geography import event_location
 
 urlpatterns = [
+    path('operations/events/<uuid:event_id>/logistics/', views.event_logistics),
     path('operations/events/<uuid:event_id>/location/', event_location),
     path('operations/events/<uuid:event_id>/contacts/', contacts.event_contacts),
     path('operations/contacts/<int:contact_id>/action/', contacts.contact_action),

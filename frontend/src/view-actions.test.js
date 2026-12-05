@@ -32,7 +32,7 @@ async function mount(Component,props={},writes=[]){
     if(url==='/api/session/')return Response.json({csrf_token:'test'});
     if(url==='/api/documents/' && !options.body && documentState)return Response.json(documentState);
     if(options.body){writes.push({url,method:options.method,body:JSON.parse(options.body)});return Response.json(event);}
-    if(url.includes('/options/'))return Response.json({skills:[],documents:[]});
+    if(url.includes('/options/'))return Response.json({skills:[],documents:[],professions:[{id:31,name:'Enfermería'}]});
     if(url.includes('/contacts/'))return Response.json({results:[],total:0});
     if(url.includes('/participants/'))return Response.json({results:url.includes('assignment=backup')?[{id:4,profile_id:22,position_id:202,position:'Función 202',name:'Respaldo QA',status:'declined',assignment:'backup',eligible:true,starts_at:event.starts_at}]:[],total:1,stats:{vacancies:[]}});
     if(url.includes('/events/event-qa/'))return Response.json(event);
@@ -56,6 +56,34 @@ test('editar información publicada abre un formulario funcional y conserva los 
 test('cancelar la edición no envía cambios',async()=>{
   const writes=[];await mount(Operations,{},writes);await click('Eventos');await click('Ver detalle');await click('Editar información publicada');await click('Cancelar edición');
   assert.equal(host.querySelector('.published-information-editor'),null);assert.equal(writes.length,0);
+});
+
+test('editar condiciones conserva funciones y envía profesiones obligatorias con motivo y revisión',async()=>{
+  const writes=[];const previous=window.confirm;window.confirm=()=>true;
+  try{
+    await mount(Operations,{},writes);await click('Eventos');await click('Ver detalle');await click('Editar condiciones y solicitar reconfirmación');
+    const form=host.querySelector('form.planning-form');assert.ok(form);
+    assert.match(host.textContent,/se liberan los cupos confirmados/);
+    const profession=[...form.querySelectorAll('label')].find(label=>label.textContent==='Enfermería').querySelector('input');
+    await act(async()=>profession.click());
+    form.elements.reason.value='Nueva necesidad profesional de la actividad';
+    await act(async()=>form.dispatchEvent(new dom.window.Event('submit',{bubbles:true,cancelable:true})));
+    assert.equal(writes.length,1);assert.match(writes[0].url,/events\/event-qa\/logistics\/$/);
+    assert.equal(writes[0].method,'PUT');assert.equal(writes[0].body.revision,0);
+    assert.equal(writes[0].body.positions[0].id,101);
+    assert.deepEqual(writes[0].body.positions[0].required_professions,[31]);
+    assert.ok(writes[0].body.reason.length>=8);
+  }finally{window.confirm=previous;}
+});
+
+test('cancelar la confirmación de cambios logísticos no modifica la convocatoria',async()=>{
+  const writes=[];const previous=window.confirm;window.confirm=()=>false;
+  try{
+    await mount(Operations,{},writes);await click('Eventos');await click('Ver detalle');await click('Editar condiciones y solicitar reconfirmación');
+    const form=host.querySelector('form.planning-form');form.elements.reason.value='Cambio que se cancela';
+    await act(async()=>form.dispatchEvent(new dom.window.Event('submit',{bubbles:true,cancelable:true})));
+    assert.equal(writes.length,0);assert.ok(host.querySelector('form.planning-form'));
+  }finally{window.confirm=previous;}
 });
 test('el editor de borrador conserva la ubicación remota al guardar',async()=>{
   const writes=[];event.status='draft';event.can_edit_information=false;

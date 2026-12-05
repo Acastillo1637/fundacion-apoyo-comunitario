@@ -1,10 +1,10 @@
 # Revisión de requisitos y duplicación
 
-Revisión del 4 de diciembre de 2026 sobre `5818c9b`. Se contrastaron los requerimientos del proyecto con modelos, API, pantallas y pruebas existentes. Una función implementada no implica que todos sus escenarios estén comprobados en producción.
+Auditoría inicial del 4 de diciembre de 2026 sobre `5818c9b`, actualizada con la implementación posterior de edición logística y profesiones obligatorias. Las cifras históricas de duplicación y CI conservan su versión de origen. Se contrastaron los requerimientos del proyecto con modelos, API, pantallas y pruebas existentes. Una función implementada no implica que todos sus escenarios estén comprobados en producción.
 
 ## Resultado
 
-Los flujos principales están integrados: registro y acceso por perfil, solicitudes, actividades, disponibilidad, documentos privados, matching explicado, mapa, invitaciones manuales, cupos, espera, respaldos, asistencia y auditoría. No se puede afirmar que todo el alcance amplio esté cerrado sin límites: la edición logística de convocatorias abiertas y la prueba integral de navegador siguen siendo parciales. También hay decisiones y verificaciones de operación pendientes.
+Los flujos principales están integrados: registro y acceso por perfil, solicitudes, actividades, disponibilidad, documentos privados, matching explicado, mapa, invitaciones manuales, cupos, espera, respaldos, asistencia y auditoría. No se puede afirmar que todo el alcance amplio esté cerrado sin límites: la edición logística y las profesiones obligatorias están implementadas, pero su ensayo real y publicación final siguen pendientes, junto con la prueba integral de navegador. También hay decisiones y verificaciones de operación pendientes.
 
 ## Matriz de cobertura
 
@@ -12,11 +12,11 @@ Los flujos principales están integrados: registro y acceso por perfil, solicitu
 |---|---|---|
 | Identidad y perfiles | Logo oficial, eslogan y espacios de voluntario, solicitante, secretaría y administración; `frontend/src/routing.js`, `backend/accounts/portals.py` | Implementado. Una fundación solicitante usa Solicitante; el equipo interno usa roles administrativos. |
 | Registro y recuperación | Registro con celular/comuna y consentimientos, correo único, validadores, recuperación y seguridad de cuenta; `accounts/views.py`, `account_security.py` y pruebas | Implementado según el cambio aprobado: entrar no exige verificar correo. SMTP real fue comprobado en el ensayo anterior. |
-| Profesiones y habilidades | Catálogos, Otro oficio, sin carrera universitaria y requisitos documentales mínimos; `volunteers/models.py`, `signals.py`, `views.py` | Implementado como declaración y respaldo documental, no como acreditación automática. Ver límite de profesión específica más abajo. |
+| Profesiones y habilidades | Catálogos, Otro oficio, sin carrera universitaria y requisitos documentales mínimos; `volunteers/models.py`, `signals.py`, `views.py` | Implementado como declaración y respaldo documental, no como acreditación automática. El matching exige las profesiones configuradas por función y sus documentos; no interpreta diplomas automáticamente. |
 | Disponibilidad y conflictos | Franjas, excepciones y cruce de confirmados, con nueva comprobación al asignar; `activities/participation.py` | Implementado para actividades dentro de un mismo día; no hay franjas que crucen medianoche. |
 | Solicitudes | Circuito público y de cuenta solicitante, seguimiento propio, evaluación y relación con actividades; `activities/views.py`, `accounts/requesters.py` | Implementado. Enviar una solicitud no garantiza aprobación ni voluntarios. |
-| Crear y gestionar actividades | Borradores, funciones, requisitos, cupos, apertura, cancelación, finalización e historial; `activities/services.py` y `serializers.py` | Implementado con edición limitada después de abrir; falta un circuito general de cambios logísticos con reconfirmación. |
-| Matching obligatorio y ranking | Cuenta habilitada, habilidades y documentos exigidos, vigencia, disponibilidad y conflictos; pesos, experiencia relevante y Haversine; `activities/matching.py`, `participation.py`, `matching_snapshot.py` | Implementado y probado. La coordinación decide; puntuación no equivale a cupo ni probabilidad. |
+| Crear y gestionar actividades | Borradores, funciones, requisitos, cupos, apertura, cancelación, finalización e historial; `activities/services.py` y `serializers.py` | Implementado: edición logística antes del inicio, funciones estables, motivo, revisión, avisos y reconfirmación. Pendiente de ensayo real y publicación de esta incorporación. |
+| Matching obligatorio y ranking | Cuenta habilitada, profesiones obligatorias y sus títulos, habilidades y documentos exigidos, vigencia, disponibilidad y conflictos; pesos, experiencia relevante y Haversine; `activities/matching.py`, `participation.py`, `matching_snapshot.py` | Implementado y probado. La coordinación decide; puntuación no equivale a cupo ni probabilidad. |
 | Mapas y geocodificación | Leaflet/OSM, Geoapify con consentimiento, referencia redondeada, permisos y manejo de fallos; `accounts/geography.py`, `address_geocoding.py`, `frontend/src/maps/` | Implementado. Distancia en línea recta; no se ofrecen rutas ni tiempos, que eran opciones de evaluación y no una integración obligatoria. |
 | WhatsApp y seguimiento | Enlaces oficiales, reapertura, confirmación manual separada, estados, responsable y fechas; `activities/contacts.py`, `Contacts.jsx`, `test_whatsapp_delivery.py` | Implementado. No hay envío automático ni prueba de entrega/lectura; es el alcance manual aprobado. |
 | Cupos y reemplazos | Confirmación, espera, respaldos, baja y nueva invitación, bloqueos y auditoría; `participation.py`, `test_backups.py`, `test_pro12_concurrency.py` | Implementado; activar un respaldo no confirma automáticamente su cupo. |
@@ -29,15 +29,13 @@ Los flujos principales están integrados: registro y acceso por perfil, solicitu
 
 ## Límites que deben presentarse claramente
 
-### Cambios logísticos de una convocatoria abierta
+### Edición logística y profesión por función: incorporación posterior
 
-`edit_event` permite la edición completa solo en borrador. `PublishedEventSerializer` admite título, descripción pública y notas internas; la ubicación tiene una operación propia restringida. No existe un circuito general para reprogramar horarios o cambiar funciones/cupos/requisitos de una convocatoria abierta, comprobar todas las asignaciones y pedir reconfirmación. El bloqueo actual protege la integridad; no debe retirarse sin implementar ese circuito.
+El [nuevo circuito](EDICION_CONVOCATORIAS.md) permite reprogramar o modificar condiciones de convocatorias abiertas antes del inicio, conservando funciones y participantes. Los cupos anteriores se liberan y las personas invitadas o confirmadas deben aceptar nuevamente; las confirmaciones vuelven a comprobar requisitos, disponibilidad y capacidad. La ubicación independiente aplica la misma regla.
 
-### Profesión específica por función
+`EventPosition.required_professions` incorpora profesiones excluyentes y documentos heredados tanto en el matching optimizado PostgreSQL como en la confirmación. La selección es explícita: no se deducen profesiones por nombre de función ni se interpreta un diploma. Los respaldos deben revisarse y corresponder a la carrera declarada.
 
-EventPosition tiene habilidades y documentos obligatorios, pero no una relación de profesiones obligatorias. El catálogo de profesiones exige respaldos y el perfil los muestra, pero el matching no deduce una carrera específica desde el nombre de una función ni interpreta automáticamente un diploma.
-
-Si la función requiere una profesión determinada, hoy debe exigirse un tipo documental específico y revisarse su correspondencia por personal autorizado. Un tipo genérico de título no debe presentarse como prueba automática de cualquier profesión. Un filtro estructurado por carrera sería una ampliación pendiente si ese comportamiento se exige como criterio de aceptación.
+Estos cambios llevan una migración aditiva `activities.0012`. No se atribuyen al servidor mientras no se desplieguen. El ensayo completo, las capturas y la actualización del paquete final/manuales PDF corresponden a la siguiente etapa acordada.
 
 ### Aceptación de navegador y operación
 
