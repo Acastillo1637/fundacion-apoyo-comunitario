@@ -62,7 +62,9 @@ export default function Documents() {
           const document = latest.get(type.id);
           return <li key={type.id}><span>{type.name}{!type.is_active && <small className="inactive-label">Tipo desactivado: consulta al equipo.</small>}</span><span className={`document-status ${document?.status || 'missing'}`}>{document ? statuses[document.status] : 'Falta cargar'}</span></li>;
         })}</ul>}
-        <div className="upload-section"><h3 className="document-heading">Cargar documento o nueva versión</h3>
+      </>}
+    </div>
+    {data && <section className="panel" aria-labelledby="document-upload-title"><h2 id="document-upload-title">Cargar documento o nueva versión</h2><div className="upload-section">
           <p className="help">PDF, JPEG o PNG · Hasta 10 MB · PDF sin cifrado y máximo 50 páginas. Cada nueva versión necesita revisión.</p>
           <p className="help">Espacio utilizado: {(data.used_bytes / 1024 / 1024).toFixed(1)} de {Math.round(data.quota_bytes / 1024 / 1024)} MB. Las versiones anteriores también ocupan espacio.</p>
           {data.upload_available === false && <p className="notice" role="status">{data.upload_unavailable_reason}</p>}
@@ -71,9 +73,8 @@ export default function Documents() {
             <label className="field">Archivo<input type="file" name="file" required accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg"/></label>
             <button className="button primary" disabled={busy || !data.types.some(type => type.is_active)}><Upload size={17}/>{busy ? 'Procesando…' : 'Cargar documento'}</button>
           </fieldset></form>
-        </div>
-      </>}
-    </div>
+        </div></section>}
+
     {data && <div className="panel"><h2>Historial de versiones</h2>
       {data.documents.length === 0 ? <div className="empty-state"><p>Aún no has cargado documentos.</p></div> : <div className="document-list">{data.documents.map(document => <article className="document-card" key={document.id}>
         <div className="panel-heading"><h3>{document.type_name}</h3><span className={`document-status ${document.status}`}>{statuses[document.status]}</span></div>
