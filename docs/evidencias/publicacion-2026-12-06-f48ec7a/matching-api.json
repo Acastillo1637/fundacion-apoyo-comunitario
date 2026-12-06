@@ -1,0 +1,30 @@
+{
+  "commit": "f48ec7ae80df7681189ba416997843a1352ace4d",
+  "checks": [
+    {
+      "event_status": "finished",
+      "eligible_only": "0",
+      "http_status": 409,
+      "no_candidates_returned": true
+    },
+    {
+      "event_status": "finished",
+      "eligible_only": "1",
+      "http_status": 409,
+      "no_candidates_returned": true
+    },
+    {
+      "event_status": "cancelled",
+      "eligible_only": "0",
+      "http_status": 409,
+      "no_candidates_returned": true
+    },
+    {
+      "event_status": "cancelled",
+      "eligible_only": "1",
+      "http_status": 409,
+      "no_candidates_returned": true
+    }
+  ],
+  "logout": true
+}

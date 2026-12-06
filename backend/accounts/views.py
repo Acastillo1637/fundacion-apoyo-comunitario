@@ -32,7 +32,7 @@ def csrf_failure(request, reason=''):
     return default_failure(request, reason=reason)
 
 
-def user_data(user):
+def user_data(user, session_facts=False):
     from .portals import role_names
     return {'id': str(user.pk), 'email': user.email, 'first_name': user.first_name,
             'last_name': user.last_name, 'roles': role_names(user),
@@ -40,8 +40,8 @@ def user_data(user):
             'can_review_documents': user.has_perm('documents.review_volunteerdocument'),
             'can_manage_activities': user.has_perm('activities.manage_operations'),
             'can_manage_users': user.has_perm('accounts.manage_accounts'),
-            'has_volunteer_profile': VolunteerProfile.objects.filter(user=user).exists(),
-            'has_requester_profile': RequesterProfile.objects.filter(user=user).exists(),
+            'has_volunteer_profile': user.session_has_volunteer if session_facts and hasattr(user, 'session_has_volunteer') else VolunteerProfile.objects.filter(user=user).exists(),
+            'has_requester_profile': user.session_has_requester if session_facts and hasattr(user, 'session_has_requester') else RequesterProfile.objects.filter(user=user).exists(),
             'available_portals': portal_access(user),
             'management_revision': user.management_revision,
             'can_manage_catalogs': user.is_staff and any(
@@ -81,7 +81,7 @@ def read_json(request):
 def session_info(request):
     return JsonResponse({'foundation_name': settings.FOUNDATION_NAME, 'retention_notice':settings.DATA_RETENTION_NOTICE,
                          'development':settings.DEBUG, 'csrf_token': get_token(request),
-                         'user': user_data(request.user) if request.user.is_authenticated else None})
+                         'user': user_data(request.user, session_facts=True) if request.user.is_authenticated else None})
 
 
 @require_POST

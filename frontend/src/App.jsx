@@ -1,17 +1,20 @@
 import NotificationModal from './components/NotificationModal';
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { api, clearPrivateData } from './api';
-import Dashboard from './volunteers/Dashboard';
-import PublicRequest, { RequestVerification } from './activities/PublicRequest';
 import Auth from './design/Auth';
 import Landing from './design/Landing';
 import { FoundationLogo, slogan } from './design/Brand';
 import { PrivacyNotice } from './accounts/PrivacyRequests';
 import AccountMenu from './accounts/AccountMenu';
 import { normalizePath, publicPaths, resolveWorkspace, safeReturnTo, sectionURL } from './routing';
+
+const loadDashboard = () => import('./volunteers/Dashboard');
+const Dashboard = lazy(loadDashboard);
+const PublicRequest = lazy(() => import('./activities/PublicRequest'));
+const RequestVerification = lazy(() => import('./activities/PublicRequest').then(module => ({default: module.RequestVerification})));
 
 export function SessionScreen({ offline=false, signingOut=false, retry }) {
   return <main className="session-screen" role={offline?'alert':'status'} aria-live="polite"><FoundationLogo large/><h1>Fundación Apoyo Comunitario</h1><p>{slogan}</p><p>{offline?'No hay conexión con el servidor. Tu sección se conserva en la URL.':signingOut?'Cerrando tu sesión…':'Comprobando tu sesión…'}</p>{offline&&<button className="button primary" onClick={retry}>Reintentar conexión</button>}</main>;
@@ -24,6 +27,9 @@ export default function App() {
   useEffect(()=>{
     let active=true;
     setStatus('loading');
+    // Download private UI code alongside session validation, never private data
+    // or private DOM before the server has authenticated the user.
+    if (!Object.values(publicPaths).includes(normalizePath(location.pathname))) void loadDashboard().catch(() => {});
     api('session/').then(data=>{if(active){setSession(data);setStatus('ready');}}).catch(()=>{if(active)setStatus('offline');});
     return()=>{active=false;};
   },[retry]);
@@ -53,7 +59,8 @@ export default function App() {
       routerNavigate('/iniciar-sesion',{replace:true,state:null});
     }catch(err){setStatus('ready');setError('No se pudo cerrar la sesión en el servidor. Vuelve a intentarlo.');}
   }
-  if(status!=='ready')return <SessionScreen offline={status==='offline'} signingOut={status==='logging-out'} retry={()=>setRetry(value=>value+1)}/>;
+  const publicHome = status==='loading' && normalizePath(location.pathname)==='/';
+  if(status!=='ready' && !publicHome)return <SessionScreen offline={status==='offline'} signingOut={status==='logging-out'} retry={()=>setRetry(value=>value+1)}/>;
   const pathname=normalizePath(location.pathname), user=session?.user;
   const route=resolveWorkspace(user,pathname,location.search);
   const publicView=Object.entries(publicPaths).find(([,path])=>path===pathname)?.[0];
@@ -71,7 +78,7 @@ export default function App() {
         {user?<><button className="text-button" onClick={()=>navigate('/dashboard')}>Mi espacio</button><AccountMenu user={user} role={(user.roles||[]).join(' · ') || 'Cuenta'} onProfile={()=>navigate('/mi-cuenta')} onSecurity={()=>navigate('/seguridad')} onSignOut={signOut}/></>:<><button className="text-button" onClick={()=>navigate('/#como-funciona')}>Nuestra comunidad</button><button className="text-button" onClick={()=>navigate('login')}>Iniciar sesión</button><button className="button primary small" onClick={()=>navigate('register')}>Ser voluntario<ArrowUpRight size={16}/></button></>}
       </nav></header>}
     {error&&<NotificationModal variant="error" message={error} onClose={() => setError('')}/>}
-    <main id="main" className={workspace?'workspace-main':'public-main'}>
+    <main id="main" className={workspace?'workspace-main':'public-main'}><Suspense fallback={<p className="wrap" role="status">Abriendo sección…</p>}>
       {route&&!route.allowed&&<section className="wrap panel"><h1>Acceso no autorizado</h1><p>Tu cuenta no tiene permisos para esta sección o espacio.</p><button className="button primary" onClick={()=>navigate('/dashboard')}>Ir a mi dashboard</button></section>}
       {workspace&&<Dashboard key={user.id} user={user} setUser={onUserChanged} foundation={brand} onPublic={()=>navigate('home')} onSignOut={signOut}
         route={route} onRoute={(tab,portal,eventId)=>navigate(sectionURL(tab,portal,eventId))}
@@ -85,7 +92,7 @@ export default function App() {
       {publicView==='request'&&<PublicRequest navigate={navigate}/>}
       {publicView==='verify-request'&&<RequestVerification ready navigate={navigate}/>}
       {!route&&!publicView&&<section className="wrap panel"><h1>Página no encontrada</h1><p>Revisa la dirección o utiliza el menú para continuar.</p><button className="button primary" onClick={()=>navigate(user?'/dashboard':'home')}>Volver</button></section>}
-    </main>
+    </Suspense></main>
     <footer className={workspace?'workspace-footer':'public-footer'}><span>© {new Date().getFullYear()} {brand}</span><span>{slogan}</span></footer>
   </>;
 }

@@ -1,6 +1,6 @@
 import { afterEach, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { api, readSnapshot, clearPrivateData } from './api.js';
+import { api, readSnapshot, clearPrivateData, warmRead } from './api.js';
 
 const originalFetch = globalThis.fetch;
 afterEach(() => { globalThis.fetch = originalFetch; });
@@ -194,4 +194,30 @@ test('el timeout incluye leer el cuerpo y no reenvía una escritura con resultad
   t.mock.timers.tick(45000);
   await rejected;
   assert.equal(calls,1);
+});
+
+
+test('anticipar una sección conserva solo una lectura y las escrituras descartan su resultado', async () => {
+  clearPrivateData();
+  let finish, calls = 0;
+  globalThis.fetch = async url => {
+    calls++;
+    if (url.endsWith('warm-section/')) return new Promise(resolve => { finish = () => resolve(Response.json({items:[1]})); });
+    return Response.json({saved:true});
+  };
+  const warm = warmRead('warm-section/');
+  await warmRead('another-section/');
+  assert.equal(calls, 1);
+  await api('save-warmed/', {method:'POST'});
+  finish(); await warm;
+  assert.equal(readSnapshot('warm-section/'), null);
+});
+
+test('anticipar una sección reciente no repite la descarga ni reemplaza su revalidación normal', async () => {
+  clearPrivateData(); let calls = 0;
+  globalThis.fetch = async () => { calls++; return Response.json({items:[calls]}); };
+  await warmRead('warm-ready/'); await warmRead('warm-ready/');
+  assert.equal(calls, 1);
+  assert.deepEqual(readSnapshot('warm-ready/'), {items:[1]});
+  await api('warm-ready/'); assert.equal(calls, 2);
 });

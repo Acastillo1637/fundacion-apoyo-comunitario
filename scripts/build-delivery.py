@@ -15,7 +15,7 @@ def main():
     files += [path for path in (ROOT / 'docs').rglob('*')
               if path.is_file() and not path.name.startswith('~$') and path.suffix.lower() in {'.md', '.pdf', '.docx', '.sha256', '.json', '.txt', '.jpg', '.png'}
               and path != OUTPUT.with_suffix('.zip.sha256')]
-    manifest = {'edition': '1.3', 'scope': 'current_documentation_and_dated_evidence', 'files': []}
+    manifest = {'edition': '1.4', 'scope': 'current_documentation_and_dated_evidence', 'files': []}
     with zipfile.ZipFile(OUTPUT, 'w', compression=zipfile.ZIP_DEFLATED) as archive:
         for path in sorted(set(files)):
             if path.is_symlink() or not path.resolve().is_relative_to(ROOT):

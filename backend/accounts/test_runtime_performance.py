@@ -47,6 +47,56 @@ class PermissionQueryTests(TestCase):
             self.assertEqual(backend.get_all_permissions(user, obj=object()), set())
 
 
+class SessionFactsTests(TestCase):
+    def test_current_profiles_and_mfa_are_read_with_user_in_one_query(self):
+        from allauth.mfa.models import Authenticator
+        from .models import RequesterProfile
+        profile = make_profile('session-facts@example.org')
+        backend = OptimizedModelBackend()
+        with self.assertNumQueries(1):
+            current = backend.get_user(profile.user_id)
+        self.assertTrue(current.session_has_volunteer)
+        self.assertFalse(current.session_has_requester)
+        self.assertFalse(current.session_has_mfa)
+        RequesterProfile.objects.create(user=profile.user, privacy_accepted_at=timezone.now(), adult_confirmed_at=timezone.now())
+        Authenticator.objects.create(user=profile.user, type='totp', data={})
+        with self.assertNumQueries(1):
+            updated = backend.get_user(profile.user_id)
+        self.assertTrue(updated.session_has_requester)
+        self.assertTrue(updated.session_has_mfa)
+        profile.user.is_active = False
+        profile.user.save(update_fields=['is_active'])
+        self.assertIsNone(backend.get_user(profile.user_id))
+
+    def test_mfa_enrollment_blocks_password_only_portal_on_next_request(self):
+        from allauth.mfa.models import Authenticator
+        from .security import portal_authenticated
+        user = User.objects.create_user('mfa-current-facts@example.org')
+        request = RequestFactory().get('/')
+        request.session = {'account_authentication_methods_user': str(user.pk),
+                           'account_authentication_methods': [{'method': 'password', 'at': timezone.now().timestamp()}]}
+        request.user = OptimizedModelBackend().get_user(user.pk)
+        with self.assertNumQueries(0):
+            self.assertTrue(portal_authenticated(request))
+        Authenticator.objects.create(user=user, type='totp', data={})
+        request.user = OptimizedModelBackend().get_user(user.pk)
+        with self.assertNumQueries(0):
+            self.assertFalse(portal_authenticated(request))
+
+    def test_session_payload_preserves_legacy_sessions_with_two_fewer_queries(self):
+        from django.test.utils import CaptureQueriesContext
+        user = make_profile('session-round-trips@example.org').user
+        cache.set('rate-bucket-cleanup', True, timeout=900)
+        self.client.force_login(user, backend='django.contrib.auth.backends.ModelBackend')
+        with CaptureQueriesContext(connection) as legacy_queries:
+            legacy = self.client.get('/api/session/').json()['user']
+        self.client.force_login(user, backend='accounts.backends.OptimizedModelBackend')
+        with CaptureQueriesContext(connection) as optimized_queries:
+            optimized = self.client.get('/api/session/').json()['user']
+        self.assertEqual(legacy, optimized)
+        self.assertEqual(len(legacy_queries) - len(optimized_queries), 2)
+
+
 class RateLimitQueryTests(TestCase):
     def test_atomic_counter_preserves_limit_in_one_query(self):
         cache.set('rate-bucket-cleanup', True, timeout=900)

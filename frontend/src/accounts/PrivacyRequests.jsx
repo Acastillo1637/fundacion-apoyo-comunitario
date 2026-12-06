@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { api } from '../api';
-import { Pagination } from '../activities/Participation';
+import Pagination from '../components/Pagination';
 import NotificationModal from '../components/NotificationModal';
 
 const kinds={access:'Acceso a mis datos',rectification:'Rectificación',deletion:'Eliminación',other:'Otra solicitud'};

@@ -1,0 +1,51 @@
+{
+  "date_local": "2026-12-06",
+  "reference_release": "f48ec7ae80df7681189ba416997843a1352ace4d",
+  "files": [
+    {
+      "path": "01-aviso-centrado.jpg",
+      "bytes": 45455,
+      "sha256": "5927ac5a1acaff6ca8b58b5ca983b2b31448f80dc8754a7a3a19fb5f8cedb40f"
+    },
+    {
+      "path": "02-convocatorias-vigentes.jpg",
+      "bytes": 78407,
+      "sha256": "23edecf95091e8db64c491d7704a81e4b8cce6a149a036de1266a8c9017224a6"
+    },
+    {
+      "path": "03-cierre-y-paginacion.jpg",
+      "bytes": 54220,
+      "sha256": "57d1d21ec8a209973b26874d0e11617e750f1bb261c88d37b4026428668fb2a5"
+    },
+    {
+      "path": "04-habilidades-categorias.jpg",
+      "bytes": 73454,
+      "sha256": "e54eb6695ccad0fe703d30793b34cc92c5a1dd20300489dfe28c1c620c897b13"
+    },
+    {
+      "path": "capturas.json",
+      "bytes": 1964,
+      "sha256": "e0552b2a0aa671b0201ca7acba034783d661d9bd22d7a9452004888091c9086e"
+    },
+    {
+      "path": "ci-resultados.json",
+      "bytes": 1543,
+      "sha256": "78792e7e3c536eaa8348dc8fb41375cdbced15046bbd70c7e6f4d5cd20e115ff"
+    },
+    {
+      "path": "matching-api.json",
+      "bytes": 677,
+      "sha256": "46ff41db546064fe7153520fc2e6b5c044310950e47f8ba95934680360965759"
+    },
+    {
+      "path": "revision-documental.json",
+      "bytes": 1188,
+      "sha256": "93795cebd90ed2ba90b9c5b6672dcd2b0bf0072fca5b3391855c0619f3bc5792"
+    },
+    {
+      "path": "seguridad-http.json",
+      "bytes": 1951,
+      "sha256": "bca5499c0af83fee3660d5efa9ff273a22bb41d6e15be0e95a80430d8439085f"
+    }
+  ]
+}

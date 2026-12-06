@@ -197,8 +197,11 @@ def events(request):
         capacity = EventPosition.objects.filter(event_id=OuterRef('pk')).order_by().values('event_id').annotate(total=Sum('capacity')).values('total')
         queryset = filter_operations(request, Event.objects.annotate(total_capacity=Subquery(capacity)), Event)
         queryset = active_events_first(queryset)
-        page, rows = pagination(request, queryset)
-        return Response({'results': [event_card(item) for item in rows], 'page': page, 'page_size': 20, 'total': queryset.count()})
+        from django.db.models import Count, Window
+        page, rows = pagination(request, queryset.annotate(list_total=Window(Count('pk'))))
+        rows = list(rows)
+        total = rows[0].list_total if rows else (queryset.count() if page > 1 else 0)
+        return Response({'results': [event_card(item) for item in rows], 'page': page, 'page_size': 20, 'total': total})
     queryset = Event.objects.prefetch_related(
         'positions__required_skills__required_documents', 'positions__required_documents', 'positions__desired_skills', 'positions__required_professions__required_documents', 'transitions',
         Prefetch('changes', queryset=EventChange.objects.select_related('actor').all()[:20], to_attr='loaded_changes'))

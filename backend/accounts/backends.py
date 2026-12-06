@@ -1,10 +1,26 @@
 from django.contrib.auth.backends import ModelBackend
 from django.contrib.auth.models import Permission
+from django.db.models import Exists, OuterRef
 from django.utils.crypto import constant_time_compare
 
 
 class OptimizedModelBackend(ModelBackend):
     """Keep Django's permission semantics, union direct and group grants in SQL."""
+
+    def get_user(self, user_id):
+        # Current facts, read with the user on EVERY request. Never cache access
+        # or MFA across requests; avoid separate remote EXISTS round trips.
+        from allauth.mfa.models import Authenticator
+        from .models import User, VolunteerProfile, RequesterProfile
+        try:
+            user = User.objects.annotate(
+                session_has_mfa=Exists(Authenticator.objects.filter(user_id=OuterRef('pk'))),
+                session_has_volunteer=Exists(VolunteerProfile.objects.filter(user_id=OuterRef('pk'))),
+                session_has_requester=Exists(RequesterProfile.objects.filter(user_id=OuterRef('pk'))),
+            ).get(pk=user_id)
+        except User.DoesNotExist:
+            return None
+        return user if self.user_can_authenticate(user) else None
 
     def authenticate(self, request, username=None, password=None, **kwargs):
         user = super().authenticate(request, username=username, password=password, **kwargs)

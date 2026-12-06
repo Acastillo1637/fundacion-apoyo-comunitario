@@ -6,7 +6,7 @@ La [entrega vigente](ENTREGA_PRO12.md) reúne los manuales; el [acta de entrega]
 
 ## Guías vigentes
 
-Preparación para evaluación, todavía sin publicar: [concurrencia y carga EVA3](EVA3_CONCURRENCIA_CARGA.md).
+Preparación y comprobaciones de evaluación: [concurrencia y carga EVA3](EVA3_CONCURRENCIA_CARGA.md).
 
 La [revisión de requisitos y duplicación](REVISION_REQUISITOS_PRO12.md) reúne evidencia por módulo, límites funcionales y comprobaciones del acceso público.
 
@@ -32,6 +32,8 @@ La [revisión de requisitos y duplicación](REVISION_REQUISITOS_PRO12.md) reúne
 | Optimizaciones y mediciones | [Rendimiento](RENDIMIENTO.md) |
 | Usuarios y convocatorias ficticias | [Datos de demostración](DATOS_DEMO.md) |
 
+La [actualización publicada del 06-12-2026](ACTUALIZACION_PUBLICADA_2026-12-06.md) identifica el CI aprobado, las comprobaciones HTTP y las capturas vigentes de f48ec7a.
+
 ## Registros históricos y evidencias
 
 - [Ensayo integral y publicación final](ENSAYO_INTEGRAL_FINAL.md): versión b6d8369, migración 0012, circuito completo en navegador aislado y comprobaciones posteriores en producción.
@@ -48,12 +50,12 @@ Las copias exactas que sí requiere la arquitectura se conservan: `__init__.py` 
 
 ## Manual para entregar
 
-[Manual de usuarios por perfil](MANUAL_USUARIOS.md) y [copia PDF para entregar](entrega/Manual_usuarios_PRO12.pdf), versión 1.3: 22 páginas con identidad institucional, índice enlazado, instrucciones breves y capturas ampliadas. Actualiza disponibilidad, carga documental, catálogos y los paneles separados de solicitudes personales y bandeja administrativa de privacidad, según la web publicada el 06-12-2026. Incluye voluntario, solicitante, secretaría y administrador, además de la operación de la fundación y los aspectos por confirmar para la entrega institucional.
+[Manual de usuarios por perfil](MANUAL_USUARIOS.md) y [copia PDF para entregar](entrega/Manual_usuarios_PRO12.pdf), versión 1.4: 23 páginas con identidad institucional, índice enlazado, instrucciones breves y capturas ampliadas. Actualiza los paneles separados, las habilidades por categoría, los avisos centrados, el cierre de convocatorias y la paginación, según la versión publicada f48ec7a del 06-12-2026. Incluye voluntario, solicitante, secretaría y administrador, además de la operación de la fundación y los aspectos por confirmar para la entrega institucional.
 
-[Manual de despliegue y operación en Word](entrega/Manual_despliegue_PRO12.docx) y [copia PDF](entrega/Manual_despliegue_PRO12.pdf), edición 1.2 de 22 páginas, con diseño institucional, índice enlazado, comandos por entorno y comprobaciones de cada etapa. Su fuente vigente es [DESPLIEGUE_PRO12.md](DESPLIEGUE_PRO12.md). Las copias no contienen credenciales; incluyen instalación, actualización, respaldo, recuperación y verificación del manifiesto del artefacto.
+[Manual de despliegue y operación en Word](entrega/Manual_despliegue_PRO12.docx) y [copia PDF](entrega/Manual_despliegue_PRO12.pdf), edición 1.3 de 22 páginas, con diseño institucional, índice enlazado, comandos por entorno y comprobaciones de cada etapa. Su fuente vigente es [DESPLIEGUE_PRO12.md](DESPLIEGUE_PRO12.md). Las copias no contienen credenciales; incluyen instalación, actualización, respaldo, recuperación y verificación del manifiesto del artefacto.
 
 La entrega de aceptación incluye [informe del ensayo](entrega/Informe_ensayo_final_PRO12.pdf), [paquete de evidencias](entrega/Evidencias_entrega_PRO12.zip) y [manifiesto de capturas](evidencias/ensayo-final-2026-12-04/manifest.json).
 
-El ZIP se regeneró con los manual de usuarios 1.3 y el manual técnico 1.2, las guías y las evidencias fechadas; se retiraron las ediciones antiguas de su contenido. MANIFEST.json verifica los archivos incluidos y el .zip.sha256 identifica el paquete. Puede reproducirse con `python scripts/build-delivery.py`. Las versiones anteriores del paquete quedan en Git; las capturas y los resultados históricos no se alteran para aparentar nuevas verificaciones.
+El ZIP se regeneró con el manual de usuarios 1.4 y el manual técnico 1.3, las guías y las evidencias fechadas; se retiraron las ediciones antiguas de su contenido. MANIFEST.json verifica los archivos incluidos y el .zip.sha256 identifica el paquete. Puede reproducirse con `python scripts/build-delivery.py`. Las versiones anteriores del paquete quedan en Git; las capturas y los resultados históricos no se alteran para aparentar nuevas verificaciones.
 
 Consulta el [estado de entrega](ENTREGA_PRO12.md) para distinguir documentación, versión observada en el servidor y tareas de recepción aún abiertas.

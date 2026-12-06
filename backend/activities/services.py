@@ -262,8 +262,16 @@ def transition_event(request, event_id, data):
     return item
 
 
-@transaction.atomic
 def finalize_expired_events():
+    # Most reads have nothing to close. Avoid BEGIN/COMMIT over the remote
+    # connection in that case; the locked query below still rechecks the state.
+    if not Event.objects.filter(status=Event.Status.OPEN, ends_at__lte=timezone.now()).exists():
+        return
+    with transaction.atomic():
+        _finalize_expired_events_locked()
+
+
+def _finalize_expired_events_locked():
     # Independent requests must not wait for events another worker is already
     # processing. SQLite's no-op locks remain only a development fallback.
     from django.db import connection

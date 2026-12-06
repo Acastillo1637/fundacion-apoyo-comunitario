@@ -4,7 +4,7 @@ Fundación Apoyo Comunitario
 
 Conectamos personas, multiplicamos la ayuda
 
-Sistema de Gestión de Voluntariados, PRO-12. Versión documental 1.2, 5 de diciembre de 2026.
+Sistema de Gestión de Voluntariados, PRO-12. Versión documental 1.3, 6 de diciembre de 2026.
 
 Guía del equipo técnico para instalar, actualizar, verificar y recuperar la plataforma.
 
@@ -393,10 +393,11 @@ Preflight revisa configuración, CA, base, migraciones, Storage, SMTP y antiviru
 | Portada, acceso y recarga de rutas | Cargan sin errores ni exposición de archivos .env |
 | Acceso por perfil y recuperación | Permisos correctos; correo recibido y cambio autorizado |
 | Documentos | Análisis requerido; descarga propia, sin acceso ajeno |
-| Matching y mapa | Requisitos y motivos claros; ubicación aproximada autorizada |
+| Matching y mapa | Requisitos y motivos claros; ubicación autorizada; sin candidatos en convocatorias cerradas |
+| Avisos y listados | Avisos centrados; Página X de Y y controles Primera / Última |
 | WhatsApp y cupos | Apertura separada de envío; confirmación de cupo independiente |
 
-El [ensayo integral final](ENSAYO_INTEGRAL_FINAL.md) comprobó la versión publicada **b6d83691ee52**, CI **47468114331**, 404 pruebas backend y 81 frontend. Se verificaron salud HTTPS 200 y migración activities.0012 aplicada, sin pendientes. El circuito de escritura se ensayó en navegador con PostgreSQL aislado; las comprobaciones de producción no alteraron convocatorias. Subir commits no actualiza automáticamente el servidor.
+La versión publicada **f48ec7ae80df** tiene CI **47673420727** aprobado: 436 pruebas backend y 95 frontend. La [actualización comprobada](ACTUALIZACION_PUBLICADA_2026-12-06.md) registra salud HTTPS 200, bloqueo de candidatos con HTTP 409 y capturas actuales. No quedaron migraciones pendientes en su publicación. El [ensayo integral anterior](ENSAYO_INTEGRAL_FINAL.md) conserva su circuito de escritura aislado y fecha. Subir commits no actualiza automáticamente el servidor.
 
 ## Genera un respaldo cifrado externo
 
@@ -442,7 +443,7 @@ La herramienta descifra, verifica hashes y restaura en un clúster PostgreSQL te
 
 ### Evidencia disponible
 
-La copia final **20261205T025910Z-05ffdc0d**, posterior a la publicación, restauró 51 tablas y 3 archivos: ninguna ausencia inesperada y 2 originales históricos declarados no disponibles. La copia cifrada se descargó de Drive y su SHA-256 coincidió. La clave de recuperación se conserva separada y no se subió a Drive. Véase la evidencia del ensayo integral final.
+La copia histórica del 05-12-2026 **20261205T025910Z-05ffdc0d**, anterior a f48ec7a, restauró 51 tablas y 3 archivos: ninguna ausencia inesperada y 2 originales históricos declarados no disponibles. La copia cifrada se descargó de Drive y su SHA-256 coincidió. La clave de recuperación se conserva separada y no se subió a Drive. Véase la evidencia del ensayo integral final.
 
 ### Si necesitas recuperar el servicio
 
@@ -514,7 +515,7 @@ Usa estos documentos y archivos del mismo commit que vayas a instalar. Las crede
 - [Política de conservación](../config/retention-policy.json).
 - [Pruebas y límites de seguridad](VALIDACION_SEGURIDAD_PRO12.md).
 - [Ensayo integral final](ENSAYO_INTEGRAL_FINAL.md).
-- [CI de la versión observada en el ensayo](https://github.com/Acastillo1637/fundacion-apoyo-comunitario/actions/runs/47468114331).
+- [CI de la versión publicada f48ec7a](https://github.com/Acastillo1637/fundacion-apoyo-comunitario/actions/runs/47673420727).
 - [Manual de usuarios](MANUAL_USUARIOS.md).
 
 ### Registro mínimo de cada publicación
@@ -523,7 +524,9 @@ Anota fecha y operador; commit y ejecución de CI; checksum del artefacto; ubica
 
 No rellenes la evidencia con resultados esperados: registra lo observado. No incluyas entorno privado, contraseña de aplicación, claves de Supabase, recovery.key ni enlaces de recuperación.
 
-> Versión documental: Edición 1.2, contrastada con el ensayo del 05-12-2026. Versión funcional publicada: b6d83691ee52. La [recepción formal y decisiones pendientes](ACTA_ENTREGA_PRO12.md) se registran por separado; este manual no acredita firmas ni activa tareas automáticas.
+El cierre de convocatorias vencidas se evalúa al consultar el listado autorizado, según la hora de término; no es una tarea cron ni registra asistencia.
+
+> Versión documental: Edición 1.3, actualizada al 06-12-2026. Versión funcional publicada: f48ec7ae80df. La [recepción formal y decisiones pendientes](ACTA_ENTREGA_PRO12.md) se registra por separado; este manual no acredita firmas ni activa tareas automáticas.
 
 ## Anexo: verifica el manifiesto del ZIP
 

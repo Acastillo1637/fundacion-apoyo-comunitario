@@ -172,10 +172,21 @@ class Eva3ConcurrencyTests(TransactionTestCase):
                 finalize_expired_events()
             counts.append(len(queries))
         self.assertEqual(counts[0], counts[1])
-        self.assertLessEqual(counts[1], 6)
+        # One non-locking probe avoids a transaction on ordinary list reads;
+        # the rare closing path then locks and rechecks the same conditions.
+        self.assertLessEqual(counts[1], 7)
         self.assertEqual(Event.objects.filter(title='EVA3 lote',status='finished',revision=1).count(),21)
         self.assertEqual(EventTransition.objects.filter(event__title='EVA3 lote').count(),21)
         self.assertEqual(AuditEvent.objects.filter(action='event.finished.automatic').count(),21)
+
+    def test_list_without_expired_events_needs_no_transaction_or_locks(self):
+        from .services import finalize_expired_events
+        with CaptureQueriesContext(connection) as queries:
+            finalize_expired_events()
+        self.assertEqual(len(queries), 1)
+        self.assertNotIn('FOR UPDATE', queries[0]['sql'])
+        self.event.refresh_from_db()
+        self.assertEqual(self.event.status, 'open')
 
     def test_parallel_matching_returns_same_ranking_without_mutating(self):
         clients = [self.operator_client(), self.operator_client()]

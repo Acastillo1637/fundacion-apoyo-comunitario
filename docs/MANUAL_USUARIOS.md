@@ -4,7 +4,7 @@ Fundación Apoyo Comunitario
 
 Conectamos personas, multiplicamos la ayuda
 
-Sistema de Gestión de Voluntariados, PRO-12. Versión 1.3, 6 de diciembre de 2026.
+Sistema de Gestión de Voluntariados, PRO-12. Versión 1.4, 6 de diciembre de 2026.
 
 Una guía para participar, solicitar apoyo y coordinar la ayuda de tu comunidad.
 
@@ -33,6 +33,8 @@ El equipo de Fundación Apoyo Comunitario trabaja con Administración general y 
 - **Mi cuenta o Mi perfil:** reúne tus datos personales y de contacto.
 - **Notificaciones:** muestra avisos y cambios que debes revisar.
 
+El capítulo 21 explica el orden de las convocatorias, sus cierres y los botones para cambiar de página.
+
 > Consejo: Si una sección no aparece, comprueba primero el espacio seleccionado. Las opciones dependen de los permisos de tu cuenta.
 
 ## Crea tu cuenta y entra
@@ -48,6 +50,8 @@ Abre la plataforma desde tu computador o celular y usa tu propio correo.
 ### Si olvidaste la contraseña
 
 Pulsa **¿Olvidaste tu contraseña?**, escribe tu correo y revisa recibidos y spam. Abre el enlace completo del mensaje. Si no llega, comprueba la dirección y pide ayuda al administrador; no necesitas crear otra cuenta.
+
+Si aparece **Revisa la información**, pulsa **Aceptar** o Escape, corrige el formulario y vuelve a intentar. El aviso aparece al centro.
 
 > Cuida tu acceso: No compartas contraseñas ni enlaces de recuperación. Selecciona Cerrar sesión al terminar en un equipo compartido.
 
@@ -85,6 +89,8 @@ No necesitas una carrera universitaria para todas las actividades. Declara tus c
 Una profesión o habilidad que exige respaldo solo satisface ese requisito cuando su documento está aprobado y vigente. **Primeros auxilios** pide su certificado específico. **Apoyo escolar** exige certificado de antecedentes y consulta de inhabilidades para trabajar con menores de edad.
 
 > Recuerda: No marques conocimientos que no tienes ni uses documentos ajenos. Puedes colaborar en funciones que se ajusten a tus antecedentes.
+
+![Buscador y categorías de habilidades](evidencias/publicacion-2026-12-06-f48ec7a/04-habilidades-categorias.jpg)
 
 ## Organiza tu disponibilidad
 
@@ -195,7 +201,7 @@ Para cambiar horario, lugar, cupos o requisitos antes del inicio, pulsa **Editar
 
 El matching recomienda personas según requisitos, habilidades, experiencia disponible y proximidad. La selección final corresponde al equipo autorizado.
 
-1. Abre **Matching y convocatoria** y pulsa **Encontrar candidatos** en la actividad correcta.
+1. Abre **Matching y convocatoria** y pulsa **Encontrar candidatos** en una actividad vigente. Las finalizadas o canceladas tienen ese botón deshabilitado.
 2. Revisa función, profesiones, habilidades y documentos. Con el filtro de elegibles ves quienes cumplen todas las condiciones evaluadas.
 3. Lee puntuación y motivos. Selecciona una persona para destacar su punto en el mapa.
 4. Desactiva el filtro si necesitas revisar exclusiones: verás perfiles no elegibles y sus motivos; mostrarlos no permite confirmarlos.
@@ -383,3 +389,22 @@ El manual técnico explica respaldos y recuperación; el informe de ensayo conse
 Para la exposición, usen una convocatoria futura y cuentas ficticias autorizadas. Si no envían un WhatsApp real, deténganse antes de Confirmar envío. Acuerden la continuidad del hosting académico antes de usarlo de forma permanente.
 
 > Documentos de apoyo: Manual de despliegue, informe del ensayo y política de conservación. Esta guía explica el uso; no es una certificación de seguridad ni reemplaza decisiones institucionales.
+
+## Consulta las convocatorias y navega por páginas
+
+**Para:** Secretaría y personal autorizado
+
+1. Abre **Matching y convocatoria**. Las actividades vigentes aparecen primero; las pasadas, finalizadas y canceladas quedan al final del listado.
+2. Usa la búsqueda y los filtros. Revisa el estado antes de elegir una convocatoria.
+3. Al consultar el listado, una convocatoria abierta cuyo horario de término ya pasó se finaliza automáticamente. Esto no registra la asistencia de sus participantes.
+4. **Encontrar candidatos** está deshabilitado en actividades finalizadas o canceladas. Si abres un enlace antiguo, aparece **Convocatoria cerrada**. Consulta su historial en **Solicitudes y eventos**.
+
+### Ve directamente a la página que necesitas
+
+El pie del listado muestra **Página X de Y**. Usa **Primera** y **Última** para ir a los extremos, o **Anterior** y **Siguiente** para avanzar de una en una. Los botones sin destino quedan deshabilitados.
+
+Los otros listados usan los mismos controles. Los filtros determinan la cantidad de páginas; el mapa muestra los candidatos de la página actual.
+
+> Recuerda: Una actividad en curso continúa vigente hasta su hora de término. El cierre no elimina su historial ni confirma asistencia.
+
+![Actividad finalizada y controles de primera y última página](evidencias/publicacion-2026-12-06-f48ec7a/03-cierre-y-paginacion.jpg)

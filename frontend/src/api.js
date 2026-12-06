@@ -20,6 +20,16 @@ function invalidateReads() {
 
 export function clearPrivateData() { invalidateReads(); }
 
+let warming = false;
+export async function warmRead(path) {
+  // One optional read at a time; do not start while a write is pending.
+  // Callers supply only read-only section entry points, never action URLs.
+  if (warming || pendingWrites.size || readSnapshot(path)) return;
+  warming = true;
+  try { await api(path); } catch { /* Navigation will show the normal error. */ }
+  finally { warming = false; }
+}
+
 export function api(path, options = {}) {
   const method = (options.method || 'GET').toUpperCase();
   const shareable = method === 'GET' && Object.keys(options).every(key => key === 'method');

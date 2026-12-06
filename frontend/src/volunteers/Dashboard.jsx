@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Bell, Building2, CircleHelp, Menu, Network, Search, ArrowRight, Award, CalendarDays, Check, Clock3, FileCheck2, HeartHandshake, LayoutDashboard, MapPin, Settings2, UserRound, Users } from 'lucide-react';
 import { api, readSnapshot } from '../api';
 import { sectionURL } from '../routing';
+import { prepareSection } from '../section-loading';
 import Qualifications from './Qualifications';
 import Availability from './Availability';
 import CommuneField from './CommuneField';
@@ -66,9 +67,9 @@ export default function Dashboard({ user, setUser, initialPortal, initialTab, fo
   const updateNotifications = useCallback(data => { setUnread(data.unread); }, []);
   useEffect(() => {
     let active = true;
-    api('activities/notifications/').then(data => { if (active) updateNotifications(data); }).catch(() => {});
+    api('activities/notifications/?page=1&unread_only=0').then(data => { if (active) updateNotifications(data); }).catch(() => {});
     return () => { active = false; };
-  }, [portal, user.id, updateNotifications]);
+  }, [user.id, updateNotifications]);
   function navigate(target, eventId = null) {
     let nextPortal=portal;
     if (['operations', 'participants', 'matching', 'document-review','directory'].includes(target) && portals.includes('operations')) nextPortal='operations';
@@ -85,7 +86,7 @@ export default function Dashboard({ user, setUser, initialPortal, initialTab, fo
     <span className="workspace-status"><ShieldIcon/> Espacio de coordinación <span className="dot"/></span>
     <span className="eyebrow">{portalNames[portal]}</span>
     {portals.length > 1 && <label className="field portal-switch">Cambiar de espacio<select value={portal} onChange={event => { if(onRoute)onRoute('overview',event.target.value);else {setPortal(event.target.value);setTab('');} setMobileNav(false); }}>{portals.map(value => <option key={value} value={value}>{portalNames[value]}</option>)}</select></label>}
-    {navigation.map(({ id, label, icon: Icon }) => <button key={id} className={`nav-item ${tab === id ? 'active' : ''}`} aria-current={tab === id ? 'page' : undefined} onClick={() => navigate(id)}><Icon size={18}/>{label}</button>)}
+    {navigation.map(({ id, label, icon: Icon }) => <button key={id} className={`nav-item ${tab === id ? 'active' : ''}`} aria-current={tab === id ? 'page' : undefined} onPointerEnter={() => prepareSection(id, portal)} onFocus={() => prepareSection(id, portal)} onClick={() => navigate(id)}><Icon size={18}/>{label}</button>)}
     <div className="sidebar-note"><HeartHandshake size={23}/><strong>Personas que se unen.</strong><p>Comunidad, compromiso y tiempo para ayudar.</p></div>
   </aside><header className="workspace-topbar"><button className="icon-btn workspace-menu" aria-label="Abrir menú del espacio" aria-expanded={mobileNav} onClick={() => setMobileNav(!mobileNav)}><Menu size={22}/></button><span className="foundation-chip"><Building2 size={17}/>{foundation}</span><form className="workspace-search" onSubmit={event => { event.preventDefault(); const match = navigation.find(item => item.label.toLocaleLowerCase('es').includes(sectionQuery.toLocaleLowerCase('es'))); if (match) { navigate(match.id); setSectionQuery(''); } }}><Search size={16}/><input aria-label="Buscar sección" list="workspace-sections" placeholder="Ir a una sección…" value={sectionQuery} onChange={event => setSectionQuery(event.target.value)}/><datalist id="workspace-sections">{navigation.map(item => <option key={item.id} value={item.label}/>)}</datalist><button aria-label="Ir a la sección" type="submit"><ArrowRight size={15}/></button></form><div className="workspace-top-actions"><button className="icon-btn notification-button" aria-label={`Notificaciones: ${unread} sin leer`} onClick={() => navigate('notifications')}><Bell size={20}/>{unread > 0 && <span>{unread > 99 ? '99+' : unread}</span>}</button><button className="icon-btn" aria-label="Ayuda" onClick={() => navigate('help')}><CircleHelp size={20}/></button><AccountMenu user={user} role={portalNames[portal]} onProfile={() => navigate(portal === 'volunteer' ? (user.has_volunteer_profile ? 'profile' : 'onboarding') : portal === 'requester' ? 'requester-profile' : 'staff-profile')} onSecurity={()=>navigate('security')} onSignOut={onSignOut}/></div></header><section className="dashboard">
     {!['staff-overview', 'overview'].includes(tab) && <PageHeading eyebrow={portalNames[portal]} title={tab==='security'?'Seguridad de cuenta':navigation.find(item => item.id === tab)?.label || 'Mi espacio'} description={tab === 'matching' ? 'Encuentra personas con las habilidades, documentos y disponibilidad que necesita cada actividad.' : undefined}/>}
@@ -94,7 +95,7 @@ export default function Dashboard({ user, setUser, initialPortal, initialTab, fo
     {portal === 'requester' && !['notifications', 'help','privacy-requests','security'].includes(tab) && <RequesterPortal key={portal} tab={tab} user={user} setUser={setUser} navigate={navigate}/>}
     {tab === 'staff-overview' && <OperationalOverview portal={portal} navigate={navigate} user={user}/>}
     {tab === 'staff-profile' && <StaffProfile user={user} setUser={setUser}/>}
-    {tab === 'notifications' && <Notifications initialData={readSnapshot('activities/notifications/')} onUpdate={updateNotifications} onNavigate={navigate}/>}
+    {tab === 'notifications' && <Notifications initialData={readSnapshot('activities/notifications/?page=1&unread_only=0')} onUpdate={updateNotifications} onNavigate={navigate}/>}
     {tab === 'catalogs' && user.can_manage_catalogs && <Catalogs/>}
     {tab === 'matching-settings' && user.can_manage_users && <MatchingConfiguration/>}
     {tab === 'privacy-requests' && <PrivacyRequests key={portal} admin={portal==='administration'&&user.can_manage_users}/>}
@@ -119,7 +120,7 @@ export default function Dashboard({ user, setUser, initialPortal, initialTab, fo
 }
 
 function Profile({ setUser }) {
-  const [profile, setProfile] = useState(null);
+  const [profile, setProfile] = useState(() => readSnapshot('profile/'));
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);

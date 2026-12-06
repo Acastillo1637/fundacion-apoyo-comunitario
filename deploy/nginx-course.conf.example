@@ -24,7 +24,18 @@ server {
     add_header Referrer-Policy strict-origin-when-cross-origin always;
     add_header X-Frame-Options DENY always;
     location /static/ { alias /srv/fundacion/backend/staticfiles/; }
-    location /assets/ { try_files $uri =404; expires 1y; }
+    location /brand/ { try_files $uri =404; expires 7d; }
+    location /assets/ {
+        try_files $uri =404;
+        expires 1y;
+        # Compress only public, fingerprinted build assets. Never compress
+        # responses containing session tokens or private API/account data.
+        gzip on;
+        gzip_vary on;
+        gzip_min_length 1024;
+        gzip_comp_level 5;
+        gzip_types text/css application/javascript;
+    }
     location = /index.html { expires -1; }
     location ~ /\. { deny all; }
     location ~ ^/(api|accounts|admin)(/|$) {
