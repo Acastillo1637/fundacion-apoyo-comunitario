@@ -1,0 +1,165 @@
+{
+  "application_commit": "dd1ebc22d7a403824f9d772c379a2a3997ab2a93",
+  "ci_run": 47702523564,
+  "date_local": "2026-12-06",
+  "artifact_files_verified": 497,
+  "new_migrations": 0,
+  "health_live": 200,
+  "health_ready": 200,
+  "nginx_test": "passed",
+  "proxy_gzip_adjustment": "gzip_proxied any; gzip_http_version 1.0; static assets only",
+  "after_http": [
+    {
+      "path": "/",
+      "status": 200,
+      "ms": 180
+    },
+    {
+      "path": "/api/health/live/",
+      "status": 200,
+      "ms": 33
+    },
+    {
+      "path": "/api/session/",
+      "status": 200,
+      "ms": 836
+    },
+    {
+      "path": "/api/session/",
+      "status": 200,
+      "ms": 962,
+      "bytes": 2124
+    },
+    {
+      "path": "/api/session/",
+      "status": 200,
+      "ms": 963,
+      "bytes": 2124
+    },
+    {
+      "path": "/api/activities/notifications/",
+      "status": 200,
+      "ms": 809,
+      "bytes": 260
+    },
+    {
+      "path": "/api/activities/notifications/",
+      "status": 200,
+      "ms": 806,
+      "bytes": 260
+    },
+    {
+      "path": "/api/activities/operations/events/?compact=1",
+      "status": 200,
+      "ms": 1283,
+      "bytes": 16360
+    },
+    {
+      "path": "/api/activities/operations/events/?compact=1",
+      "status": 200,
+      "ms": 1275,
+      "bytes": 16360
+    },
+    {
+      "path": "/api/workspace-summary/?portal=administration",
+      "status": 200,
+      "ms": 1438,
+      "bytes": 2919
+    },
+    {
+      "path": "/api/workspace-summary/?portal=administration",
+      "status": 200,
+      "ms": 1434,
+      "bytes": 2919
+    }
+  ],
+  "assets": [
+    {
+      "asset": "/assets/index-CzlW-z9c.js",
+      "transfer_bytes": 101980,
+      "decoded_bytes": 318166,
+      "encoding": "gzip",
+      "cache": "max-age=31536000"
+    },
+    {
+      "asset": "/assets/index-B6zD8hS9.css",
+      "transfer_bytes": 16967,
+      "decoded_bytes": 82602,
+      "encoding": "gzip",
+      "cache": "max-age=31536000"
+    }
+  ],
+  "security_http": {
+    "base": "https://apoyo-comunitario.alumnos.itlopez.com",
+    "commit": "dd1ebc22d7a403824f9d772c379a2a3997ab2a93",
+    "checks": [
+      {
+        "method": "GET",
+        "path": "/",
+        "status": 200,
+        "expected": 200,
+        "passed": true
+      },
+      {
+        "method": "GET",
+        "path": "/api/health/live/",
+        "status": 200,
+        "expected": 200,
+        "passed": true,
+        "cache_control": "max-age=0, no-cache, no-store, must-revalidate, private",
+        "no_store": true
+      },
+      {
+        "method": "GET",
+        "path": "/api/health/ready/",
+        "status": 200,
+        "expected": 200,
+        "passed": true,
+        "cache_control": "max-age=0, no-cache, no-store, must-revalidate, private",
+        "no_store": true
+      },
+      {
+        "method": "GET",
+        "path": "/api/session/",
+        "status": 200,
+        "expected": 200,
+        "passed": true,
+        "cache_control": "private, no-store, no-cache, must-revalidate, max-age=0",
+        "no_store": true
+      },
+      {
+        "method": "GET",
+        "path": "/api/management/users/",
+        "status": 403,
+        "expected": 403,
+        "passed": true,
+        "cache_control": "max-age=0, no-cache, no-store, must-revalidate, private",
+        "no_store": true
+      },
+      {
+        "method": "GET",
+        "path": "/api/documents/",
+        "status": 403,
+        "expected": 403,
+        "passed": true,
+        "cache_control": "max-age=0, no-cache, no-store, must-revalidate, private",
+        "no_store": true
+      },
+      {
+        "method": "POST",
+        "path": "/api/login/",
+        "status": 403,
+        "expected": 403,
+        "passed": true,
+        "cache_control": "private, no-store, no-cache, must-revalidate, max-age=0",
+        "no_store": true
+      },
+      {
+        "path": "/.env",
+        "status": "connection_closed",
+        "passed": true,
+        "note": "Nginx closes without a response; no environment content received."
+      }
+    ]
+  }
+}

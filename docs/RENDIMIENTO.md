@@ -2,6 +2,10 @@
 
 ## Optimización preparada el 06-12-2026
 
+Publicación comprobada posteriormente: `dd1ebc2`, con [CI 47702523564 aprobado](https://github.com/Acastillo1637/fundacion-apoyo-comunitario/actions/runs/47702523564), 497 archivos verificados y sin nuevas migraciones. La sesión autenticada medida desde internet bajó de 1281–1283 ms a 962–963 ms; las convocatorias, de 1754–1902 ms a 1275–1283 ms. Notificaciones se mantuvo alrededor de 0,81 s y el resumen alrededor de 1,44 s: no se presenta una mejora uniforme en todas las consultas.
+
+La compresión necesitó admitir peticiones reenviadas y HTTP/1.0 del proxy institucional, únicamente en `/assets/`. Tras ese ajuste y `nginx -t` correcto, la comprobación externa obtuvo **101980 bytes de JavaScript y 16967 de CSS**, ambos con Content-Encoding: gzip, frente a 490774 y 99065 bytes sin compresión en la versión anterior. Los dos recursos iniciales se redujeron aproximadamente un **80 %** en transferencia. Los resultados de antes y después se conservan en [la evidencia de publicación](evidencias/rendimiento-2026-12-06/publicacion-dd1ebc2.json). Las notas siguientes describen la preparación y sus límites originales.
+
 Se midió la web publicada `f48ec7a` antes de estos cambios: portada 37 ms, sesión autenticada 1281–1283 ms, notificaciones 810 ms, listado compacto de convocatorias 1754–1902 ms y resumen administrativo 1596–1600 ms. Son muestras puntuales desde este equipo, no percentiles de carga ni una garantía para todas las redes. JavaScript (490774 bytes) y CSS (99065 bytes) llegaron sin Content-Encoding pese a solicitar gzip.
 
 Cambios implementados en la copia de trabajo, pendientes de publicación:
