@@ -1,3 +1,4 @@
+import Pagination from '../components/Pagination';
 import { useEffect, useState } from 'react';
 import { ArrowLeft, Check, Mail, Plus, RefreshCw, Search, ShieldCheck } from 'lucide-react';
 import { api, readSnapshot } from '../api';
@@ -66,7 +67,7 @@ export default function UserManagement({ onSelfChanged }) {
       {busy && !data && <p role="status">Cargando usuarios…</p>}
       {data?.results.length === 0 && <div className="empty-state"><p>No hay usuarios con esos filtros.</p></div>}
       <div className="operation-list">{data?.results.map(user => <article className="operation-item" key={user.id}><div><h3>{[user.first_name, user.last_name].filter(Boolean).join(' ') || 'Sin nombre'} {user.is_self && <small>(tú)</small>}</h3><p>{user.email}</p><div className="account-badges"><span className={`document-status ${user.is_active ? 'validated' : 'rejected'}`}>{user.is_active ? 'Activo' : 'Inactivo'}</span>{user.roles.map(role => <span className="tag" key={role}>{role}</span>)}{user.protected && <span className="tag">Privilegios técnicos</span>}</div><small className="help">Correo {user.email_verified ? 'comprobado' : 'sin comprobación de propiedad'} · MFA {user.has_mfa ? 'configurado' : 'sin configurar'}</small></div><button className="button secondary small" disabled={busy} onClick={() => open(user.id)}>Administrar</button></article>)}</div>
-      {data && <div className="form-actions"><button className="button secondary" disabled={busy || page <= 1} onClick={() => setPage(current => current - 1)}>Anterior</button><span className="help">{data.total} usuarios · Página {page}</span><button className="button secondary" disabled={busy || page * data.page_size >= data.total} onClick={() => setPage(current => current + 1)}>Siguiente</button></div>}
+      {data && <Pagination data={data} page={page} setPage={setPage} busy={busy}/>}
     </div>}
   </section>;
 }

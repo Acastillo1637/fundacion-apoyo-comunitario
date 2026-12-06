@@ -64,3 +64,9 @@ El plazo de conservación aún requiere aprobación institucional. No se creó u
 
 
 Actualización 15-11-2026: al desactivar “Mostrar solo candidatos elegibles”, el mapa también representa los perfiles no elegibles de la página que tengan referencia registrada, en ámbar. No se les asigna puntuación ni se habilita su invitación. Sin coordenadas no se inventa un marcador; las actividades remotas siguen sin mostrar ubicaciones personales. El endpoint mantiene el permiso de coordinación en Django.
+
+## Convocatorias cerradas y navegación
+
+Encontrar candidatos queda deshabilitado para eventos finalizados, cancelados o cuyo horario terminó. Un enlace directo puede mostrar el aviso de convocatoria cerrada, pero no consulta perfiles ni dibuja recomendaciones. La API de candidatos rechaza también la petición directa con HTTP 409, incluso al quitar el filtro de elegibilidad. El historial permanece disponible en gestión de eventos.
+
+La paginación compartida muestra Página X de Y y ofrece Primera, Anterior, Siguiente y Última. El total usa el tamaño de página informado por el backend (20 por defecto y 30 para notificaciones). En los extremos o durante operaciones en curso se deshabilitan las acciones correspondientes.

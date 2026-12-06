@@ -1,3 +1,4 @@
+import Pagination from '../components/Pagination';
 import NotificationModal from '../components/NotificationModal';
 import { useEffect, useRef, useState } from 'react';
 import { api, readSnapshot } from '../api';
@@ -34,6 +35,6 @@ export default function Notifications({ onNavigate, initialData = null, onUpdate
     {!item.read_at && <button className="button secondary small" disabled={busy} onClick={() => load({read_id:item.id})}>Marcar leída</button>}
     {item.target && onNavigate && <button className="button secondary small" onClick={() => onNavigate(item.target)}>Ver detalle</button>}
   </div></article>)}
-  {data && (data.total > 30 || page > 1) && <nav className="actions" aria-label="Páginas de notificaciones"><button className="button secondary" disabled={busy || page <= 1} onClick={() => setPage(page-1)}>Anterior</button><span>Página {page} de {Math.max(1,Math.ceil(data.total/30))} · {data.total} notificaciones</span><button className="button secondary" disabled={busy || page*30 >= data.total} onClick={() => setPage(page+1)}>Siguiente</button></nav>}
+  {data && (data.total > 30 || page > 1) && <Pagination data={data} page={page} setPage={setPage} busy={busy} pageSize={30} label="Páginas de notificaciones"/>}
   </section>;
 }

@@ -274,6 +274,8 @@ def candidates(request, event_id, position_id):
     from .matching_snapshot import positions
     rows = positions() if connection.vendor == 'postgresql' else EventPosition.objects.select_related('event')
     position = get_object_or_404(rows, pk=position_id, event_id=event_id)
+    if position.event.status in [Event.Status.FINISHED, Event.Status.CANCELLED] or position.event.ends_at <= timezone.now():
+        raise Conflict('Esta actividad está cerrada. No se pueden buscar candidatos para eventos finalizados o cancelados.')
     from .matching import ranked_candidates
     return ranked_candidates(request, position)
 

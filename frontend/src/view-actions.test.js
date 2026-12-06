@@ -6,7 +6,7 @@ import {JSDOM} from 'jsdom';
 import {createServer} from 'vite';
 import {installDialogSupport} from './test-support/dialogs.js';
 
-let vite, dom, root, host, Operations, Participants, Documents, ConfirmationModal, documentState, clear;
+let vite, dom, root, host, Operations, Participants, Documents, ConfirmationModal, Pagination, documentState, clear;
 const originalFetch=globalThis.fetch, originalFormData=globalThis.FormData;
 const event={id:'event-qa',title:'Actividad de prueba',status:'open',date:'2099-12-04',start_time:'10:00',end_time:'12:00',
   starts_at:'2099-12-04T13:00:00Z',ends_at:'2099-12-04T15:00:00Z',commune:'En línea',address:'Actividad remota',
@@ -20,15 +20,17 @@ before(async()=>{
   vite=await createServer({server:{middlewareMode:true,hmr:{port:24687}},appType:'custom'});
   Operations=(await vite.ssrLoadModule('/src/activities/Operations.jsx')).default;
   Participants=(await vite.ssrLoadModule('/src/activities/Participation.jsx')).default;
+  Pagination=(await vite.ssrLoadModule('/src/components/Pagination.jsx')).default;
   Documents=(await vite.ssrLoadModule('/src/volunteers/Documents.jsx')).default;
   ConfirmationModal=(await vite.ssrLoadModule('/src/components/ConfirmationModal.jsx')).default;
   clear=(await vite.ssrLoadModule('/src/api.js')).clearPrivateData;
   host=document.querySelector('#root');
 });
 after(async()=>{if(root)await act(()=>root.unmount());globalThis.fetch=originalFetch;globalThis.FormData=originalFormData;await vite?.close();dom?.window.close();});
-async function mount(Component,props={},writes=[]){
+async function mount(Component,props={},writes=[],reads=[]){
   if(root)await act(()=>root.unmount());clear();
   globalThis.fetch=async(url,options={})=>{
+    reads.push(url);
     if(url==='/api/session/')return Response.json({csrf_token:'test'});
     if(url==='/api/documents/' && !options.body && documentState)return Response.json(documentState);
     if(options.body){writes.push({url,method:options.method,body:JSON.parse(options.body)});return Response.json(event);}
@@ -41,6 +43,38 @@ async function mount(Component,props={},writes=[]){
   root=createRoot(host);await act(async()=>root.render(React.createElement(Component,props)));
 }
 async function click(text){const button=[...host.querySelectorAll('button')].find(node=>node.textContent.trim()===text);assert.ok(button,`Botón ${text}`);await act(async()=>button.click());}
+
+test('matching bloquea los botones cerrados y no carga candidatos desde un enlace directo',async()=>{
+  try {
+    for(const status of ['finished','cancelled']) {
+      event.status=status;
+      const selected=[],reads=[];
+      await mount(Participants,{mode:'matching',onEventChange:id=>selected.push(id)});
+      const button=[...host.querySelectorAll('button')].find(node=>node.textContent==='Encontrar candidatos');
+      assert.equal(button.disabled,true);await act(()=>button.click());assert.deepEqual(selected,[]);
+      await mount(Participants,{mode:'matching',initialEventId:event.id},[],reads);
+      assert.match(host.textContent,/Convocatoria cerrada/);
+      assert.equal(host.querySelector('.matching-filters'),null);
+      assert.equal(reads.some(url=>url.includes('/candidates/')),false);
+    }
+  } finally { event.status='open'; }
+});
+
+test('paginación muestra el total y permite primera, anterior, siguiente y última sin salir de los límites',async()=>{
+  const selected=[];
+  await mount(Pagination,{data:{total:83,page_size:20},page:3,setPage:p=>selected.push(p)});
+  assert.match(host.textContent,/Página 3 de 5/);
+  for(const label of ['Primera','Anterior','Siguiente','Última']) await click(label);
+  assert.deepEqual(selected,[1,2,4,5]);
+  for(const page of [1,5]) {
+    await mount(Pagination,{data:{total:83},page,setPage:()=>{}});
+    for(const label of page===1?['Primera','Anterior']:['Siguiente','Última'])
+      assert.equal([...host.querySelectorAll('button')].find(node=>node.textContent===label).disabled,true);
+  }
+  await mount(Pagination,{data:{count:41},page:1,setPage:()=>{},busy:true});
+  assert.match(host.textContent,/Página 1 de 3/);
+  assert.ok([...host.querySelectorAll('button')].every(node=>node.disabled));
+});
 test('editar información publicada abre un formulario funcional y conserva los campos logísticos',async()=>{
   const writes=[];await mount(Operations,{},writes);await click('Eventos');await click('Ver detalle');await click('Editar información publicada');
   const form=host.querySelector('.published-information-editor form');assert.ok(form);

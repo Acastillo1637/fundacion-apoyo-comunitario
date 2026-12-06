@@ -92,6 +92,7 @@ def event_card(item):
     """List cards need no private histories or per-position requirements."""
     return {'id': str(item.pk), 'title': item.title, 'public_description': item.public_description,
             'commune': item.commune, 'status': item.status, 'revision': item.revision,
+            'starts_at': item.starts_at, 'ends_at': item.ends_at,
             'capacity': item.total_capacity or 0, **schedule_data(item)}
 
 

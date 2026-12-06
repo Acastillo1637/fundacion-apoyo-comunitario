@@ -72,6 +72,23 @@ class Pro12ApiTests(TestCase):
     def candidates(self, client=None, extra=''):
         return (client or self.staff).get(f'/api/activities/operations/events/{self.event.pk}/positions/{self.position.pk}/candidates/?{extra}')
 
+    def test_closed_events_reject_candidates_even_without_eligibility_filter(self):
+        for state in ['finished', 'cancelled']:
+            self.event.status = state
+            self.event.save(update_fields=['status'])
+            with patch('activities.matching.ranked_candidates') as ranking:
+                for mode in ['', 'eligible_only=0', 'eligible_only=1']:
+                    response = self.candidates(extra=mode)
+                    self.assertEqual(response.status_code, 409)
+                    self.assertNotIn('results', response.json())
+                ranking.assert_not_called()
+
+    def test_elapsed_open_event_also_rejects_direct_candidate_url(self):
+        self.event.ends_at = timezone.now() - timedelta(minutes=1)
+        self.event.starts_at = self.event.ends_at - timedelta(hours=2)
+        self.event.save(update_fields=['starts_at', 'ends_at'])
+        self.assertEqual(self.candidates().status_code, 409)
+
     def contact(self, profile=None):
         response = self.staff.post(f'/api/activities/operations/events/{self.event.pk}/contacts/',
             {'profile_id':(profile or self.owner).pk,'position_id':self.position.pk}, content_type='application/json')
@@ -195,7 +212,7 @@ class Pro12ApiTests(TestCase):
     def test_closed_event_cannot_recommend_eligible_volunteers(self):
         self.event.status = 'cancelled'
         self.event.save()
-        self.assertEqual(self.candidates(extra='eligible_only=1').json()['total'], 0)
+        self.assertEqual(self.candidates(extra='eligible_only=1').status_code, 409)
 
     def test_weights_require_admin_and_valid_total_and_audit(self):
         url = '/api/management/matching-policy/'
