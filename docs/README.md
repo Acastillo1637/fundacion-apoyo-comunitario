@@ -19,6 +19,7 @@ La [revisión de requisitos y duplicación](REVISION_REQUISITOS_PRO12.md) reúne
 | Acceso sin confirmación de correo y sus riesgos | [Registro](REGISTRO_SIN_VERIFICACION.md) |
 | Rutas, menú y seguridad de cuenta | [Navegación y seguridad](NAVEGACION_SEGURIDAD.md) |
 | Habilidades, profesiones y disponibilidad | [Voluntarios](VOLUNTARIOS.md) |
+| Catálogo por categorías y programación de presentación | [Programación comunitaria](PROGRAMACION_COMUNITARIA.md) |
 | Documentos, revisión y almacenamiento privado | [Documentos](DOCUMENTOS.md) |
 | Solicitudes y convocatorias | [Actividades](ACTIVIDADES.md) |
 | Cambiar condiciones, reconfirmación y profesiones obligatorias | [Edición de convocatorias](EDICION_CONVOCATORIAS.md) |

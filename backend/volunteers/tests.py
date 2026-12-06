@@ -204,7 +204,7 @@ class VolunteerTests(TestCase):
         session['account_authentication_methods_user'] = str(self.profile.user_id)
         session['account_authentication_methods'] = [{'method': 'mfa', 'at': timezone.now().timestamp()}]
         session.save()
-        response = self.client.post('/admin/volunteers/skill/add/', {'name': 'Conducción', 'description': 'Apoyo logístico', 'is_active': 'on', '_save': 'Guardar'})
+        response = self.client.post('/admin/volunteers/skill/add/', {'name': 'Conducción', 'category': 'logistics', 'description': 'Apoyo logístico', 'is_active': 'on', '_save': 'Guardar'})
         self.assertEqual(response.status_code, 302)
         skill = Skill.objects.get(name='Conducción')
         self.assertTrue(AuditEvent.objects.filter(actor=self.profile.user, action='catalog.created', resource=f'volunteers.skill:{skill.pk}').exists())

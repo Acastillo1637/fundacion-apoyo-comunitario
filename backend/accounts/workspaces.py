@@ -157,11 +157,13 @@ class CatalogSerializer(StrictSerializer):
     is_active = serializers.BooleanField()
     required_documents = serializers.ListField(child=serializers.IntegerField(min_value=1), default=list, max_length=50)
     kind = serializers.ChoiceField(choices=Profession.Kind.choices, required=False)
+    category = serializers.ChoiceField(choices=Skill.Category.choices, required=False)
 
 
 def catalog_data(item):
     return {'id': item.pk, 'name': item.name, 'description': item.description, 'is_active': item.is_active, 'revision': item.revision,
             **({'kind': item.kind} if isinstance(item, Profession) else {}),
+            **({'category': item.category} if isinstance(item, Skill) else {}),
             'required_documents': [document.pk for document in item.required_documents.all()] if hasattr(item, 'required_documents') else []}
 
 
@@ -186,6 +188,8 @@ def catalogs(request, kind):
     if (request.method == 'POST' and identifier is not None) or (request.method == 'PUT' and identifier is None):
         raise ValidationError('Envía un identificador solo al editar una entrada existente.')
     document_ids = values.pop('required_documents')
+    if kind != 'skills' and 'category' in values:
+        raise ValidationError('Solo las habilidades tienen categoría.')
     if kind != 'professions' and 'kind' in values:
         raise ValidationError('Solo las profesiones tienen tipo de formación.')
     if kind == 'documents' and document_ids:

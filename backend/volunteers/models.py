@@ -28,6 +28,15 @@ class DocumentType(CatalogEntry):
 
 
 class Skill(CatalogEntry):
+    class Category(models.TextChoices):
+        COMMUNITY = 'community', 'Comunidad y acompañamiento'
+        FIELD = 'field', 'Apoyo en terreno'
+        LOGISTICS = 'logistics', 'Organización y logística'
+        ANIMALS = 'animals', 'Cuidado animal'
+        COMMUNICATION = 'communication', 'Comunicación y tecnología'
+        EDUCATION = 'education', 'Educación y primeros auxilios'
+
+    category = models.CharField(max_length=20, choices=Category.choices, default=Category.COMMUNITY, db_default='community')
     required_documents = models.ManyToManyField(DocumentType, blank=True, verbose_name='requisitos documentales')
 
     class Meta(CatalogEntry.Meta):

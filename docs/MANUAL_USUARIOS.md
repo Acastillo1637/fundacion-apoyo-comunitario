@@ -76,6 +76,7 @@ Tu perfil permite al equipo saber cómo contactarte y en qué comuna puedes cola
 No necesitas una carrera universitaria para todas las actividades. Declara tus conocimientos con honestidad y cumple los requisitos de la función.
 
 1. Abre **Habilidades y profesión** y marca tus antecedentes reales.
+   Las habilidades se organizan por categorías: comunidad, terreno, logística, animales, comunicación y educación. Puedes buscar por nombre o descripción y activar **Ver solo mi selección**. Cambiar estos filtros no borra lo seleccionado.
 2. Revisa qué opciones requieren documentos. Si eliges **Otro oficio**, escribe cuál es; también puedes indicar que no tienes carrera universitaria.
 3. Guarda los cambios y continúa en **Mis documentos** para presentar los respaldos solicitados.
 

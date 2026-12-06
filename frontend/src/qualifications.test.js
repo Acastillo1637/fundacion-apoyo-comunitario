@@ -21,6 +21,30 @@ before(async () => {
   PhoneField = (await vite.ssrLoadModule('/src/volunteers/WhatsAppPhoneField.jsx')).default;
 });
 after(async () => { if (root) await act(() => root.unmount()); globalThis.fetch = originalFetch; await vite?.close(); dom?.window.close(); });
+
+test('las categorías conservan certificados y el filtro de selección no borra habilidades ocultas', async () => {
+  if (root) await act(() => root.unmount());
+  let saved;
+  globalThis.fetch = async (url, options = {}) => {
+    if (url === '/api/session/') return Response.json({csrf_token:'test'});
+    if (url === '/api/volunteer/catalogs/') return Response.json({skills:[
+      {id:11,name:'Jardinería',category:'field',is_active:true,required_documents:[]},
+      {id:12,name:'Primeros auxilios',category:'education',is_active:true,required_documents:[{id:4,name:'Certificado de primeros auxilios'}]},
+    ],professions:[]});
+    if (options.method === 'PUT') { saved=JSON.parse(options.body);return Response.json({...saved,revision:1}); }
+    return Response.json({revision:0,skills:[11],professions:[],other_trade:'',without_university_degree:false});
+  };
+  root=createRoot(document.querySelector('#root'));
+  await act(async()=>root.render(React.createElement(Qualifications)));
+  assert.match(document.body.textContent,/Apoyo en terreno/);
+  assert.match(document.body.textContent,/Certificado de primeros auxilios/);
+  const filter=[...document.querySelectorAll('label')].find(label=>label.textContent==='Ver solo mi selección').querySelector('input');
+  await act(()=>filter.click());
+  assert.deepEqual([...document.querySelectorAll('.catalog-option strong')].map(node=>node.textContent),['Jardinería']);
+  await act(async()=>document.querySelector('form').dispatchEvent(new dom.window.Event('submit',{bubbles:true,cancelable:true})));
+  assert.deepEqual(saved.skills,[11]);
+  await act(()=>root.unmount());root=null;
+});
 test('Otro oficio queda al final, exige descripción y conserva Sin carrera universitaria al guardar', async () => {
   let saved;
   globalThis.fetch = async (url, options = {}) => {

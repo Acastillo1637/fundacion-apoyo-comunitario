@@ -44,7 +44,11 @@ class RequirementCatalogAdmin(CatalogAdmin):
 
 
 admin.site.register(DocumentType, CatalogAdmin)
-admin.site.register(Skill, RequirementCatalogAdmin)
+@admin.register(Skill)
+class SkillAdmin(RequirementCatalogAdmin):
+    fields = RequirementCatalogAdmin.fields + ['category']
+    list_display = ['name', 'category', 'is_active']
+    list_filter = ['category', 'is_active']
 
 
 @admin.register(Profession)

@@ -24,6 +24,7 @@ def catalog_rows(model, selected):
     return [
         {'id': item.pk, 'name': item.name, 'description': item.description,
          **({'kind': item.kind} if isinstance(item, Profession) else {}),
+         **({'category': item.category} if isinstance(item, Skill) else {}),
          'is_active': item.is_active,
          'required_documents': [
              {'id': document.pk, 'name': document.name, 'is_active': document.is_active}
