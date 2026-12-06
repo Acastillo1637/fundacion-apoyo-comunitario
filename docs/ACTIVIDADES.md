@@ -72,3 +72,9 @@ Las pruebas cubren recorrido completo, idempotencia de envío/verificación, fal
 Pendientes reales: modificación logística general con reconfirmación, retención/eliminación aprobada y eventual procesamiento asíncrono del correo. El seguimiento del solicitante, las notificaciones y los cupos transaccionales ya están disponibles. Ver [validación actual](VALIDACION_SEGURIDAD_PRO12.md).
 
 Las correcciones informativas de convocatorias abiertas (título, descripción y notas internas) ya cuentan con revisión, motivo, historial y avisos internos. Consulta el flujo vigente en [PARTICIPACION.md](PARTICIPACION.md). Los cambios de horario y dotación siguen restringidos; la ubicación tiene su endpoint autorizado y auditado.
+
+## Cierre por horario y orden del listado
+
+Al consultar el listado autorizado de eventos, las convocatorias abiertas cuyo horario de término ya se cumplió pasan a Finalizado, con una transición y auditoría del sistema. No se cambia la asistencia ni se convierten borradores o cancelaciones en actividades realizadas. La comprobación se realiza al consultar; no implica un proceso programado independiente.
+
+Matching y convocatoria recibe primero las actividades vigentes, ordenadas por inicio próximo. Las finalizadas, canceladas y de horario vencido quedan al final. El orden se aplica en PostgreSQL antes de paginar y también se conserva al buscar o filtrar; no se reordena solamente la página visible.

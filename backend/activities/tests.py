@@ -124,6 +124,21 @@ class ActivityTests(TestCase):
         self.assertEqual((transition.from_status, transition.to_status), ('open', 'finished'))
         self.assertEqual(AuditEvent.objects.filter(action='event.finished.automatic', resource=f'event:{event.pk}', actor=None).count(), 1)
 
+    def test_event_list_closes_expired_and_sorts_before_paginating(self):
+        source = self.make_request()
+        now = timezone.now()
+        old = Event.objects.create(request=source, title='Actividad vencida', starts_at=now-timedelta(days=2), ends_at=now-timedelta(days=1), status='open')
+        upcoming = [Event.objects.create(request=source, title=f'Próxima {i}', starts_at=now+timedelta(days=i+1), ends_at=now+timedelta(days=i+1,hours=2), status='open') for i in range(21)]
+        for compact in ['', '&compact=1']:
+            first = self.client.get('/api/activities/operations/events/?page=1'+compact).json()
+            self.assertEqual([row['id'] for row in first['results']], [str(item.pk) for item in upcoming[:20]])
+            second = self.client.get('/api/activities/operations/events/?page=2'+compact).json()
+            self.assertEqual([row['id'] for row in second['results']], [str(upcoming[-1].pk), str(old.pk)])
+            self.assertEqual(second['results'][-1]['status'], 'finished')
+        old.refresh_from_db()
+        self.assertEqual(old.status, 'finished')
+        self.assertEqual(old.transitions.filter(to_status='finished').count(), 1)
+
     def test_automatic_finish_leaves_future_draft_and_cancelled_unchanged(self):
         from .services import finalize_expired_events
         source = self.make_request()

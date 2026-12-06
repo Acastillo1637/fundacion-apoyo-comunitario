@@ -52,7 +52,7 @@ export function api(path, options = {}) {
 }
 
 const labels = {
-  skills: 'Habilidades', professions: 'Profesiones', slots: 'Franjas',
+  date: 'Fecha', end_date: 'Fecha de término', skills: 'Habilidades', professions: 'Profesiones', slots: 'Franjas',
   weekday: 'Día', start_time: 'Inicio', end_time: 'Término',
   unavailable_dates: 'Fechas', revision: 'Versión', non_field_errors: '',
 };

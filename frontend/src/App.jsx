@@ -1,3 +1,4 @@
+import NotificationModal from './components/NotificationModal';
 import { useEffect, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
@@ -69,7 +70,7 @@ export default function App() {
       <nav aria-label="Navegación principal" className={menu?'top-nav open':'top-nav'}><button className="text-button" onClick={()=>navigate('request')}>Solicitar apoyo</button>
         {user?<><button className="text-button" onClick={()=>navigate('/dashboard')}>Mi espacio</button><AccountMenu user={user} role={(user.roles||[]).join(' · ') || 'Cuenta'} onProfile={()=>navigate('/mi-cuenta')} onSecurity={()=>navigate('/seguridad')} onSignOut={signOut}/></>:<><button className="text-button" onClick={()=>navigate('/#como-funciona')}>Nuestra comunidad</button><button className="text-button" onClick={()=>navigate('login')}>Iniciar sesión</button><button className="button primary small" onClick={()=>navigate('register')}>Ser voluntario<ArrowUpRight size={16}/></button></>}
       </nav></header>}
-    {error&&<p className="error global-error" role="alert">{error}</p>}
+    {error&&<NotificationModal variant="error" message={error} onClose={() => setError('')}/>}
     <main id="main" className={workspace?'workspace-main':'public-main'}>
       {route&&!route.allowed&&<section className="wrap panel"><h1>Acceso no autorizado</h1><p>Tu cuenta no tiene permisos para esta sección o espacio.</p><button className="button primary" onClick={()=>navigate('/dashboard')}>Ir a mi dashboard</button></section>}
       {workspace&&<Dashboard key={user.id} user={user} setUser={onUserChanged} foundation={brand} onPublic={()=>navigate('home')} onSignOut={signOut}

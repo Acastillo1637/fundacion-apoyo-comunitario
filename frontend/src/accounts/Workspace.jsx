@@ -6,7 +6,7 @@ import NotificationModal from '../components/NotificationModal';
 export function WorkspaceSummary({ portal, navigate }) {
   const [data, setData] = useState(() => readSnapshot(`workspace-summary/?portal=${portal}`)), [error, setError] = useState('');
   useEffect(() => { setData(readSnapshot(`workspace-summary/?portal=${portal}`)); setError(''); api(`workspace-summary/?portal=${portal}`).then(setData).catch(err => setError(err.message)); }, [portal]);
-  return <section aria-label="Resumen del espacio">{error && <p className="error" role="alert">{error}</p>}{!data && !error && <p role="status">Cargando resumen…</p>}<div className="dashboard-cards">{data?.metrics.map(item => <article className="panel info-card" key={item.label}><span className="info-label">{item.label}</span><h2>{item.value}</h2><button className="text-button" onClick={() => navigate(item.target)}>Ver detalle →</button></article>)}</div></section>;
+  return <section aria-label="Resumen del espacio">{error && <NotificationModal variant="error" message={error} onClose={() => setError('')}/>}{!data && !error && <p role="status">Cargando resumen…</p>}<div className="dashboard-cards">{data?.metrics.map(item => <article className="panel info-card" key={item.label}><span className="info-label">{item.label}</span><h2>{item.value}</h2><button className="text-button" onClick={() => navigate(item.target)}>Ver detalle →</button></article>)}</div></section>;
 }
 
 export function StaffProfile({ user, setUser }) {
@@ -17,7 +17,7 @@ export function StaffProfile({ user, setUser }) {
     try { const result = await api('account-profile/', { method: 'PATCH', body: JSON.stringify(body) }); setUser(result); setMessage('Datos actualizados.'); }
     catch (err) { setError(err.message); } finally { setBusy(false); }
   }
-  return <section className="panel profile-panel"><h2>Mi cuenta</h2><p>{user.email}</p><p>Roles: {user.roles.join(', ')}</p>{error && <p className="error" role="alert">{error}</p>}{message && <NotificationModal message={message} onClose={() => setMessage('')}/>}<form onSubmit={save}><fieldset className="form-fieldset" disabled={busy}><div className="form-row"><label className="field">Nombre<input name="first_name" defaultValue={user.first_name} maxLength={80} required/></label><label className="field">Apellido<input name="last_name" defaultValue={user.last_name} maxLength={80} required/></label></div><button className="button primary" disabled={busy}>Guardar datos</button></fieldset></form></section>;
+  return <section className="panel profile-panel"><h2>Mi cuenta</h2><p>{user.email}</p><p>Roles: {user.roles.join(', ')}</p>{error && <NotificationModal variant="error" message={error} onClose={() => setError('')}/>}{message && <NotificationModal message={message} onClose={() => setMessage('')}/>}<form onSubmit={save}><fieldset className="form-fieldset" disabled={busy}><div className="form-row"><label className="field">Nombre<input name="first_name" defaultValue={user.first_name} maxLength={80} required/></label><label className="field">Apellido<input name="last_name" defaultValue={user.last_name} maxLength={80} required/></label></div><button className="button primary" disabled={busy}>Guardar datos</button></fieldset></form></section>;
 }
 
 export function Catalogs() {
@@ -42,7 +42,7 @@ export function Catalogs() {
     catch (err) { if (currentKind.current === kind) setError(err.message); } finally { setBusy(false); }
   }
   return <section className="stack catalogs-page"><section className="panel"><div className="panel-heading"><h2>Catálogos de la fundación</h2><button className="button primary" onClick={() => { setSelected(null); setEditing(true); }}>Nueva entrada</button></div><label className="field">Catálogo<select value={kind} onChange={e => setKind(e.target.value)}><option value="skills">Habilidades</option><option value="professions">Profesiones y oficios</option><option value="documents">Tipos de documento</option></select></label></section>
-    {error && <p className="error" role="alert">{error}</p>}
+    {error && <NotificationModal variant="error" message={error} onClose={() => setError('')}/>}
     {editing ? <section className="panel" aria-labelledby="catalog-editor-title">
       <h2 id="catalog-editor-title">{selected ? 'Editar entrada del catálogo' : 'Crear entrada del catálogo'}</h2>
       <p>Configura la información y los requisitos de esta entrada. Guardar aplica los cambios al catálogo seleccionado.</p>

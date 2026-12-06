@@ -25,7 +25,7 @@ export default function PrivacyRequests({ admin = false }) {
     {data?.results.length === 0 && <div className="empty-state"><p>{admin ? 'No hay solicitudes recibidas en esta página.' : 'Todavía no has enviado solicitudes.'}</p></div>}
   </section>;
   return <div className="stack privacy-requests-page">
-    {error && <p className="error" role="alert">{error}</p>}
+    {error && <NotificationModal variant="error" message={error} onClose={() => setError('')}/>}
     {message && <NotificationModal message={message} onClose={() => setMessage('')}/>}
     {admin ? inbox : requestForm}
     {admin ? requestForm : inbox}

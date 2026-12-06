@@ -1,11 +1,12 @@
 import { useEffect, useId, useRef } from 'react';
-import { CheckCircle2 } from 'lucide-react';
+import { CheckCircle2, CircleAlert, Info } from 'lucide-react';
 import './NotificationModal.css';
 
-export default function NotificationModal({ message, onClose }) {
+export default function NotificationModal({ message, onClose, variant = 'success', title }) {
   const dialog = useRef(null);
   const titleId = useId();
   const messageId = useId();
+  const Icon = variant === 'error' ? CircleAlert : variant === 'info' ? Info : CheckCircle2;
 
   useEffect(() => {
     const element = dialog.current;
@@ -20,7 +21,7 @@ export default function NotificationModal({ message, onClose }) {
   return (
     <dialog
       ref={dialog}
-      className="notification-modal"
+      className={`notification-modal notification-modal--${variant}`}
       aria-labelledby={titleId}
       aria-describedby={messageId}
       onCancel={event => {
@@ -28,15 +29,15 @@ export default function NotificationModal({ message, onClose }) {
         onClose();
       }}
     >
-      <CheckCircle2
+      <Icon
         className="notification-modal-icon"
         size={60}
         aria-hidden="true"
       />
 
-      <h2 id={titleId}>¡Operación exitosa!</h2>
+      <h2 id={titleId}>{title || (variant === 'error' ? 'Revisa la información' : variant === 'info' ? 'Información' : '¡Operación exitosa!')}</h2>
 
-      <p id={messageId}>{message}</p>
+      <p id={messageId} role={variant === 'error' ? 'alert' : undefined}>{message}</p>
 
       <button
         type="button"

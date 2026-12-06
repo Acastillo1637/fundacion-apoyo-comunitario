@@ -66,7 +66,7 @@ export default function Availability({ compact = false, initialSchedule }) {
     <p className="section-description">Indica los días y horarios en los que puedes participar. Guardar una franja no confirma tu asistencia a ninguna actividad.</p>
     <div className="notice"><Clock3 size={19}/><p>Horarios de Santiago de Chile ({schedule?.timezone || 'America/Santiago'}). Cada franja debe comenzar y terminar dentro del mismo día. Tú evalúas si puedes llegar a la actividad.</p></div>
     {busy && !schedule && <p role="status">Cargando tu disponibilidad…</p>}
-    {error && <p role="alert" className="error">{error}</p>}
+    {error && <NotificationModal variant="error" message={error} onClose={() => setError('')}/>}
     {message && (<NotificationModal message={message} onClose={() => setMessage('')}/>)}
     {schedule && <form onSubmit={save} onChange={() => { dirty.current = true; }} onClick={event => { if (event.target.closest('button')) dirty.current = true; }}><fieldset className="form-fieldset" disabled={busy}>
       <div className="schedule-heading"><h3><CalendarDays size={18}/> Semana habitual</h3><span className="help">{schedule.slots.length}/42 franjas</span></div>

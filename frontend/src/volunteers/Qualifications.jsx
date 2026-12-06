@@ -75,7 +75,7 @@ export default function Qualifications() {
     <p className="section-description">Selecciona tus habilidades y profesiones u oficios. Podrás modificarlos cuando lo necesites.</p>
     <div className="notice"><BookOpen size={19}/><p>La información es declarada por ti. Seleccionar una profesión o habilidad no la acredita: el equipo deberá revisar los documentos requeridos.</p></div>
     {busy && !selection && <p role="status">Cargando tu información…</p>}
-    {error && <p role="alert" className="error">{error}</p>}
+    {error && <NotificationModal variant="error" message={error} onClose={() => setError('')}/>}
     {message && (<NotificationModal message={message} onClose={() => setMessage('')}/>)}
     {selection && catalogs && <form onSubmit={save}>
       <fieldset disabled={busy} className="form-fieldset">

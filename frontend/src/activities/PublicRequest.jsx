@@ -1,5 +1,6 @@
+import NotificationModal from '../components/NotificationModal';
 import { useEffect, useState } from 'react';
-import { Building2, CalendarDays, MapPin, ShieldCheck, Users, ArrowLeft, Check, HeartHandshake, Send } from 'lucide-react';
+import { Building2, CalendarDays, MapPin, ShieldCheck, Users, ArrowLeft, HeartHandshake, Send } from 'lucide-react';
 import { api } from '../api';
 import CommuneField from '../volunteers/CommuneField';
 
@@ -33,8 +34,8 @@ export default function PublicRequest({ navigate, requester }) {
     <div className="request-header"><span className="eyebrow">JUNTOS PODEMOS HACER MÁS</span><h1>Solicita apoyo de voluntariado</h1><p>Cuéntanos tu necesidad. El equipo revisará los antecedentes y evaluará cómo ayudar; enviar el formulario no garantiza la aprobación.</p></div>
     <div className="request-stepper">{['Entidad y contacto', 'Actividad y horarios', 'Ubicación', 'Dotación y envío'].map((label, index) => <span key={label}><b>{index + 1}</b>{label}</span>)}</div>
     <div className="request-layout"><div className="panel public-request-panel">
-      {error && <p role="alert" className="error">{error}</p>}
-      {message ? <div role="status" className="success"><Check size={26}/><h2>Recibimos tu solicitud</h2><p>{message}</p>{!requester && options?.console_email && <p><strong>Entorno de desarrollo:</strong> el mensaje aparece en la terminal de Django, no llega a Gmail. Copia el enlace completo, incluido lo que viene después de <code>#confirm-request=</code>.</p>}<button className="button secondary" onClick={() => navigate('home')}>{requester ? 'Ver mis solicitudes' : 'Volver al inicio'}</button></div> : !options ? <p role="status">Cargando formulario…</p> : <form onSubmit={submit}><fieldset className="form-fieldset" disabled={busy}>
+      {error && <NotificationModal variant="error" message={error} onClose={() => setError('')}/>}
+      {message ? <NotificationModal title="Recibimos tu solicitud" message={message + (!requester && options?.console_email ? ' En desarrollo, el enlace completo de confirmación aparece en la terminal de Django; no se envía por Gmail.' : '')} onClose={() => navigate('home')}/> : !options ? <p role="status">Cargando formulario…</p> : <form onSubmit={submit}><fieldset className="form-fieldset" disabled={busy}>
         <section className="request-form-section">{requester ? <div className="notice">Solicitas como <strong>{requester.organization || `${requester.first_name} ${requester.last_name}`}</strong>. Usaremos los datos de tu perfil y tu correo verificado.</div> : <>
         <h2><Building2 size={22}/> Tipo de entidad solicitante</h2><div className="entity-options">{[['institution', 'Institución / ONG', Building2], ['company', 'Empresa', Users], ['person', 'Persona natural', HeartHandshake]].map(([value, label, Icon]) => <button type="button" key={value} className={`entity-option ${type === value ? 'active' : ''}`} aria-pressed={type === value} onClick={() => setType(value)}><Icon size={22}/><strong>{label}</strong><small>Contacto para coordinación</small></button>)}</div>
         <div className="form-row"><label className="field">Tipo de solicitante<select name="requester_type" value={type} onChange={event => setType(event.target.value)}><option value="person">Persona natural</option><option value="company">Empresa</option><option value="institution">Institución</option></select></label><label className="field">Nombre de contacto<input name="contact_name" autoComplete="name" maxLength={120} required/></label></div>
@@ -74,5 +75,5 @@ export function RequestVerification({ ready, navigate }) {
     } catch (err) { setError(err.message); }
     finally { setBusy(false); }
   }
-  return <section className="wrap request-page"><div className="panel verification-panel"><h1>Confirma tu solicitud</h1><p>Confirma tu correo para que la fundación pueda evaluar la necesidad. Este paso no aprueba la actividad.</p>{error && <p className="error" role="alert">{error}</p>}{message ? <p className="success" role="status">{message}</p> : <button className="button primary" disabled={!ready || busy || !token} onClick={confirm}>{busy ? 'Confirmando…' : 'Confirmar mi correo'}</button>}<p><button className="text-button" onClick={() => navigate('home')}>Volver al inicio</button></p></div></section>;
+  return <section className="wrap request-page"><div className="panel verification-panel"><h1>Confirma tu solicitud</h1><p>Confirma tu correo para que la fundación pueda evaluar la necesidad. Este paso no aprueba la actividad.</p>{error && <NotificationModal variant="error" message={error} onClose={() => setError('')}/>}{message ? <NotificationModal title="Solicitud confirmada" message={message} onClose={() => navigate('home')}/> : <button className="button primary" disabled={!ready || busy || !token} onClick={confirm}>{busy ? 'Confirmando…' : 'Confirmar mi correo'}</button>}<p><button className="text-button" onClick={() => navigate('home')}>Volver al inicio</button></p></div></section>;
 }

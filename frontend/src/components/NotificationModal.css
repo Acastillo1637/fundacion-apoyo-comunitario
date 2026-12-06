@@ -18,6 +18,7 @@
   background: #14233988;
 }
 
+
 .notification-modal .notification-modal-icon {
   color: #229954;
   display: block;
@@ -57,3 +58,6 @@ dialog.notification-modal h2 {
   min-width: 120px;
   margin: 0;
 }
+
+.notification-modal--error .notification-modal-icon { color: #b52b35; }
+.notification-modal--info .notification-modal-icon { color: #075cbd; }

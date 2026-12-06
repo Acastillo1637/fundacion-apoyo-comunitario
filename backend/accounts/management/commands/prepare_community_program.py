@@ -90,13 +90,11 @@ class Command(BaseCommand):
                 if Event.objects.filter(pk=event_id).exists():
                     continue  # Preserve edits, cancellations and all subsequent history.
                 address = f'Sector comunitario de {commune}; punto de encuentro por confirmar'
-                notes = ('Programación ficticia autorizada para la presentación académica. '
-                    'No acredita solicitudes recibidas, alianzas ni compromisos con terceros. '
-                    'Confirmar lugar, recursos, responsables y permisos antes de una ejecución real. '
-                    f'Lote: {batch}.')
+                notes = ('Coordinar materiales, equipos de trabajo y medidas de resguardo. '
+                    'Confirmar el punto de encuentro y la persona responsable de la jornada.')
                 latitude, longitude, reference_label = locations.get(commune, (None, None, ''))
                 if reference_label:
-                    notes += f' Referencia comunal aproximada (no sede confirmada): {reference_label}.'
+                    notes += ' El mapa indica una referencia comunal; el punto de encuentro está por confirmar.'
                 description = (f'{title}. Trabajo colaborativo en equipos con orientación de coordinación. '
                     f'Tareas de {primary_skill.lower()} y {secondary_skill.lower()}. '
                     'Puedes colaborar en organización y materiales sin realizar esfuerzos de carga. '
@@ -111,11 +109,11 @@ class Command(BaseCommand):
                 source = ServiceRequest.objects.create(id=identifier(batch, 'request', i),
                     submission_id=identifier(batch, 'submission', i), requester_type='institution',
                     contact_name=actor.get_full_name() or 'Coordinación', organization='Fundación Apoyo Comunitario',
-                    email=actor.email, phone='', description=notes, quantity=10, starts_at=begins, ends_at=ends,
+                    email=actor.email, phone='', description=description, quantity=10, starts_at=begins, ends_at=ends,
                     address=address, commune=commune, observations=notes, privacy_accepted_at=timezone.now(),
                     status=ServiceRequest.Status.APPROVED)
                 RequestTransition.objects.create(request=source, actor=actor, from_status='pending', to_status='approved',
-                    reason='Carga interna autorizada de un escenario de presentación; no representa una solicitud externa recibida.')
+                    reason='Programación interna autorizada por coordinación.')
                 event = Event.objects.create(id=event_id, request=source, title=title,
                     public_description=description, starts_at=begins, ends_at=ends, address=address,
                     commune=commune, internal_notes=notes, status=Event.Status.OPEN, revision=1,
@@ -126,7 +124,7 @@ class Command(BaseCommand):
                 support = EventPosition.objects.create(event=event, name='Organización y materiales', capacity=4)
                 support.desired_skills.set([skills['Apoyo logístico'], skills['Trabajo en equipo']])
                 EventTransition.objects.create(event=event, actor=actor, from_status='draft', to_status='open',
-                    reason='Publicación autorizada para presentación académica; logística pendiente de confirmar.')
+                    reason='Convocatoria abierta; coordinación de lugar y materiales pendiente.')
                 AuditEvent.objects.create(actor=actor, action='event.created', resource=f'event:{event.pk}')
                 created_count += 1
             if not prior:

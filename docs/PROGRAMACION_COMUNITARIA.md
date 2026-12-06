@@ -12,7 +12,7 @@ El catálogo de referencia contiene 37 habilidades. Añadir una habilidad no acr
 
 La carga autorizada prepara 24 convocatorias en 12 meses, con dos funciones y diez cupos por actividad. Para la entrega de diciembre de 2026 el período comienza el 06-12-2026 y termina en noviembre de 2027. No crea usuarios, participantes, asistencia, invitaciones, notificaciones ni mensajes.
 
-Los títulos públicos son naturales y no llevan el prefijo DEMO. Los registros internos identifican su carácter ficticio para la presentación académica: no se atribuyen solicitudes recibidas, alianzas ni compromisos a organizaciones reales. Los lugares, permisos y recursos deben confirmarse antes de una ejecución real. No se inventan certificados ni respuestas de voluntarios.
+Los títulos, descripciones, necesidades y observaciones de la web usan contenido de la actividad, sin etiquetas DEMO o ficticio. El origen de la carga se conserva en el registro técnico de auditoría, sin trasladarlo a los formularios de operación. No se atribuyen alianzas o compromisos a terceros. Los lugares, permisos y recursos deben confirmarse antes de ejecutar las jornadas. No se inventan certificados ni respuestas de voluntarios.
 
 Las labores de limpieza excluyen residuos peligrosos, demolición y maquinaria; el cuidado animal excluye intervenciones veterinarias. No se programan prestaciones clínicas, trabajos eléctricos, trabajos en altura ni atención directa a menores sin los controles correspondientes.
 

@@ -57,7 +57,12 @@ class CommunityProgramTests(TestCase):
         for skill_name, requirements in SKILL_DOCUMENTS.items():
             skill = Skill.objects.get(name__iexact=skill_name)
             self.assertEqual(set(skill.required_documents.values_list('name', flat=True)), {name for name, _ in requirements})
-        self.assertTrue(Event.objects.filter(internal_notes__contains='ficticia').count() == 24)
+        for item in Event.objects.select_related('request'):
+            self.assertEqual(item.request.description, item.public_description)
+            for field in [item.internal_notes, item.public_description, item.request.description, item.request.observations]:
+                for marker in ['fictici', 'presentación académica']:
+                    self.assertNotIn(marker, field.casefold())
+                self.assertNotRegex(field.casefold(), r'\bdemo\b')
         self.assertFalse(Event.objects.filter(title__icontains='demo').exists())
         for item in Event.objects.all():
             self.assertGreaterEqual(timezone.localtime(item.starts_at).date(), self.start)

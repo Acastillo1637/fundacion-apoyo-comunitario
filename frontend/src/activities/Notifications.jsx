@@ -1,3 +1,4 @@
+import NotificationModal from '../components/NotificationModal';
 import { useEffect, useRef, useState } from 'react';
 import { api, readSnapshot } from '../api';
 
@@ -27,7 +28,7 @@ export default function Notifications({ onNavigate, initialData = null, onUpdate
   return <section className="panel" aria-busy={busy}><div className="panel-heading"><h2>Notificaciones {data ? `(${data.unread} sin leer)` : ''}</h2><div className="actions">
     <button className="button secondary" disabled={busy} onClick={() => load()}>Actualizar</button><button className="button secondary" disabled={busy || !data?.unread} onClick={() => load({read_all:true})}>Marcar todas leídas</button>
   </div></div><label className="checkbox"><input type="checkbox" checked={unreadOnly} disabled={busy} onChange={e => { setUnreadOnly(e.target.checked); setPage(1); }}/>Mostrar solo sin leer</label>
-  {error && <p className="error" role="alert">{error}</p>}{busy && <p role="status" className="help">Actualizando notificaciones…</p>}
+  {error && <NotificationModal variant="error" message={error} onClose={() => setError('')}/>}{busy && <p role="status" className="help">Actualizando notificaciones…</p>}
   {data?.results.length === 0 && <p>{unreadOnly ? 'No tienes notificaciones sin leer.' : 'No tienes notificaciones.'}</p>}
   {data?.results.map(item => <article className="panel" key={item.id}><strong>{!item.read_at ? 'Nueva · ' : ''}{item.message}</strong><p className="help">{new Date(item.created_at).toLocaleString('es-CL',{timeZone:'America/Santiago'})}</p><div className="actions">
     {!item.read_at && <button className="button secondary small" disabled={busy} onClick={() => load({read_id:item.id})}>Marcar leída</button>}

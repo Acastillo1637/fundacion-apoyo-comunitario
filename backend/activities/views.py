@@ -57,6 +57,16 @@ def filter_operations(request, queryset, model):
     return queryset
 
 
+def active_events_first(queryset):
+    """Order the whole result before pagination, keeping closed events at the end."""
+    from django.db.models import Case, DateTimeField, IntegerField, Value, When
+    closed = Q(ends_at__lte=timezone.now()) | Q(status__in=[Event.Status.FINISHED, Event.Status.CANCELLED])
+    return queryset.annotate(
+        list_closed=Case(When(closed, then=Value(1)), default=Value(0), output_field=IntegerField()),
+        list_upcoming=Case(When(~closed, then='starts_at'), output_field=DateTimeField()),
+    ).order_by('list_closed', 'list_upcoming', '-starts_at', 'pk')
+
+
 @api_view(['GET'])
 @authentication_classes([])
 @permission_classes([AllowAny])
@@ -186,12 +196,14 @@ def events(request):
         from .services import event_card
         capacity = EventPosition.objects.filter(event_id=OuterRef('pk')).order_by().values('event_id').annotate(total=Sum('capacity')).values('total')
         queryset = filter_operations(request, Event.objects.annotate(total_capacity=Subquery(capacity)), Event)
+        queryset = active_events_first(queryset)
         page, rows = pagination(request, queryset)
         return Response({'results': [event_card(item) for item in rows], 'page': page, 'page_size': 20, 'total': queryset.count()})
     queryset = Event.objects.prefetch_related(
         'positions__required_skills__required_documents', 'positions__required_documents', 'positions__desired_skills', 'positions__required_professions__required_documents', 'transitions',
         Prefetch('changes', queryset=EventChange.objects.select_related('actor').all()[:20], to_attr='loaded_changes'))
     queryset = filter_operations(request, queryset, Event)
+    queryset = active_events_first(queryset)
     page, rows = pagination(request, queryset)
     return Response({'results': [event_data(item, private=True) for item in rows], 'page': page, 'page_size': 20, 'total': queryset.count()})
 

@@ -1,3 +1,4 @@
+import { installDialogSupport } from './test-support/dialogs.js';
 import { before, after, test } from 'node:test';
 import assert from 'node:assert/strict';
 import React, { act } from 'react';
@@ -10,6 +11,7 @@ import { operationPath, eventStates, emptyFilters } from './activities/list-filt
 let vite, dom, host, root, Notifications, ListFilters, clear, originalFetch, contactExpired;
 before(async () => {
   dom = new JSDOM('<div id="root"></div>', {url:'http://localhost/notificaciones'});
+  installDialogSupport(dom.window);
   globalThis.window = dom.window; globalThis.document = dom.window.document;
   globalThis.IS_REACT_ACT_ENVIRONMENT = true;
   originalFetch = globalThis.fetch;

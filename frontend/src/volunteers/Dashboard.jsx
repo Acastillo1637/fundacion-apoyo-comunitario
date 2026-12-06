@@ -141,7 +141,7 @@ function Profile({ setUser }) {
 
   return <section className="panel profile-panel">
     <h2>Tu información</h2><p>Mantén tus datos actualizados para facilitar la coordinación.</p>
-    {error && <p className="error" role="alert">{error}</p>}
+    {error && <NotificationModal variant="error" message={error} onClose={() => setError('')}/>}
     {message && (<NotificationModal message={message} onClose={() => setMessage('')}/>)}
     {!profile && !error && <p role="status">Cargando tu perfil…</p>}
     {profile && <form onSubmit={save}><fieldset disabled={busy} className="form-fieldset">

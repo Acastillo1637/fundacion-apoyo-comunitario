@@ -1,3 +1,4 @@
+import { installDialogSupport } from './test-support/dialogs.js';
 import { before, after, test } from 'node:test';
 import assert from 'node:assert/strict';
 import React, { act } from 'react';
@@ -8,6 +9,7 @@ import { createServer } from 'vite';
 let vite, dom, host, root, LocationSettings, originalFetch;
 before(async () => {
   dom = new JSDOM('<div id="root"></div>', { url:'http://localhost/perfil' });
+  installDialogSupport(dom.window);
   globalThis.window = dom.window; globalThis.document = dom.window.document;
   globalThis.IS_REACT_ACT_ENVIRONMENT = true;
   vite = await createServer({ server:{ middlewareMode:true, hmr:{ port:24682 } }, appType:'custom' });
