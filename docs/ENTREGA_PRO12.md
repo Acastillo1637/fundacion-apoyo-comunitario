@@ -1,14 +1,16 @@
 # Estado de entrega PRO-12
 
-Revisión del 5 de diciembre de 2026. Este documento distingue los archivos vigentes, la evidencia histórica y las tareas de operación aún abiertas. No contiene accesos ni secretos.
+Revisión del 6 de diciembre de 2026. Este documento distingue los archivos vigentes, la evidencia histórica y las tareas de operación aún abiertas. No contiene accesos ni secretos.
 
 La [matriz de requisitos y duplicación](REVISION_REQUISITOS_PRO12.md) contrasta el alcance con el código: distingue implementación, pruebas y operación. La [edición logística con reconfirmación y las profesiones obligatorias](EDICION_CONVOCATORIAS.md) quedaron comprobadas en el [ensayo integral](ENSAYO_INTEGRAL_FINAL.md) y publicadas en la versión `b6d83691ee52`, con la migración `activities.0012` aplicada. El circuito de escritura se ensayó en navegador sobre PostgreSQL aislado; en producción se comprobaron acceso, editor y matching sin alterar convocatorias.
+
+La actualización visual publicada posteriormente corresponde a `852de545cd7c`: separa formularios de creación, bandejas y listados. Su [CI 47606736161](https://github.com/Acastillo1637/fundacion-apoyo-comunitario/actions/runs/47606736161) aprobó los controles. El manual de usuarios 1.3 incorpora estas vistas; sus [capturas del 06-12-2026](evidencias/manual-usuarios-2026-12-06/capturas.json) se obtuvieron sin modificar registros de negocio. Los ensayos y respaldos anteriores conservan sus fechas y alcance.
 
 ## Documentación que se entrega
 
 | Entregable vigente | Contenido |
 |---|---|
-| [Manual de usuarios, PDF](entrega/Manual_usuarios_PRO12.pdf) | Edición 1.2, 19 páginas; voluntario, solicitante, secretaría y administrador |
+| [Manual de usuarios, PDF](entrega/Manual_usuarios_PRO12.pdf) | Edición 1.3, 22 páginas; voluntario, solicitante, secretaría y administrador |
 | [Manual de despliegue, PDF](entrega/Manual_despliegue_PRO12.pdf) y [Word editable](entrega/Manual_despliegue_PRO12.docx) | Edición 1.2, 22 páginas; Debian del curso, Supabase, instalación, actualización, respaldo y recuperación |
 | [Informe de ensayo](entrega/Informe_ensayo_final_PRO12.pdf) y [acta final](ENSAYO_INTEGRAL_FINAL.md) | Resultados publicados, cobertura y límites del ensayo, sin presentar acciones simuladas como envíos reales |
 | [Paquete de entrega documental](entrega/Evidencias_entrega_PRO12.zip) | Manuales actuales, informe, acta, capturas originales y manifiesto de integridad |
@@ -33,7 +35,7 @@ El [acta de entrega](ACTA_ENTREGA_PRO12.md), su [Word editable](entrega/Acta_ent
 
 ## Qué queda antes de la recepción formal
 
-1. **Publicación comprobada:** `b6d83691ee52` está activa, con CI aprobado, 429 archivos verificados, servicios activos, salud HTTPS 200 y sin migraciones pendientes. Véase el acta final y la evidencia 09.
+1. **Publicación comprobada:** la actualización visual `852de545cd7c` sucede al ensayo de `b6d83691ee52`. El CI de la actualización está enlazado arriba; las capturas actuales documentan sus paneles. Los 429 archivos y la evidencia 09 del acta final corresponden al ensayo anterior, no a una nueva ejecución.
 2. **Respaldo final verificado:** la copia posterior a la publicación restauró 51 tablas y tres archivos, sin ausencias inesperadas y con dos originales históricos declarados no disponibles. La custodia externa se registra aparte; nunca debe incluir la clave de recuperación en el mismo destino.
 3. **Custodia y accesos:** entregar credenciales de forma privada y confirmar la copia externa separada de recovery.key, responsables y suplentes.
 4. **Operación institucional:** acordar frecuencia de copias, revisión de conservación, recuperación aceptable, continuidad del hosting académico y separación de desarrollo y datos reales.

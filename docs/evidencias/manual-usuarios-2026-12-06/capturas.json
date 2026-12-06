@@ -1,0 +1,42 @@
+{
+  "date_local": "2026-12-06",
+  "timezone": "America/Santiago",
+  "site": "https://apoyo-comunitario.alumnos.itlopez.com",
+  "reference_release": "852de545cd7c5f77d0d0cb6b3c9fa0a414b2844a",
+  "accounts": "fictitious-existing-demonstration-accounts",
+  "business_records_modified": false,
+  "captures": [
+    {
+      "file": "01-disponibilidad.jpg",
+      "url": "https://apoyo-comunitario.alumnos.itlopez.com/disponibilidad",
+      "captured_at": "2026-12-06T07:14:52.333Z",
+      "clip": null,
+      "framing": "full_viewport",
+      "sha256": "f6aab666d725e5578500f0933ec2be787f323c43075213dbdcd63ec923f14a98"
+    },
+    {
+      "file": "02-documentos.jpg",
+      "url": "https://apoyo-comunitario.alumnos.itlopez.com/documentos",
+      "captured_at": "2026-12-06T07:14:52.333Z",
+      "clip": null,
+      "framing": "full_viewport",
+      "sha256": "6ec1d8c6a5dd07dd8cabe8bcfff11f112ee373aebf3f4d8daea2609f348f9965"
+    },
+    {
+      "file": "05-privacidad-personal.jpg",
+      "url": "https://apoyo-comunitario.alumnos.itlopez.com/solicitudes-privacidad?espacio=volunteer",
+      "captured_at": "2026-12-06T07:14:52.333Z",
+      "clip": null,
+      "framing": "full_viewport",
+      "sha256": "b8ee4f425cf678cdcb2fb0e1c793666ffbecd10fa2149a863d877754e4b85634"
+    },
+    {
+      "file": "04-catalogos.jpg",
+      "url": "https://apoyo-comunitario.alumnos.itlopez.com/catalogos",
+      "captured_at": "2026-12-06T07:14:52.333Z",
+      "clip": null,
+      "framing": "full_viewport",
+      "sha256": "c44fb7227ca7d81672830c970e493832fb71e513f0933f0b14ee5c36faa7df28"
+    }
+  ]
+}

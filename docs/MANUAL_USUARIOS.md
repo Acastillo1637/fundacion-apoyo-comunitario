@@ -4,13 +4,13 @@ Fundación Apoyo Comunitario
 
 Conectamos personas, multiplicamos la ayuda
 
-Sistema de Gestión de Voluntariados, PRO-12. Versión 1.2, 5 de diciembre de 2026.
+Sistema de Gestión de Voluntariados, PRO-12. Versión 1.3, 6 de diciembre de 2026.
 
 Una guía para participar, solicitar apoyo y coordinar la ayuda de tu comunidad.
 
 Plataforma: https://apoyo-comunitario.alumnos.itlopez.com
 
-Las capturas corresponden al ensayo del 4 de diciembre de 2026 y muestran cuentas ficticias. Los nombres, fechas y cantidades pueden cambiar. Este manual no contiene contraseñas; la instalación y los respaldos se explican en el manual de despliegue.
+Las nuevas capturas de formularios y bandejas corresponden a la web publicada el 6 de diciembre de 2026. Se conservan las capturas del ensayo del 4 de diciembre para los recorridos sin cambios. Todas muestran cuentas ficticias. Los nombres, fechas y cantidades pueden cambiar. Este manual no contiene contraseñas; la instalación y los respaldos se explican en el manual de despliegue.
 
 ## Encuentra tu recorrido
 
@@ -18,10 +18,10 @@ Las capturas corresponden al ensayo del 4 de diciembre de 2026 y muestran cuenta
 
 No necesitas leer el manual completo. Busca tu perfil y sigue el recorrido que corresponde a lo que quieres hacer.
 
-- **Voluntario.** Completa tus datos, indica cuándo puedes ayudar y revisa oportunidades y participaciones. Capítulos 3 a 7.
-- **Solicitante.** Pide apoyo para ti, una empresa, institución o fundación y consulta el avance de tu solicitud. Capítulo 8.
-- **Secretaría.** Organiza actividades, encuentra candidatos y coordina invitaciones, cupos y documentos. Capítulos 9 a 13.
-- **Administrador general.** Gestiona cuentas, roles, catálogos, criterios y solicitudes de privacidad. Capítulos 14 y 15.
+- **Voluntario.** Completa tus datos, indica cuándo puedes ayudar y revisa oportunidades y participaciones. Capítulos 3 a 8.
+- **Solicitante.** Pide apoyo para ti, una empresa, institución o fundación y consulta el avance de tu solicitud. Capítulo 9.
+- **Secretaría.** Organiza actividades, encuentra candidatos y coordina invitaciones, cupos y documentos. Capítulos 10 a 14.
+- **Administrador general.** Gestiona cuentas, roles, catálogos, criterios y solicitudes de privacidad. Capítulos 15, 16 y 18. Para solicitudes personales, consulta el capítulo 17.
 
 ### ¿Y el perfil de la fundación?
 
@@ -69,31 +69,35 @@ Tu perfil permite al equipo saber cómo contactarte y en qué comuna puedes cola
 
 ![Panel del voluntario y menú de navegación](evidencias/ensayo-final-2026-12-04/03-panel-voluntario.jpg)
 
-## Cuenta qué sabes hacer y cuándo puedes ayudar
+## Cuenta qué sabes hacer
 
 **Para:** Voluntario
 
-No necesitas una carrera universitaria para todas las actividades. Lo importante es declarar tus conocimientos con honestidad y cumplir los requisitos de la función.
-
-### Habilidades y profesión
+No necesitas una carrera universitaria para todas las actividades. Declara tus conocimientos con honestidad y cumple los requisitos de la función.
 
 1. Abre **Habilidades y profesión** y marca tus antecedentes reales.
-2. Revisa si alguna opción pide un documento. Si eliges **Otro oficio**, escribe cuál es; también puedes indicar que no tienes carrera universitaria.
-3. Guarda y continúa en **Mis documentos** si debes presentar un certificado.
+2. Revisa qué opciones requieren documentos. Si eliges **Otro oficio**, escribe cuál es; también puedes indicar que no tienes carrera universitaria.
+3. Guarda los cambios y continúa en **Mis documentos** para presentar los respaldos solicitados.
 
-Marcar una profesión o habilidad no la acredita automáticamente. Cuando se exige un respaldo, debe estar aprobado y vigente. **Primeros auxilios** pide su certificado específico. **Apoyo escolar** exige certificado de antecedentes y consulta de inhabilidades para trabajar con menores de edad.
+### Declarar no equivale a acreditar
 
-### Disponibilidad
+Una profesión o habilidad que exige respaldo solo satisface ese requisito cuando su documento está aprobado y vigente. **Primeros auxilios** pide su certificado específico. **Apoyo escolar** exige certificado de antecedentes y consulta de inhabilidades para trabajar con menores de edad.
 
-1. Abre **Disponibilidad** y marca los días y franjas en que puedes participar.
-2. Guarda y comprueba los horarios elegidos.
-3. Actualízalos cuando cambie tu disponibilidad.
+> Recuerda: No marques conocimientos que no tienes ni uses documentos ajenos. Puedes colaborar en funciones que se ajusten a tus antecedentes.
 
-> Recuerda: Marcar disponibilidad no reserva un cupo. Antes de confirmar una participación también se revisan requisitos y posibles cruces con otras actividades confirmadas.
+## Organiza tu disponibilidad
 
-### Antes de continuar
+**Para:** Voluntario
 
-Comprueba que tus habilidades, documentos y horarios reflejen tu situación actual. Así el equipo podrá encontrarte para actividades adecuadas.
+1. Abre **Disponibilidad** y marca tus franjas en **Semana habitual**.
+2. Para otro horario, abre **Personalizar horarios y fechas** si está plegado. En **Agregar un horario personalizado**, pulsa **Agregar franja**.
+3. Completa día, inicio y término en **Horarios personalizados**. Puedes quitar una franja que ya no corresponda.
+4. En **Agregar una fecha de indisponibilidad**, agrega los días completos en que no podrás participar. Revisa **Fechas agregadas a tu disponibilidad**.
+5. Pulsa **Guardar disponibilidad** y comprueba que los datos se mantienen al volver.
+
+> Importante: Agregar o quitar filas prepara los cambios; se conservan al pulsar Guardar disponibilidad. Indicar horarios no reserva cupos ni confirma asistencia.
+
+![Panel para agregar horarios y listado de franjas](evidencias/manual-usuarios-2026-12-06/01-disponibilidad.jpg)
 
 ## Registra tu ubicación de referencia
 
@@ -122,25 +126,17 @@ La plataforma guarda un punto redondeado, no el domicilio completo de este formu
 
 **Para:** Voluntario
 
-Los certificados permiten revisar requisitos de determinadas funciones. Cada documento debe corresponder a su titular y al tipo solicitado.
+1. Abre **Mis documentos** y consulta **Requisitos de tu perfil**.
+2. En el panel separado **Cargar documento o nueva versión**, elige **Tipo documental** y **Archivo**. Pulsa **Cargar documento** y espera el resultado.
+3. Consulta **Historial de versiones** para revisar estados y observaciones. Para corregir o renovar, carga una nueva versión del tipo correspondiente.
 
-1. Abre **Mis documentos** y selecciona el tipo de documento.
-2. Adjunta el archivo y completa los datos o fechas solicitados. Se admiten **PDF, JPEG y PNG de hasta 10 MB**, sujetos a controles de carga.
-3. Envía y espera a que termine el procesamiento.
-4. Revisa el estado y las observaciones. Si debes corregir o renovar, carga una nueva versión.
+Se admiten PDF, JPEG y PNG de hasta **10 MB**, sujetos a controles de seguridad y cuota. Los PDF deben estar sin contraseña y no superar 50 páginas.
 
-### Cómo interpretar el resultado
+**Pendiente** aún no acredita el requisito; un documento **validado y vigente** puede satisfacerlo. Si está **rechazado o vencido**, revisa la observación. **Original no disponible** conserva el historial, pero requiere una nueva copia.
 
-- **Pendiente:** el equipo aún debe evaluarlo; no cuenta como aprobado.
-- **Validado y vigente:** puede respaldar el requisito que le corresponde.
-- **Rechazado o vencido:** revisa la observación y presenta una nueva versión cuando corresponda.
-- **Original no disponible:** se conserva el historial, pero falta el archivo; aporta una nueva copia si la tienes.
+> Cuida tus antecedentes: Subir un archivo no lo aprueba. Usa documentos propios y auténticos; los archivos son privados.
 
-> Importante: Subir un archivo no equivale a aprobarlo. El control de seguridad tampoco acredita la autenticidad del certificado.
-
-### Cuida tus antecedentes
-
-Los archivos son privados. No compartas enlaces de descarga, no subas documentos ajenos ni certificados inventados para completar requisitos.
+![Requisitos y panel independiente de carga documental](evidencias/manual-usuarios-2026-12-06/02-documentos.jpg)
 
 ## Encuentra una actividad y revisa tu cupo
 
@@ -164,9 +160,9 @@ Las invitaciones ordinarias vencen a las 48 horas o al comenzar la actividad, lo
 
 Este recorrido sirve para personas, empresas, instituciones y fundaciones que necesitan voluntarios.
 
-1. Entra con tu perfil **Solicitante** y completa **Mi cuenta** con el tipo de entidad y sus datos de contacto.
+1. Entra con tu perfil **Solicitante** y completa **Persona o entidad** con el tipo de entidad y sus datos de contacto.
 2. Abre **Nueva solicitud**. Describe necesidad, fecha, horario, ubicación, funciones y cantidad de personas.
-3. Revisa y envía una sola vez. Consulta el avance en **Mis solicitudes**.
+3. Revisa y envía una sola vez. **Nueva solicitud** es el formulario; consulta el avance por separado en **Mis solicitudes**.
 
 > Recuerda: Solicitar apoyo no garantiza aprobación ni disponibilidad de voluntarios. La fundación evaluará el alcance.
 
@@ -252,11 +248,12 @@ Un contacto iniciado, envío confirmado o respuesta registrada no equivale a cup
 
 **Para:** Secretaría y personal autorizado
 
-1. Abre **Revisión documental** y selecciona el registro.
-2. Comprueba titular, tipo, contenido y vigencia. Descarga solo lo necesario para la revisión.
-3. Aprueba únicamente evidencia válida para el requisito correspondiente.
-4. Si hay un problema, rechaza con una observación concreta que permita corregirlo.
-5. Comprueba el resultado y el historial.
+1. Abre **Revisión documental**. **Buscar en la página actual** filtra los registros de esa página; revisa también la paginación.
+2. Selecciona el registro en **Expedientes en espera** y consulta el visor. La revisión y su dictamen están separados de la bandeja.
+3. Comprueba titular, tipo, contenido y vigencia. Descarga solo lo necesario para la revisión.
+4. Aprueba únicamente evidencia válida para el requisito correspondiente.
+5. Si hay un problema, rechaza con una observación concreta que permita corregirlo.
+6. Comprueba el resultado y el historial.
 
 ### Actividades con menores
 
@@ -277,7 +274,7 @@ Conserva su historial y pide una nueva versión al titular. Un registro sin arch
 **Para:** Administrador general
 
 1. Abre **Administrar usuarios**, busca por nombre o correo y entra al detalle correcto.
-2. Para una cuenta nueva, usa el alta por invitación con correo y roles necesarios. El titular recibe el enlace para establecer su contraseña.
+2. Pulsa **Crear cuenta** para abrir el alta en un panel separado. Indica correo y roles, revisa y confirma el alta. El titular recibe el enlace para establecer su contraseña. **Volver a usuarios** te devuelve al listado.
 3. Para cambiar roles o estado, revisa la cuenta, escribe el motivo y confirma. Si la ficha cambió, recarga antes de reintentar.
 4. Si perdió acceso, envía el enlace de recuperación disponible. No pidas su contraseña.
 
@@ -287,27 +284,50 @@ Los consentimientos los completa su titular. Asigna solo los accesos necesarios;
 
 ![Búsqueda de cuentas desde administración](evidencias/ensayo-final-2026-12-04/13-administracion-filtro.jpg)
 
-## Configura catálogos y atiende privacidad
+## Configura catálogos y criterios
 
 **Para:** Administrador general
 
-### Catálogos
+1. Abre **Catálogos** y selecciona el **Catálogo** que necesitas. Revisa **Entradas del catálogo** antes de crear otra opción.
+2. Pulsa **Nueva entrada**: el listado da paso al panel **Crear entrada del catálogo**. Completa nombre, descripción y requisitos aplicables.
+3. Pulsa **Guardar** para volver al listado con el cambio registrado. **Cancelar** vuelve sin guardar. Para modificar una entrada existente, usa **Editar**.
 
-Antes de crear una profesión, habilidad o tipo documental, comprueba si ya existe. Distingue habilidad declarada de profesión acreditada y configura sus respaldos. Una opción nueva no debe permitir eludir certificados obligatorios.
+Distingue habilidades de profesiones acreditadas y configura sus respaldos. Ninguna entrada debe permitir eludir certificados obligatorios.
 
-### Criterios de recomendación
+En **Criterios de recomendación**, justifica cambios y guarda pesos que sumen **100**. Ordenan candidatos; no eliminan requisitos ni asignan cupos.
 
-Guarda pesos válidos que sumen **100** y comprueba el ranking. Justifica cambios que afecten la selección. Los pesos ordenan candidatos; no eliminan requisitos obligatorios ni asignan cupos.
+**Exportar voluntarios (CSV)** requiere comprobar tu identidad. Guarda el archivo de contacto de forma privada: no es un respaldo completo.
 
-### Exportación de voluntarios
+![Selector de catálogo y formulario independiente de creación](evidencias/manual-usuarios-2026-12-06/04-catalogos.jpg)
 
-Usa **Exportar voluntarios (CSV)** cuando sea necesario y completa la comprobación de identidad solicitada. El archivo usa separador punto y coma y contiene datos de contacto: guárdalo de forma privada. La descarga queda registrada y no es un respaldo completo del sistema.
+## Solicita y consulta tus datos personales
 
-### Solicitudes de privacidad
+**Para:** Todos los perfiles
 
-Los usuarios pueden pedir acceso, rectificación o eliminación desde **Solicitudes de privacidad**. Los administradores activos reciben la notificación y deben registrar gestión y respuesta. Pedir eliminación no borra una cuenta automáticamente.
+1. En tu espacio, abre **Solicitudes de privacidad**.
+2. Busca el panel **Crear una solicitud de privacidad**. Elige el tipo de solicitud y describe qué necesitas, sin contraseñas ni documentos sensibles.
+3. Pulsa **Enviar solicitud**. Consulta el estado y la respuesta en **Mis solicitudes de privacidad**, separado del formulario.
 
-> Importante: No publiques exportaciones, documentos ni contraseñas en GitHub. Resuelve las solicitudes de privacidad según los plazos y responsabilidades de la fundación.
+Puedes pedir acceso, rectificación o eliminación. La solicitud se comunica a los administradores activos; no elimina automáticamente tu cuenta ni tus archivos.
+
+Si tienes varios roles, la sección mantiene el espacio desde el que entraste. En **Administración general**, el formulario personal aparece debajo de la bandeja administrativa.
+
+> Recuerda: Enviar una solicitud y atender solicitudes ajenas son gestiones diferentes. La exportación general de voluntarios está reservada a administración.
+
+![Panel personal para crear una solicitud de privacidad](evidencias/manual-usuarios-2026-12-06/05-privacidad-personal.jpg)
+
+## Atiende la bandeja de privacidad
+
+**Para:** Administrador general
+
+1. Selecciona **Administración general** y abre **Solicitudes de privacidad**.
+2. En **Bandeja administrativa de privacidad**, revisa titular, petición y estado. Usa **Tomar en revisión** para comenzar la gestión.
+3. Comprueba qué acciones corresponden y cuáles se realizaron. Completa **Respuesta que recibirá la persona**.
+4. Pulsa **Registrar respuesta** o **Rechazar con motivo**, según corresponda, y confirma la acción solicitada. Comprueba el estado resultante.
+
+El formulario para crear tu propia solicitud está en otro panel, debajo de la bandeja. No lo uses para responder peticiones de otras personas.
+
+> Importante: Registrar una respuesta no ejecuta eliminaciones. Describe solo acciones realizadas y conserva la trazabilidad, sin copiar información sensible innecesaria.
 
 ## Resuelve las dudas más frecuentes
 
