@@ -1,0 +1,31 @@
+{
+  "date_local": "2026-12-06",
+  "reference_published_commit": "f8bbec51f61fcc8007d6d77fa4936ac9cbe1072f",
+  "files": [
+    {
+      "path": "ci-resultados.json",
+      "bytes": 1543,
+      "sha256": "ca0bb2c748ad8bed737cfdee519d9b01d31eb69569d0a2384c26cb1a161787e3"
+    },
+    {
+      "path": "recursos-publicos.json",
+      "bytes": 228,
+      "sha256": "dd3a474e5658298e510cadad3ba3885b1156a551fe8ef3226a8e6c41e89ddb1a"
+    },
+    {
+      "path": "revision-documental.json",
+      "bytes": 1171,
+      "sha256": "d4a9a5e1d82c4192413e8252c8787270a0282ec462bd710d15a44987f2d0844d"
+    },
+    {
+      "path": "seguridad-http.json",
+      "bytes": 1951,
+      "sha256": "068bd5c89c1a59c26e0c5827363ce83325ddc5c21b1f5e8f51937c832fc2c4ac"
+    },
+    {
+      "path": "verificacion-servidor.json",
+      "bytes": 808,
+      "sha256": "143ebe8cf45fd01985a97a4084d91b258738f12835de4ff3e45a5593f730a01f"
+    }
+  ]
+}

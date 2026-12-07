@@ -94,7 +94,7 @@ export default function Dashboard({ user, setUser, initialPortal, initialTab, fo
     {tab === 'help' && <HelpNavigation user={user} portal={portal} navigate={navigate}/>}
     {portal === 'requester' && !['notifications', 'help','privacy-requests','security'].includes(tab) && <RequesterPortal key={portal} tab={tab} user={user} setUser={setUser} navigate={navigate}/>}
     {tab === 'staff-overview' && <OperationalOverview portal={portal} navigate={navigate} user={user}/>}
-    {tab === 'staff-profile' && <StaffProfile user={user} setUser={setUser}/>}
+    {tab === 'staff-profile' && <StaffProfile user={user} setUser={setUser} onSecurity={() => navigate('security')}/>}
     {tab === 'notifications' && <Notifications initialData={readSnapshot('activities/notifications/?page=1&unread_only=0')} onUpdate={updateNotifications} onNavigate={navigate}/>}
     {tab === 'catalogs' && user.can_manage_catalogs && <Catalogs/>}
     {tab === 'matching-settings' && user.can_manage_users && <MatchingConfiguration/>}

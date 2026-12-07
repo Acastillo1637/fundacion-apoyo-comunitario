@@ -1,0 +1,42 @@
+{
+  "commit": "f8bbec51f61fcc8007d6d77fa4936ac9cbe1072f",
+  "run_id": 47703331048,
+  "url": "https://github.com/Acastillo1637/fundacion-apoyo-comunitario/actions/runs/47703331048",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "name": "deployment",
+      "conclusion": "success",
+      "html_url": "https://github.com/Acastillo1637/fundacion-apoyo-comunitario/actions/runs/47703331048/job/146252111181",
+      "started_at": "2026-12-06T21:21:02Z",
+      "completed_at": "2026-12-06T21:21:12Z"
+    },
+    {
+      "name": "backend",
+      "conclusion": "success",
+      "html_url": "https://github.com/Acastillo1637/fundacion-apoyo-comunitario/actions/runs/47703331048/job/146252111430",
+      "started_at": "2026-12-06T21:21:02Z",
+      "completed_at": "2026-12-06T21:22:57Z",
+      "test_summary": [
+        "Ran 440 tests in 62.773s"
+      ]
+    },
+    {
+      "name": "frontend",
+      "conclusion": "success",
+      "html_url": "https://github.com/Acastillo1637/fundacion-apoyo-comunitario/actions/runs/47703331048/job/146252111444",
+      "started_at": "2026-12-06T21:21:03Z",
+      "completed_at": "2026-12-06T21:21:28Z",
+      "test_summary": [
+        "ℹ tests 98"
+      ]
+    },
+    {
+      "name": "Paquete de entrega validado",
+      "conclusion": "success",
+      "html_url": "https://github.com/Acastillo1637/fundacion-apoyo-comunitario/actions/runs/47703331048/job/146252773316",
+      "started_at": "2026-12-06T21:22:59Z",
+      "completed_at": "2026-12-06T21:23:28Z"
+    }
+  ]
+}

@@ -32,7 +32,7 @@ La [revisión de requisitos y duplicación](REVISION_REQUISITOS_PRO12.md) reúne
 | Optimizaciones y mediciones | [Rendimiento](RENDIMIENTO.md) |
 | Usuarios y convocatorias ficticias | [Datos de demostración](DATOS_DEMO.md) |
 
-La [actualización publicada del 06-12-2026](ACTUALIZACION_PUBLICADA_2026-12-06.md) identifica el CI aprobado, las comprobaciones HTTP y las capturas vigentes de f48ec7a.
+La [publicación de rendimiento del 06-12-2026](PUBLICACION_RENDIMIENTO_2026-12-06.md) identifica f8bbec5, CI aprobado, compresión y controles HTTP finales. El [registro anterior de f48ec7a](ACTUALIZACION_PUBLICADA_2026-12-06.md) conserva las capturas de los recorridos que no cambiaron.
 
 ## Registros históricos y evidencias
 
@@ -50,12 +50,12 @@ Las copias exactas que sí requiere la arquitectura se conservan: `__init__.py` 
 
 ## Manual para entregar
 
-[Manual de usuarios por perfil](MANUAL_USUARIOS.md) y [copia PDF para entregar](entrega/Manual_usuarios_PRO12.pdf), versión 1.4: 23 páginas con identidad institucional, índice enlazado, instrucciones breves y capturas ampliadas. Actualiza los paneles separados, las habilidades por categoría, los avisos centrados, el cierre de convocatorias y la paginación, según la versión publicada f48ec7a del 06-12-2026. Incluye voluntario, solicitante, secretaría y administrador, además de la operación de la fundación y los aspectos por confirmar para la entrega institucional.
+[Manual de usuarios por perfil](MANUAL_USUARIOS.md) y [copia PDF para entregar](entrega/Manual_usuarios_PRO12.pdf), versión 1.5: 24 páginas con identidad institucional, índice enlazado, instrucciones breves y capturas ampliadas. Actualiza los paneles separados, las habilidades por categoría, los avisos centrados, el cierre de convocatorias y la paginación, según la versión publicada f8bbec5 del 06-12-2026 y explica cómo actuar mientras se actualizan los datos. Incluye voluntario, solicitante, secretaría y administrador, además de la operación de la fundación y los aspectos por confirmar para la entrega institucional.
 
-[Manual de despliegue y operación en Word](entrega/Manual_despliegue_PRO12.docx) y [copia PDF](entrega/Manual_despliegue_PRO12.pdf), edición 1.3 de 22 páginas, con diseño institucional, índice enlazado, comandos por entorno y comprobaciones de cada etapa. Su fuente vigente es [DESPLIEGUE_PRO12.md](DESPLIEGUE_PRO12.md). Las copias no contienen credenciales; incluyen instalación, actualización, respaldo, recuperación y verificación del manifiesto del artefacto.
+[Manual de despliegue y operación en Word](entrega/Manual_despliegue_PRO12.docx) y [copia PDF](entrega/Manual_despliegue_PRO12.pdf), edición 1.4 de 23 páginas, con diseño institucional, índice enlazado, comandos por entorno y comprobaciones de cada etapa. Su fuente vigente es [DESPLIEGUE_PRO12.md](DESPLIEGUE_PRO12.md). Las copias no contienen credenciales; incluyen instalación, actualización, respaldo, recuperación y verificación del manifiesto del artefacto.
 
 La entrega de aceptación incluye [informe del ensayo](entrega/Informe_ensayo_final_PRO12.pdf), [paquete de evidencias](entrega/Evidencias_entrega_PRO12.zip) y [manifiesto de capturas](evidencias/ensayo-final-2026-12-04/manifest.json).
 
-El ZIP se regeneró con el manual de usuarios 1.4 y el manual técnico 1.3, las guías y las evidencias fechadas; se retiraron las ediciones antiguas de su contenido. MANIFEST.json verifica los archivos incluidos y el .zip.sha256 identifica el paquete. Puede reproducirse con `python scripts/build-delivery.py`. Las versiones anteriores del paquete quedan en Git; las capturas y los resultados históricos no se alteran para aparentar nuevas verificaciones.
+El ZIP se regeneró con el manual de usuarios 1.5 y el manual técnico 1.4, las guías y las evidencias fechadas; se retiraron las ediciones antiguas de su contenido. MANIFEST.json verifica los archivos incluidos y el .zip.sha256 identifica el paquete. Puede reproducirse con `python scripts/build-delivery.py`. Las versiones anteriores del paquete quedan en Git; las capturas y los resultados históricos no se alteran para aparentar nuevas verificaciones.
 
 Consulta el [estado de entrega](ENTREGA_PRO12.md) para distinguir documentación, versión observada en el servidor y tareas de recepción aún abiertas.

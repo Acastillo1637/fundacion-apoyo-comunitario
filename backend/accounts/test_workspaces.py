@@ -170,3 +170,45 @@ class WorkspaceTests(TestCase):
         self.assertEqual(self.client.get('/api/operations/volunteers/?restricted=invalid').status_code, 400)
         self.client.force_login(first.user)
         self.assertEqual(self.client.get('/api/workspace-summary/?portal=operations').status_code, 403)
+
+
+class OwnAccountContactTests(TestCase):
+    def setUp(self):
+        self.user = User.objects.create_user('contact-owner@example.org', first_name='Paula', last_name='Ríos')
+        self.other = User.objects.create_user('contact-other@example.org', contact_phone='+56987654321', contact_address='Dirección ajena privada')
+        self.client.force_login(self.user)
+
+    def payload(self, **changes):
+        return {'first_name':'Paula', 'last_name':'Ríos', 'revision':0,
+                'phone':'977020104', 'commune':'renca', 'address':'Oficina comunitaria 12', **changes}
+
+    def test_contact_persists_and_only_owner_receives_it(self):
+        response = self.client.patch('/api/account-profile/', self.payload(), content_type='application/json')
+        self.assertEqual(response.status_code, 200)
+        result = self.client.get('/api/account-profile/?user_id='+str(self.other.pk)).json()
+        self.assertEqual(result['id'], str(self.user.pk))
+        self.assertEqual(result['contact'], {'phone':'+56977020104', 'commune':'Renca', 'address':'Oficina comunitaria 12'})
+        self.assertEqual(result['management_revision'], 1)
+        self.assertNotIn('Dirección ajena', str(result))
+        self.assertNotIn('contact', self.client.get('/api/session/').json()['user'])
+        self.assertTrue(AuditEvent.objects.filter(actor=self.user, action='account.profile.updated').exists())
+        self.assertNotIn('Oficina comunitaria', str(list(AuditEvent.objects.values())))
+
+    def test_invalid_contact_and_role_or_email_changes_are_rejected(self):
+        for change in [{'phone':'abc'}, {'phone':'123456789'}, {'phone':'9'*15}, {'commune':'juanita'}, {'email':'otro@example.org'}, {'is_staff':True}, {'roles':['Administrador general']}, {'address':'a'*201}]:
+            response=self.client.patch('/api/account-profile/',self.payload(**change),content_type='application/json')
+            self.assertEqual(response.status_code,400,change)
+        self.user.refresh_from_db()
+        self.assertEqual(self.user.management_revision,0)
+        self.assertFalse(self.user.is_staff)
+
+    def test_obsolete_revision_does_not_overwrite_contact(self):
+        self.assertEqual(self.client.patch('/api/account-profile/',self.payload(),content_type='application/json').status_code,200)
+        self.assertEqual(self.client.patch('/api/account-profile/',self.payload(address='Cambio obsoleto'),content_type='application/json').status_code,409)
+        self.user.refresh_from_db()
+        self.assertEqual(self.user.contact_address,'Oficina comunitaria 12')
+
+    def test_private_contact_requires_authentication_and_csrf(self):
+        self.assertEqual(Client().get('/api/account-profile/').status_code,403)
+        strict=Client(enforce_csrf_checks=True);strict.force_login(self.user)
+        self.assertEqual(strict.patch('/api/account-profile/',self.payload(),content_type='application/json').status_code,403)

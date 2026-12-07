@@ -1,0 +1,28 @@
+{
+  "date_local": "2026-12-06",
+  "reference_published_commit": "f8bbec51f61fcc8007d6d77fa4936ac9cbe1072f",
+  "outputs": [
+    {
+      "path": "docs/entrega/Manual_usuarios_PRO12.pdf",
+      "edition": "1.5",
+      "pages": 24,
+      "sha256": "8a00691d4f58ab4672fcf4f5d06300ad4a913f542f81d29e7abe3e1e825ab524",
+      "visual_review": "All pages rendered and inspected; no clipping, overlap or overflow observed."
+    },
+    {
+      "path": "docs/entrega/Manual_despliegue_PRO12.pdf",
+      "edition": "1.4",
+      "pages": 23,
+      "sha256": "451d950d0060b6f74d78e67e9c067a2d7d39d40908991028e397d02794ea252a",
+      "visual_review": "All pages rendered and inspected; no clipping, overlap or overflow observed."
+    },
+    {
+      "path": "docs/entrega/Manual_despliegue_PRO12.docx",
+      "edition": "1.4",
+      "pages": 23,
+      "sha256": "94d12349d08309b9b0f63b0a8f2d769be743734629d0f23c44f8efd9b8959191",
+      "visual_review": "All pages rendered and inspected; no clipping, overlap or overflow observed."
+    }
+  ],
+  "scope": "Documentation update only; CI evidence re-read from GitHub, no new deployment or functional test run."
+}

@@ -1,6 +1,8 @@
-# Actualización publicada y evidencia vigente
+# Registro de la publicación f48ec7a
 
 Fundación Apoyo Comunitario · PRO-12 · 6 de diciembre de 2026, America/Santiago.
+
+Registro histórico de f48ec7a. La versión posterior f8bbec5 y los manuales vigentes se identifican en [Publicación de rendimiento](PUBLICACION_RENDIMIENTO_2026-12-06.md); las evidencias originales de este registro no se alteraron.
 
 Referencia funcional publicada: **f48ec7ae80df7681189ba416997843a1352ace4d**. Sitio: [Fundación Apoyo Comunitario](https://apoyo-comunitario.alumnos.itlopez.com). Este registro complementa el ensayo integral anterior; no cambia sus resultados ni acredita una nueva ejecución de todos los circuitos de escritura.
 
@@ -35,6 +37,6 @@ La publicación previa de este commit verificó 481 archivos del artefacto y no 
 
 ## Documentos y límites
 
-Los manuales vigentes son [usuarios 1.4](MANUAL_USUARIOS.md) y [despliegue 1.3](DESPLIEGUE_PRO12.md). Sus copias para entregar están en [el índice de entrega](ENTREGA_PRO12.md), junto con el paquete documental regenerado.
+Los manuales de esa actualización fueron [usuarios 1.4](MANUAL_USUARIOS.md) y [despliegue 1.3](DESPLIEGUE_PRO12.md). Sus copias para entregar están en [el índice de entrega](ENTREGA_PRO12.md), junto con el paquete documental regenerado.
 
 El [ensayo integral](ENSAYO_INTEGRAL_FINAL.md), el informe PDF y el acta conservan su fecha y alcance histórico. No se reetiquetaron los respaldos anteriores como copias posteriores a f48ec7a. La custodia externa, las firmas y las decisiones institucionales del acta siguen requiriendo registro del responsable. Estas comprobaciones puntuales no equivalen a una auditoría completa de seguridad, rendimiento o accesibilidad.

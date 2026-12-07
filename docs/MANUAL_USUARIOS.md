@@ -4,9 +4,11 @@ Fundación Apoyo Comunitario
 
 Conectamos personas, multiplicamos la ayuda
 
-Sistema de Gestión de Voluntariados, PRO-12. Versión 1.4, 6 de diciembre de 2026.
+Sistema de Gestión de Voluntariados, PRO-12. Versión 1.5, 6 de diciembre de 2026.
 
 Una guía para participar, solicitar apoyo y coordinar la ayuda de tu comunidad.
+
+Las instrucciones corresponden a la versión publicada **f8bbec5**, con las mejoras de carga y navegación. El capítulo 22 explica qué hacer mientras se actualiza una sección.
 
 Plataforma: https://apoyo-comunitario.alumnos.itlopez.com
 
@@ -408,3 +410,27 @@ Los otros listados usan los mismos controles. Los filtros determinan la cantidad
 > Recuerda: Una actividad en curso continúa vigente hasta su hora de término. El cierre no elimina su historial ni confirma asistencia.
 
 ![Actividad finalizada y controles de primera y última página](evidencias/publicacion-2026-12-06-f48ec7a/03-cierre-y-paginacion.jpg)
+
+## Usa la plataforma mientras se actualiza
+
+**Para:** Todos los perfiles
+
+La portada puede aparecer antes de terminar la comprobación de sesión. Para abrir tu espacio privado, la plataforma primero valida tu acceso. Espera ese paso sin volver a escribir la contraseña ni abrir varias pestañas.
+
+### Al cambiar de sección
+
+1. Usa el menú lateral. En computador puedes apuntar a la opción antes de pulsarla; con teclado, enfócala con Tab y pulsa Enter. En celular basta con tocarla.
+2. Si ves **Actualizando datos** o **Actualizando notificaciones**, puede seguir visible el contenido que acabas de consultar. Espera la actualización antes de tomar una decisión.
+3. Usa **Actualizar** o **Recargar**, cuando la sección lo ofrezca, para consultar de nuevo. Una copia visible no confirma un envío, una aprobación ni un cupo.
+
+### Si una operación demora
+
+- Pulsa **Guardar**, **Enviar solicitud** o **Confirmar** una sola vez y espera el resultado. No cierres la pestaña mientras esté procesando.
+- Si aparece un error de conexión o tiempo de espera, revisa el listado o historial antes de repetir: el cambio pudo haberse guardado.
+- Si el diseño no se actualiza después de una publicación, guarda primero tu trabajo y recarga. En computador puedes usar **Ctrl + F5**.
+
+### Cuándo pedir ayuda
+
+Si la demora se repite, informa al equipo la sección, la acción, la hora y el mensaje observado. No adjuntes contraseñas ni documentos personales.
+
+> Ten presente: La conexión a internet influye en la primera carga. Ver el contenido rápido no reemplaza la confirmación del sistema; consulta siempre el estado final de la gestión.

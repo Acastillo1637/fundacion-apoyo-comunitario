@@ -4,7 +4,7 @@ Fundación Apoyo Comunitario
 
 Conectamos personas, multiplicamos la ayuda
 
-Sistema de Gestión de Voluntariados, PRO-12. Versión documental 1.3, 6 de diciembre de 2026.
+Sistema de Gestión de Voluntariados, PRO-12. Versión documental 1.4, 6 de diciembre de 2026.
 
 Guía del equipo técnico para instalar, actualizar, verificar y recuperar la plataforma.
 
@@ -308,6 +308,8 @@ Antes de habilitar, revisa un posible default_server previo y resuelve el confli
 - El acceso HTTP se limita al proxy confiable y loopback. Nginx sobrescribe Host y las cabeceras de origen según esa confianza.
 - Mantén las restricciones del servicio y su directorio privado escribible.
 
+La plantilla comprime JavaScript y CSS solo en **/assets/**. Conserva **gzip_proxied any** y **gzip_http_version 1.0** para el proxy del curso; no extiendas esa configuración a respuestas privadas. El capítulo 21 explica cómo verificarla.
+
 ```bash
 nginx -t
 systemctl daemon-reload
@@ -397,7 +399,7 @@ Preflight revisa configuración, CA, base, migraciones, Storage, SMTP y antiviru
 | Avisos y listados | Avisos centrados; Página X de Y y controles Primera / Última |
 | WhatsApp y cupos | Apertura separada de envío; confirmación de cupo independiente |
 
-La versión publicada **f48ec7ae80df** tiene CI **47673420727** aprobado: 436 pruebas backend y 95 frontend. La [actualización comprobada](ACTUALIZACION_PUBLICADA_2026-12-06.md) registra salud HTTPS 200, bloqueo de candidatos con HTTP 409 y capturas actuales. No quedaron migraciones pendientes en su publicación. El [ensayo integral anterior](ENSAYO_INTEGRAL_FINAL.md) conserva su circuito de escritura aislado y fecha. Subir commits no actualiza automáticamente el servidor.
+La versión publicada **f8bbec51f61f** tiene CI **47703331048** aprobado: 440 pruebas backend y 98 frontend. La [publicación de rendimiento](PUBLICACION_RENDIMIENTO_2026-12-06.md) reúne 498 archivos verificados, salud HTTPS 200, compresión externa y controles de acceso. No requirió nuevas migraciones. El [ensayo integral anterior](ENSAYO_INTEGRAL_FINAL.md) conserva su circuito de escritura aislado y fecha. Subir commits no actualiza automáticamente el servidor.
 
 ## Genera un respaldo cifrado externo
 
@@ -515,7 +517,7 @@ Usa estos documentos y archivos del mismo commit que vayas a instalar. Las crede
 - [Política de conservación](../config/retention-policy.json).
 - [Pruebas y límites de seguridad](VALIDACION_SEGURIDAD_PRO12.md).
 - [Ensayo integral final](ENSAYO_INTEGRAL_FINAL.md).
-- [CI de la versión publicada f48ec7a](https://github.com/Acastillo1637/fundacion-apoyo-comunitario/actions/runs/47673420727).
+- [CI de la versión publicada f8bbec5](https://github.com/Acastillo1637/fundacion-apoyo-comunitario/actions/runs/47703331048).
 - [Manual de usuarios](MANUAL_USUARIOS.md).
 
 ### Registro mínimo de cada publicación
@@ -526,7 +528,7 @@ No rellenes la evidencia con resultados esperados: registra lo observado. No inc
 
 El cierre de convocatorias vencidas se evalúa al consultar el listado autorizado, según la hora de término; no es una tarea cron ni registra asistencia.
 
-> Versión documental: Edición 1.3, actualizada al 06-12-2026. Versión funcional publicada: f48ec7ae80df. La [recepción formal y decisiones pendientes](ACTA_ENTREGA_PRO12.md) se registra por separado; este manual no acredita firmas ni activa tareas automáticas.
+> Versión documental: Edición 1.4, actualizada al 06-12-2026. Versión funcional publicada: f8bbec51f61f. La [recepción formal y decisiones pendientes](ACTA_ENTREGA_PRO12.md) se registra por separado; este manual no acredita firmas ni activa tareas automáticas.
 
 ## Anexo: verifica el manifiesto del ZIP
 
@@ -562,3 +564,33 @@ PY
 Compara el commit completo impreso con el de Actions que autorizaste. Si aparece un error, no extraigas ni publiques. Revisa también la lista de archivos para descartar secretos: este bloque verifica estructura e integridad, no analiza el contenido de todos los archivos.
 
 > Resultado esperado: Manifiesto correcto, commit coincidente y número de archivos verificados. El ZIP debe proceder del artefacto privado cuyo checksum comprobaste; un hash no acredita por sí solo su procedencia.
+
+## Comprueba la carga y la compresión
+
+**Para:** Publicación y diagnóstico de rendimiento
+
+1. Desde un navegador, abre el sitio y entra a **Herramientas de desarrollador → Red**. Recarga y selecciona el archivo JavaScript de **/assets/**.
+2. Comprueba **Content-Encoding: gzip**, el estado 200 o la reutilización de una copia válida y la diferencia entre tamaño transferido y tamaño del recurso. Repite con el CSS.
+3. Revisa acceso, dashboard, notificaciones y convocatorias con una cuenta autorizada. Comprueba también cerrar sesión y el bloqueo de rutas privadas.
+4. Registra versión, hora, red y varias muestras. Separa primera carga de visitas posteriores y tiempos de API de tiempos de pantalla.
+
+### Comprobación desde terminal
+
+Sustituye **ARCHIVO.js** por el nombre real observado en Red. Este comando consulta solo un recurso público; no requiere credenciales.
+
+```bash
+curl -sSI -H 'Accept-Encoding: gzip' \
+  'https://apoyo-comunitario.alumnos.itlopez.com/assets/ARCHIVO.js'
+```
+
+Si gzip funciona en loopback pero no desde internet, revisa el proxy y las dos directivas del capítulo 11. Valida con **nginx -t** antes de recargar. No desactives TLS, CSRF o permisos para acelerar la respuesta.
+
+### Referencia comprobada del 06-12-2026
+
+| Comprobación | Antes y después publicados |
+|---|---|
+| JavaScript y CSS iniciales | 589839 → 118947 bytes transferidos; cerca de 80 % menos |
+| Sesión autenticada | 1281–1283 → 962–963 ms |
+| Listado de convocatorias | 1754–1902 → 1275–1283 ms |
+
+Estas muestras corresponden al mismo equipo de medición. No garantizan carga instantánea: notificaciones se mantuvo alrededor de 0,81 s y la primera lectura depende de Supabase. Consulta método, versiones y límites en [Rendimiento](RENDIMIENTO.md).

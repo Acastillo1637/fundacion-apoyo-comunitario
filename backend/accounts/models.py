@@ -51,6 +51,9 @@ class User(AbstractUser):
     objects = UserManager()
     management_revision = models.PositiveIntegerField(default=0)
     session_version = models.PositiveIntegerField(default=0)
+    contact_phone = models.CharField(max_length=12, blank=True, default='')
+    contact_commune = models.CharField(max_length=80, blank=True, default='')
+    contact_address = models.CharField(max_length=200, blank=True, default='')
 
     class Meta:
         permissions = [('manage_accounts', 'Puede administrar cuentas desde el portal')]

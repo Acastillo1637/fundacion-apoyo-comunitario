@@ -19,6 +19,8 @@ from volunteers.serializers import StrictSerializer
 from .models import AccountChange, AuditEvent, User, VolunteerProfile
 from .portals import can_access_portal
 from .security import portal_authenticated
+from .phones import ChileanMobileField
+from .communes import validate_commune
 
 
 def audit_actor_name(entry):
@@ -33,10 +35,29 @@ class AccountProfileSerializer(StrictSerializer):
     first_name = serializers.CharField(max_length=80)
     last_name = serializers.CharField(max_length=80)
     revision = serializers.IntegerField(min_value=0)
+    phone = ChileanMobileField(required=False)
+    commune = serializers.CharField(max_length=80, required=False)
+    address = serializers.CharField(max_length=200, required=False, allow_blank=True)
+
+    def validate_commune(self, value):
+        return validate_commune(value)
 
 
-@api_view(['PATCH'])
+def own_account_data(user, include_access=True):
+    from .views import user_data
+    # Contact/address are returned only by this owner-scoped endpoint, never
+    # added to login/session payloads or general user listings.
+    identity = user_data(user) if include_access else {
+        'id': str(user.pk), 'first_name': user.first_name, 'last_name': user.last_name,
+        'email': user.email, 'management_revision': user.management_revision}
+    return {**identity, 'contact': {'phone': user.contact_phone,
+        'commune': user.contact_commune, 'address': user.contact_address}}
+
+
+@api_view(['GET', 'PATCH'])
 def account_profile(request):
+    if request.method == 'GET':
+        return Response(own_account_data(request.user, include_access=False))
     serializer = AccountProfileSerializer(data=request.data)
     serializer.is_valid(raise_exception=True)
     values = serializer.validated_data
@@ -46,11 +67,15 @@ def account_profile(request):
             from activities.services import Conflict
             raise Conflict()
         user.first_name, user.last_name = values['first_name'], values['last_name']
+        contact_fields = []
+        for field in ['phone', 'commune', 'address']:
+            if field in values:
+                setattr(user, 'contact_' + field, values[field])
+                contact_fields.append('contact_' + field)
         user.management_revision += 1
-        user.save(update_fields=['first_name', 'last_name', 'management_revision'])
+        user.save(update_fields=['first_name', 'last_name', 'management_revision', *contact_fields])
         AuditEvent.objects.create(actor=user, action='account.profile.updated')
-    from .views import user_data
-    return Response(user_data(user))
+    return Response(own_account_data(user))
 
 
 def counts(rows):
