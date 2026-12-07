@@ -1,8 +1,0 @@
-Comando: scripts/check-backend.ps1
-Base aislada: SQLite; no se cargaron entornos privados.
-System check identified no issues (0 silenced).
-No changes detected
-Ran 392 tests in 82.358s
-OK (skipped=9)
-Found 392 test(s).
-System check identified no issues (0 silenced).

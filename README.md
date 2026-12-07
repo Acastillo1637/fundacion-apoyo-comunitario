@@ -2,15 +2,24 @@
 
 **Conectamos personas, multiplicamos la ayuda.**
 
-Sistema de gestión de voluntariados PRO-12: React/Vite, Django REST Framework y PostgreSQL en Supabase. La autenticación pertenece a Django; no se usa Supabase Auth. Publicada y comprobada el 04-12-2026 en [la plataforma del curso](https://apoyo-comunitario.alumnos.itlopez.com).
+Plataforma de gestión de voluntarios, solicitudes, actividades, documentos, disponibilidad, recomendaciones, invitaciones y participación. Utiliza React/Vite y Django REST Framework. Django administra la autenticación; Supabase proporciona PostgreSQL y almacenamiento privado, sin utilizar Supabase Auth.
 
-Despliegue vigente (04-12-2026): **React y Django en el servidor Debian del curso**, detrás de su dominio HTTPS; PostgreSQL y documentos privados en Supabase. Nginx escucha en 80 y Gunicorn solo en loopback. Consulta el [manual de despliegue](docs/DESPLIEGUE_PRO12.md) y el [estado de entrega](docs/ENTREGA_PRO12.md).
+## Funcionalidades
 
-## Ejecutar en Windows
+- Espacios de voluntario, solicitante, secretaría y administración con permisos en el backend.
+- Perfiles, celular, comuna, habilidades, profesiones, disponibilidad y documentos privados.
+- Convocatorias, requisitos, cupos por función, asistencia, espera y reemplazos.
+- Matching determinista configurable, mapas y distancias aproximadas en línea recta; geocodificación con consentimiento mediante Geoapify.
+- WhatsApp por enlaces oficiales y seguimiento manual. Abrir WhatsApp no confirma envío, aceptación ni cupo.
+- Recuperación de contraseña, segundo factor, administración de usuarios, notificaciones, privacidad y auditoría.
 
-Requisitos: Python 3.13 y Node.js 22.22.2 o 24.15 o superior. Ejecuta desde la raíz del repositorio; usa dos terminales.
+## Requisitos
 
-Primera instalación o cambio de dependencias:
+Python 3.13 para desarrollo y comprobaciones automatizadas. Node.js 22.22.2 o Node.js 24.15 o superior compatible con el lock. Para producción: Debian, Nginx, Gunicorn, ClamAV y Supabase PostgreSQL/Storage.
+
+## Instalación y ejecución local
+
+Desde la raíz del repositorio:
 
 ```powershell
 python -m venv .venv
@@ -18,86 +27,58 @@ python -m venv .venv
 npm --prefix frontend ci
 ```
 
-Si ya tienes `.env.shared`, consérvalo: no crees otra base ni vuelvas a importar los datos. Para conectar otro equipo, copia `config/shared-database.env.example` a `.env.shared` y completa los datos por un canal privado. Consulta [base compartida](docs/BASE_COMPARTIDA.md).
+Para utilizar PostgreSQL, copiar `config/shared-database.env.example` a `.env.shared` y completar los valores privados. Si el archivo ya existe, conservarlo. Conectar otro equipo no requiere importar datos ni crear otra base.
 
-Terminal 1 — Django:
+Primera terminal, backend:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File scripts/start-backend.ps1
+powershell -File scripts/start-backend.ps1
 ```
 
-Terminal 2 — React:
+Segunda terminal, frontend:
 
 ```powershell
 npm --prefix frontend run dev
 ```
 
-Abre **http://127.0.0.1:5173/**. Django escucha en 8000; Vite dirige las llamadas al backend. Detén ambos con `Ctrl+C`. `ExecutionPolicy Bypass` afecta únicamente al proceso iniciado.
+Acceso: **http://127.0.0.1:5173/**. Django escucha en el puerto 8000 y Vite reenvía las llamadas al backend. Ambos procesos se detienen con `Ctrl+C`. La política del equipo debe permitir la ejecución de los scripts autorizados.
 
-El inicio detecta `.env.shared` y usa Supabase. En ese modo **no aplica migraciones ni crea roles automáticamente**. Tras actualizar, una persona revisa el plan y ejecuta, con respaldo cuando corresponda:
+Con `.env.shared`, el inicio no aplica migraciones ni crea roles automáticamente. Para una base nueva o después de revisar una actualización y su respaldo:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File scripts/manage-shared.ps1 migrate --plan
-powershell -ExecutionPolicy Bypass -File scripts/manage-shared.ps1 migrate
-powershell -ExecutionPolicy Bypass -File scripts/manage-shared.ps1 setup_roles
+powershell -File scripts/manage-shared.ps1 migrate --plan
+powershell -File scripts/manage-shared.ps1 migrate
+powershell -File scripts/manage-shared.ps1 setup_roles
+powershell -File scripts/manage-shared.ps1 createsuperuser
 ```
 
-Sin `.env.shared`, el inicio usa SQLite local y prepara sus tablas/roles. SQLite está reservado al desarrollo y las pruebas.
+`createsuperuser` se utiliza para crear la primera cuenta administrativa. Las contraseñas se introducen en el diálogo privado. El registro público no concede privilegios administrativos.
 
-## Configuración de cada entorno
+Sin `.env.shared`, el inicio prepara SQLite local, reservado al desarrollo. No reproduce los bloqueos de concurrencia PostgreSQL. Las pruebas requieren una base aislada y nunca deben apuntar a datos operativos.
 
-| Entorno | Configuración | Cómo se carga |
+## Configuración
+
+| Uso | Plantilla o archivo | Carga |
 |---|---|---|
-| Desarrollo con Supabase | `.env.shared`, desde `config/shared-database.env.example` | Scripts `start-backend.ps1` o `manage-shared.ps1` |
-| Pruebas/local aislado | Variables temporales de `manage-local.ps1` | Siempre SQLite; nunca la base compartida |
-| Servidor Debian del curso (vigente) | `.env.servidor`, preparado desde `.env.example` | Copia privada en `/etc/fundacion/backend.env`, cargada por systemd |
+| Desarrollo PostgreSQL | `config/shared-database.env.example` → `.env.shared` | Scripts de inicio y administración compartida |
+| Desarrollo SQLite aislado | Variables temporales | `scripts/manage-local.ps1` |
+| Producción | `.env.example` → archivo privado del servidor | systemd y `scripts/production-manage.py` |
 
-Django no carga automáticamente archivos `.env`. No copies la plantilla de producción a `.env.shared`: tienen propósitos y lectores diferentes. Las claves nunca llevan prefijo `VITE_` ni se suben a GitHub. [Variables, formatos y valores necesarios](docs/CONFIGURACION.md).
+Django no carga archivos `.env` automáticamente. Las plantillas tienen propósitos distintos. Ningún secreto debe llevar prefijo `VITE_`, incorporarse al frontend ni añadirse a Git.
 
-## Funciones disponibles
+La conexión PostgreSQL no configura por sí sola el almacenamiento: los documentos requieren su bucket privado y las variables correspondientes. En desarrollo, los correos se muestran en la terminal salvo configuración SMTP explícita. La recuperación requiere un remitente operativo. Las cargas de producción requieren ClamAV disponible y actualizado.
 
-- Registro adulto de voluntarios y solicitantes, acceso inmediato sin confirmación obligatoria de correo, recuperación y seguridad de cuenta con MFA opcional en el portal.
-- Espacios por rol: voluntariado, solicitante, secretaría y administración. Usuarios, catálogos, restricciones y auditoría desde la web.
-- Habilidades, profesiones, disponibilidad, ubicación aproximada, consentimiento de contacto y documentos privados versionados.
-- Solicitudes, convocatorias, requisitos y cupos por función; postulaciones, invitaciones, asistencia, espera y respaldos.
-- Matching determinista configurable, distancias aproximadas en línea recta y mapa sincronizado. Geoapify calcula referencias por dirección con consentimiento; no se conserva el domicilio completo.
-- WhatsApp por enlaces oficiales: envío humano y seguimiento manual, sin automatización ni confirmación de entrega.
-- Notificaciones con historial y lectura individual; solicitudes de privacidad para todos los administradores activos y exportación administrativa de voluntarios con reautenticación.
-
-La solicitud pública anónima mantiene su verificación independiente. En desarrollo los correos aparecen en la terminal: **no llegan a Gmail sin SMTP**. Los permisos, privacidad y límites están descritos en las [guías de módulos](docs/README.md).
-
-Los archivos privados viven fuera de PostgreSQL: producción utiliza el bucket privado de Supabase. Compartir solo la conexión de base de datos en desarrollo no configura ese almacenamiento. No publiques `backend/private_media/` ni los respaldos.
-
-## Probar y administrar
-
-Usa datos ficticios. Los accesos generados y respaldos se guardan de forma privada, fuera de Git; no hay una contraseña universal. [Datos de demostración](docs/DATOS_DEMO.md).
-
-El administrador asigna roles desde la web; el registro público no permite elegir privilegios administrativos. Cada titular acepta sus propios consentimientos. Django Admin conserva controles adicionales de MFA y no es la interfaz habitual de secretaría. [Usuarios](docs/USUARIOS.md) y [seguridad de cuenta](docs/NAVEGACION_SEGURIDAD.md).
+## Comprobaciones
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File scripts/check-backend.ps1
+powershell -File scripts/check-backend.ps1
 npm --prefix frontend test
-npm --prefix frontend run build
 ```
 
-El primer comando usa SQLite y omite comprobaciones exclusivas de PostgreSQL. GitHub Actions ejecuta la suite completa sobre PostgreSQL aislado, auditorías de dependencias, frontend, Gunicorn y validación Nginx. Nunca ejecutes pruebas sobre `.env.shared`. [Resultados y alcance de validación](docs/VALIDACION_SEGURIDAD_PRO12.md).
+El script local utiliza SQLite y omite las pruebas exclusivas de PostgreSQL. GitHub Actions conserva las comprobaciones sobre PostgreSQL aislado, frontend, dependencias y configuración de despliegue.
 
-## Preparar el hosting
+## Despliegue y operación
 
-```powershell
-.venv\Scripts\python.exe scripts/build-release.py
-```
+El [manual de despliegue y operación](docs/DESPLIEGUE_PRO12.md) contiene instalación en Debian, configuración de producción, HTTPS y proxy, Supabase, almacenamiento privado, correo, mapas, ClamAV, actualizaciones, respaldos y recuperación. Está disponible también en [PDF](docs/entrega/Manual_despliegue_PRO12.pdf) y [Word](docs/entrega/Manual_despliegue_PRO12.docx).
 
-Con un checkout limpio y las dependencias instaladas, crea un ZIP identificado por commit en `backups/releases/`, con frontend/estáticos compilados y manifiesto SHA-256. Excluye secretos, base de datos y documentos. La plantilla única de producción es **`.env.example`**.
-
-El ensayo del 04-12-2026 comprobó el servidor HTTPS, Supabase, ClamAV, Gmail y recuperación de contraseña. Un respaldo anterior a las acciones finales del ensayo restauró 50 tablas y tres originales, con dos originales históricos declarados no disponibles. No es una copia de cambios posteriores; no hay borrados ni respaldos automáticos. PostgreSQL valida certificado y nombre mediante `verify-full`. Las revisiones de código posteriores y la versión observada en el servidor se distinguen en el [estado de entrega](docs/ENTREGA_PRO12.md). [Instalación, actualización y recuperación](docs/DESPLIEGUE_PRO12.md).
-
-## Documentación
-
-El [índice de documentación](docs/README.md) distingue guías vigentes de registros históricos. Cada tema tiene una guía principal; las evidencias y resultados antiguos se conservan con su contexto, sin presentarlos como estado actual.
-
-Manual de entrega: [Word](docs/entrega/Manual_despliegue_PRO12.docx), [PDF](docs/entrega/Manual_despliegue_PRO12.pdf) y [fuente técnica](docs/DESPLIEGUE_PRO12.md). Incluye instalación, actualización, verificaciones, respaldos, recuperación y pendientes institucionales.
-
-Manual de usuarios: [PDF por perfiles](docs/entrega/Manual_usuarios_PRO12.pdf) y [fuente editable](docs/MANUAL_USUARIOS.md). Guía de voluntario, solicitante, secretaría y administrador, con capturas e instrucciones de matching, mapas, documentos e invitaciones manuales.
-
-Ensayo final del 04-12-2026: [informe PDF](docs/entrega/Informe_ensayo_final_PRO12.pdf), [evidencias y manual en ZIP](docs/entrega/Evidencias_entrega_PRO12.zip) y [acta con alcance y observaciones](docs/CIERRE_WEB.md). Incluye 18 capturas originales y manifiestos de integridad; no contiene credenciales.
+La publicación utiliza un artefacto identificado por commit. Subir cambios a GitHub no actualiza automáticamente el servidor. Credenciales, archivos privados, bases locales y respaldos no forman parte del repositorio.
