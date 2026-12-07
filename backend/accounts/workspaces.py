@@ -35,7 +35,7 @@ class AccountProfileSerializer(StrictSerializer):
     first_name = serializers.CharField(max_length=80)
     last_name = serializers.CharField(max_length=80)
     revision = serializers.IntegerField(min_value=0)
-    phone = ChileanMobileField(required=False)
+    phone = ChileanMobileField(required=True, allow_blank=False)
     commune = serializers.CharField(max_length=80, required=False)
     address = serializers.CharField(max_length=200, required=False, allow_blank=True)
 

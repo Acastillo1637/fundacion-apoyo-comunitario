@@ -43,6 +43,7 @@ test('Mi cuenta guarda el contacto, lo recupera al volver y mantiene el correo p
   assert.match(host.textContent,/Secretaría y operaciones/);
   assert.equal(host.querySelector('input[type="email"]').readOnly,true);
   assert.equal(host.querySelector('[name="phone"]').value,'977020104');
+  assert.equal(host.querySelector('[name="phone"]').required,true);
   host.querySelector('[name="address"]').value='Nueva oficina';
   await act(async()=>host.querySelector('form').dispatchEvent(new dom.window.Event('submit',{bubbles:true,cancelable:true})));
   assert.equal(sent.address,'Nueva oficina');assert.equal(sent.revision,0);

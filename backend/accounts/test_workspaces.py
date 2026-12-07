@@ -131,7 +131,7 @@ class WorkspaceTests(TestCase):
         self.assertEqual(client.post('/api/activities/notifications/', {'read_all': True}, content_type='application/json').status_code, 403)
 
     def test_own_account_name_edit_updates_revision_without_access_changes(self):
-        data = {'first_name': 'Nombre', 'last_name': 'Nuevo', 'revision': 0}
+        data = {'first_name': 'Nombre', 'last_name': 'Nuevo', 'revision': 0, 'phone': '977020104'}
         response = self.client.patch('/api/account-profile/', data, content_type='application/json')
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json()['management_revision'], 1)
@@ -193,6 +193,19 @@ class OwnAccountContactTests(TestCase):
         self.assertNotIn('contact', self.client.get('/api/session/').json()['user'])
         self.assertTrue(AuditEvent.objects.filter(actor=self.user, action='account.profile.updated').exists())
         self.assertNotIn('Oficina comunitaria', str(list(AuditEvent.objects.values())))
+
+    def test_cellphone_is_required_without_changing_existing_account(self):
+        for value in [None, '', '   ']:
+            payload = self.payload(phone=value)
+            if value is None:
+                del payload['phone']
+            response = self.client.patch('/api/account-profile/', payload, content_type='application/json')
+            self.assertEqual(response.status_code, 400)
+            self.assertIn('phone', response.json())
+        self.user.refresh_from_db()
+        self.assertEqual(self.user.management_revision, 0)
+        self.assertEqual(self.user.contact_phone, '')
+        self.assertFalse(AuditEvent.objects.filter(actor=self.user, action='account.profile.updated').exists())
 
     def test_invalid_contact_and_role_or_email_changes_are_rejected(self):
         for change in [{'phone':'abc'}, {'phone':'123456789'}, {'phone':'9'*15}, {'commune':'juanita'}, {'email':'otro@example.org'}, {'is_staff':True}, {'roles':['Administrador general']}, {'address':'a'*201}]:
