@@ -5,12 +5,15 @@ from rest_framework import serializers
 
 def chilean_mobile(value):
     raw = str(value).strip()
-    # Accept the national input or the existing international storage format only.
-    if not re.fullmatch(r'(?:9[0-9]{8}|\+?569[0-9]{8})', raw):
-        raise serializers.ValidationError('Ingresa exactamente 9 dígitos, comenzando con 9. El código +56 se agrega automáticamente.')
-    digits = raw.lstrip('+')
-    if len(digits) == 9:
+    if re.search(r'[^+0-9 ()-]', raw) or raw.count('+') > 1 or ('+' in raw and not raw.startswith('+')):
+        raise serializers.ValidationError('Ingresa un celular chileno de 9 dígitos que comience con 9.')
+    digits = re.sub(r'[^0-9]', '', raw)
+    if digits.startswith('0056') and not raw.startswith('+'):
+        digits = digits[2:]
+    if re.fullmatch(r'9[0-9]{8}', digits) and not raw.startswith('+'):
         digits = '56' + digits
+    if not re.fullmatch(r'569[0-9]{8}', digits):
+        raise serializers.ValidationError('Ingresa un celular chileno de 9 dígitos que comience con 9. El código +56 se agrega automáticamente.')
     return '+' + digits
 
 
@@ -19,4 +22,7 @@ class ChileanMobileField(serializers.CharField):
         super().__init__(max_length=12, **kwargs)
 
     def to_internal_value(self, value):
-        return chilean_mobile(super().to_internal_value(value))
+        raw = super().to_internal_value(value)
+        if not re.fullmatch(r'(?:9[0-9]{8}|\+?569[0-9]{8})', raw):
+            raise serializers.ValidationError('Ingresa exactamente 9 dígitos, comenzando con 9. El código +56 se agrega automáticamente.')
+        return chilean_mobile(raw)
