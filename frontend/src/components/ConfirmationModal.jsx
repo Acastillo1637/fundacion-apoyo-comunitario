@@ -1,5 +1,6 @@
-import { useEffect, useId, useRef } from 'react';
+import { useId, useRef } from 'react';
 import { AlertCircle } from 'lucide-react';
+import { useModalDialog } from './NotificationModal';
 import './NotificationModal.css';
 
 export default function ConfirmationModal({
@@ -12,15 +13,8 @@ export default function ConfirmationModal({
   const titleId = useId();
   const messageId = useId();
 
-  useEffect(() => {
-    const element = dialog.current;
-
-    if (!element.open) element.showModal();
-
-    return () => {
-      if (element.open) element.close();
-    };
-  }, []);
+  const confirming = useRef(false);
+  useModalDialog(dialog);
 
   return (
     <dialog
@@ -57,9 +51,9 @@ export default function ConfirmationModal({
         <button
           type="button"
           className="button primary"
-          onClick={onConfirm}
+          onClick={() => { if (!confirming.current) { confirming.current = true; onConfirm(); } }}
         >
-          Aceptar
+          Confirmar
         </button>
       </div>
     </dialog>

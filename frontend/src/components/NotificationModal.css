@@ -61,3 +61,7 @@ dialog.notification-modal h2 {
 
 .notification-modal--error .notification-modal-icon { color: #b52b35; }
 .notification-modal--info .notification-modal-icon { color: #075cbd; }
+
+.notification-modal .button.primary { background: var(--blue, #0051d5); color: #fff; }
+.notification-modal .button.primary:hover { background: #003fa9; }
+@media(max-width:480px) { .notification-modal { padding: 26px 20px; } .confirmation-modal-actions { gap: 10px; } }

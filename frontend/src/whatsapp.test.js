@@ -4,6 +4,7 @@ import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { JSDOM } from 'jsdom';
 import { createServer } from 'vite';
+import { installDialogSupport } from './test-support/dialogs.js';
 
 let vite, dom, root, host, Button, Contacts, clear, originalFetch;
 let stored, actions, creations, opened, allowPopup, confirmation;
@@ -11,6 +12,7 @@ const timestamp = '2026-11-25T12:00:00Z';
 const actor = {at:timestamp,actor:'Secretaría de prueba',actor_id:'test-secretary'};
 before(async () => {
   dom = new JSDOM('<div id="root"></div>', {url:'http://localhost/matching'});
+  installDialogSupport(dom.window);
   globalThis.window=dom.window; globalThis.document=dom.window.document;
   globalThis.IS_REACT_ACT_ENVIRONMENT=true;
   originalFetch=globalThis.fetch;
@@ -67,7 +69,7 @@ test('abrir y reabrir no confirman envío; el botón continúa habilitado al rec
 });
 
 test('solo Confirmar envío registra sent, conserva responsable y persiste después de recargar',async()=>{
-  setup();await mount();await click('Contactar por WhatsApp');await click('Confirmar envío');
+  setup();await mount();await click('Contactar por WhatsApp');await click('Confirmar envío');assert.deepEqual(actions,['start']);await click('Confirmar');
   assert.deepEqual(actions,['start','sent']);
   assert.match(host.textContent,/Envío confirmado manualmente/);
   assert.match(host.textContent,/Secretaría de prueba/);
@@ -79,7 +81,7 @@ test('solo Confirmar envío registra sent, conserva responsable y persiste despu
 
 test('cancelar la confirmación no registra el envío ni una aceptación',async()=>{
   setup();await mount();await click('Contactar por WhatsApp');confirmation=false;
-  await click('Confirmar envío');assert.deepEqual(actions,['start']);
+  await click('Confirmar envío');await click('Cancelar');assert.deepEqual(actions,['start']);
   assert.equal(stored.delivery.send_confirmed,false);
 });
 
@@ -95,6 +97,6 @@ test('el seguimiento recargado ofrece Confirmar envío sin confundirlo con Regis
   await mount(Contacts);
   const labels=[...host.querySelectorAll('button')].map(node=>node.textContent);
   assert.ok(labels.includes('Confirmar envío'));assert.ok(labels.includes('Registrar aceptación'));
-  await click('Confirmar envío');assert.deepEqual(actions,['sent']);
+  await click('Confirmar envío');assert.deepEqual(actions,[]);await click('Confirmar');assert.deepEqual(actions,['sent']);
   assert.match(host.textContent,/Envío confirmado manualmente/);
 });

@@ -1,4 +1,4 @@
-import NotificationModal from '../components/NotificationModal';
+import NotificationModal, { showValidation } from '../components/NotificationModal';
 import { useEffect, useState } from 'react';
 import { Building2, CalendarDays, MapPin, ShieldCheck, Users, ArrowLeft, HeartHandshake, Send } from 'lucide-react';
 import { api } from '../api';
@@ -35,7 +35,7 @@ export default function PublicRequest({ navigate, requester }) {
     <div className="request-stepper">{['Entidad y contacto', 'Actividad y horarios', 'Ubicación', 'Dotación y envío'].map((label, index) => <span key={label}><b>{index + 1}</b>{label}</span>)}</div>
     <div className="request-layout"><div className="panel public-request-panel">
       {error && <NotificationModal variant="error" message={error} onClose={() => setError('')}/>}
-      {message ? <NotificationModal title="Recibimos tu solicitud" message={message + (!requester && options?.console_email ? ' En desarrollo, el enlace completo de confirmación aparece en la terminal de Django; no se envía por Gmail.' : '')} onClose={() => navigate('home')}/> : !options ? <p role="status">Cargando formulario…</p> : <form onSubmit={submit}><fieldset className="form-fieldset" disabled={busy}>
+      {message ? <NotificationModal title="Recibimos tu solicitud" message={message + (!requester && options?.console_email ? ' En desarrollo, el enlace completo de confirmación aparece en la terminal de Django; no se envía por Gmail.' : '')} onClose={() => navigate('home')}/> : !options ? <p role="status">Cargando formulario…</p> : <form onInvalidCapture={event => showValidation(event,setError)} onSubmit={submit}><fieldset className="form-fieldset" disabled={busy}>
         <section className="request-form-section">{requester ? <div className="notice">Solicitas como <strong>{requester.organization || `${requester.first_name} ${requester.last_name}`}</strong>. Usaremos los datos de tu perfil y tu correo verificado.</div> : <>
         <h2><Building2 size={22}/> Tipo de entidad solicitante</h2><div className="entity-options">{[['institution', 'Institución / ONG', Building2], ['company', 'Empresa', Users], ['person', 'Persona natural', HeartHandshake]].map(([value, label, Icon]) => <button type="button" key={value} className={`entity-option ${type === value ? 'active' : ''}`} aria-pressed={type === value} onClick={() => setType(value)}><Icon size={22}/><strong>{label}</strong><small>Contacto para coordinación</small></button>)}</div>
         <div className="form-row"><label className="field">Tipo de solicitante<select name="requester_type" value={type} onChange={event => setType(event.target.value)}><option value="person">Persona natural</option><option value="company">Empresa</option><option value="institution">Institución</option></select></label><label className="field">Nombre de contacto<input name="contact_name" autoComplete="name" maxLength={120} required/></label></div>

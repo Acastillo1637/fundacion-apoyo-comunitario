@@ -7,7 +7,8 @@ import ListFilters from './ListFilters';
 import { emptyFilters, requestStates, eventStates, operationPath } from './list-filters';
 import { EventLocation } from '../maps/LocationSettings';
 import { CalendarDays as ScheduleIcon, MessageSquare, MapPin, ShieldCheck } from 'lucide-react';
-import NotificationModal from '../components/NotificationModal';
+import NotificationModal, { showValidation } from '../components/NotificationModal';
+import ConfirmationModal from '../components/ConfirmationModal';
 
 const requestLabels = { pending: 'Pendiente', in_review: 'En revisión', approved: 'Aprobada', rejected: 'Rechazada' };
 const eventLabels = { draft: 'Borrador', open: 'Abierto', finished: 'Finalizado', cancelled: 'Cancelado' };
@@ -25,6 +26,7 @@ export default function Operations() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
+  const [pending, setPending] = useState(null);
 
   async function load() {
     const version = ++listVersion.current;
@@ -46,8 +48,8 @@ export default function Operations() {
     finally { setBusy(false); }
   }
 
-  async function transition(status, reason) {
-    if (['cancelled','finished','rejected'].includes(status) && !window.confirm(status === 'cancelled' ? '¿Confirmas cancelar la actividad? Se notificará a sus participantes.' : status === 'finished' ? '¿Confirmas finalizar esta actividad? Revisa primero su asistencia.' : '¿Confirmas rechazar esta solicitud con el motivo indicado?')) return;
+  async function transition(status, reason, confirmed = false) {
+    if (!confirmed) { setError(''); setMessage(''); setPending({title:section === 'events' && status === 'open' ? '¿Publicar convocatoria?' : '¿Cambiar estado?', message:`Se registrará el estado «${(section === 'events' ? eventLabels : requestLabels)[status]}». ${status === 'cancelled' ? 'Se notificará a sus participantes.' : ''}`, run:() => transition(status,reason,true)}); return; }
     setBusy(true); setError(''); setMessage('');
     try {
       const result = await api(`activities/operations/${section}/${selected.id}/transition/`, {
@@ -69,12 +71,12 @@ export default function Operations() {
     finally { setBusy(false); }
   }
 
-  async function saveEvent(body) {
+  async function saveEvent(body, confirmed = false) {
+    if (!confirmed) { setError(''); setMessage(''); setPending({title:selected.status === 'open' && section === 'events' ? '¿Guardar nuevas condiciones?' : '¿Guardar borrador?', message:selected.status === 'open' && section === 'events' ? 'Se liberarán los cupos y las personas deberán aceptar nuevamente las condiciones.' : 'La planificación se guardará como borrador. No se publicará ni se enviarán invitaciones.', run:() => saveEvent(body,true)}); return; }
     setBusy(true); setError(''); setMessage('');
     try {
       const creating = section === 'requests';
       const logistical = !creating && selected.status === 'open';
-      if (logistical && !window.confirm('¿Guardar las nuevas condiciones? Las confirmaciones anteriores requerirán una nueva aceptación y se liberarán sus cupos.')) { setBusy(false); return; }
       const url = creating ? `activities/operations/requests/${selected.id}/events/` : `activities/operations/events/${selected.id}/${logistical ? "logistics/" : ""}`;
       if (creating && creationRequest.current?.source !== selected.id) {
         const storageKey = `fac:event-create:${selected.id}`;
@@ -93,9 +95,9 @@ export default function Operations() {
     finally { setBusy(false); }
   }
 
-  return <section className="operation-space">
+  return <section className="operation-space">{pending && <ConfirmationModal title={pending.title} message={pending.message} onClose={() => setPending(null)} onConfirm={() => { const run=pending.run; setPending(null); run(); }}/>}
     <div className="panel"><div className="panel-heading"><h2>Solicitudes y eventos</h2><button className="text-button" disabled={busy} onClick={() => { setSelected(null); load(); }}><RefreshCw size={15}/> Recargar</button></div><p className="section-description">La decisión y publicación corresponden al equipo. La información de contacto y la dirección exacta son privadas.</p><div className="operation-tabs"><button className={`button ${section === 'requests' ? 'primary' : 'secondary'}`} onClick={() => { setPage(1); setFilters(emptyFilters); setSection('requests'); }} disabled={busy}>Solicitudes</button><button className={`button ${section === 'events' ? 'primary' : 'secondary'}`} onClick={() => { setPage(1); setFilters(emptyFilters); setSection('events'); }} disabled={busy}>Eventos</button></div><ListFilters value={filters} states={section === 'requests' ? requestStates : eventStates} busy={busy} onApply={value => { setFilters(value); setPage(1); }}/></div>
-    {error && <NotificationModal variant="error" message={error} onClose={() => setError('')}/>}{message && (<NotificationModal message={message} onClose={() => setMessage('')}/>)}
+    {error && <NotificationModal variant="error" message={error} onClose={() => setError('')}/>}{message && !error && (<NotificationModal message={message} onClose={() => setMessage('')}/>)}
     {selected ? <div className={mode === 'editor' ? 'planning-wrapper' : 'panel'}><button className="text-button" disabled={busy} onClick={() => { setSelected(null); setMode('detail'); setError(''); }}><ArrowLeft size={16}/> Volver a la lista</button>
       {mode === 'editor' ? <EventEditor key={selected.id} source={selected} editing={section === 'events'} options={options} busy={busy} onSave={saveEvent}/> : section === 'requests' ? <RequestDetail item={selected} busy={busy} onTransition={transition} onCreate={() => setMode('editor')}/> : <EventDetail item={selected} onLocationSaved={setSelected} busy={busy} onSaveInformation={saveInformation} onTransition={transition} onEdit={() => setMode('editor')}/>}
     </div> : <div className="panel">{busy && <p role="status">Actualizando registros…</p>}{data?.results.length === 0 && <div className="empty-state"><p>No hay registros que coincidan con estos filtros.</p></div>}<div className="operation-list">{data?.results.map(item => <article className="operation-item" key={item.id}><div><span className="tag">{section === 'requests' ? requestLabels[item.status] : eventLabels[item.status]}</span><h3>{section === 'requests' ? item.organization || item.contact_name : item.title}</h3><p>{item.commune} · {item.date.split('-').reverse().join('/')} · {item.start_time}–{item.end_time}</p>{section === 'requests' && <small className="help">{item.from_account ? 'Solicitud desde cuenta registrada' : item.email_verified ? 'Correo verificado' : 'Correo pendiente de verificación'}</small>}</div><button className="button secondary small" disabled={busy} onClick={() => open(item.id)}>Ver detalle</button></article>)}</div>{data && <Pagination data={data} page={page} setPage={setPage} busy={busy}/>}</div>}
@@ -143,6 +145,7 @@ function History({ rows, labels }) {
 }
 
 export function EventEditor({ source, editing, options, busy, onSave }) {
+  const [validationError, setValidationError] = useState('');
   const logistical = editing && source.status === "open";
   const [location, setLocation] = useState(source.location || { latitude:null, longitude:null, is_remote:false });
   const [preview, setPreview] = useState({ title: editing ? source.title : '', date: source.date, start_time: source.start_time, end_time: source.end_time, commune: source.commune });
@@ -156,8 +159,8 @@ export function EventEditor({ source, editing, options, busy, onSave }) {
     const values = Object.fromEntries(new FormData(event.currentTarget));
     onSave({ ...values, ...location, ...(location.is_remote ? { address:'Actividad remota', commune:'En línea' } : {}), positions });
   }
-  return <form className="planning-form" onChange={event => setPreview(Object.fromEntries(new FormData(event.currentTarget)))} onSubmit={submit}><fieldset className="form-fieldset" disabled={busy}>
-    <div className="panel"><span className="eyebrow">PLANIFICACIÓN DE VOLUNTARIADO</span><h2 className="detail-title">{logistical ? 'Editar condiciones de la convocatoria' : editing ? 'Editar borrador de convocatoria' : 'Nueva planificación y convocatoria'}</h2><p>Configura el horario, las funciones y los requisitos antes de publicar.</p></div>
+  return <form onInvalidCapture={event => showValidation(event,setValidationError)} className="planning-form" onChange={event => setPreview(Object.fromEntries(new FormData(event.currentTarget)))} onSubmit={submit}><fieldset className="form-fieldset" disabled={busy}>
+    {validationError && <NotificationModal variant="error" message={validationError} onClose={() => setValidationError('')}/>}<div className="panel"><span className="eyebrow">PLANIFICACIÓN DE VOLUNTARIADO</span><h2 className="detail-title">{logistical ? 'Editar condiciones de la convocatoria' : editing ? 'Editar borrador de convocatoria' : 'Nueva planificación y convocatoria'}</h2><p>Configura el horario, las funciones y los requisitos antes de publicar.</p></div>
     {logistical && <section className="panel notice"><p>Al cambiar horario, ubicación, funciones, cupos o requisitos se liberan los cupos confirmados. Los titulares y respaldos deben aceptar nuevamente en 48 horas o antes del inicio. Se verifican otra vez requisitos, disponibilidad y cupos. Las funciones existentes conservan su historial.</p><label className="field">Motivo del cambio<textarea name="reason" minLength={8} maxLength={1000} required rows={2}/></label></section>}
     <div className="request-stepper planning-stepper">{['Información', 'Funciones y cupos', 'Requisitos', 'Coordinación'].map((label, index) => <span key={label}><b>{index + 1}</b>{label}</span>)}</div>
     <div className="planning-layout"><div className="planning-content"><section className="panel"><h3><span>1</span> Información general de la actividad</h3>
