@@ -307,6 +307,7 @@ def decision(request, participation_id):
             open_event(event)
             if item.status not in ['applied', 'invited', 'confirmed', 'waitlisted']:
                 raise ValidationError('No puedes retirar esta participación.')
+            released_slot = item.status == 'confirmed' and item.assignment == 'primary'
             item.status = 'cancelled'
         elif action == 'cancel':
             if item.status not in ['applied', 'invited', 'confirmed', 'waitlisted'] or event.status != 'open':
@@ -354,6 +355,28 @@ def decision(request, participation_id):
         else:
             assignment = 'respaldo' if item.assignment == 'backup' else 'titular'
             notify(item.profile, f'{event.title}: participación como {assignment} actualizada ({item.status}).')
+        if action == 'withdraw':
+            secretaries = User.objects.filter(
+                is_active=True,
+                groups__name='Secretaría'
+            ).distinct()
+
+            message = (
+                f'{profile.user.get_full_name()} ha cancelado su '
+                f'participación en la actividad {event.title}.'
+            )
+
+            if released_slot:
+                message += ' Se ha liberado un cupo titular.'
+
+            Notification.objects.bulk_create([
+                Notification(
+                    user=secretary,
+                    message=message[:300]
+                )
+                for secretary in secretaries
+            ])
+
         AuditEvent.objects.create(actor=request.user, action=f'participation.{action}', resource=f'participation:{item.pk}')
     return Response(data(item, operator))
 
