@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Bell, Building2, CircleHelp, Menu, Network, Search, ArrowRight, Award, CalendarDays, Check, Clock3, FileCheck2, HeartHandshake, LayoutDashboard, MapPin, Settings2, UserRound, Users } from 'lucide-react';
+import { Bell, Building2, CircleHelp, Menu, Network, Search, ArrowRight, Award, CalendarDays, Check, Clock3, FileCheck2, HeartHandshake, LayoutDashboard, Mail, Phone, LockKeyhole, Save, MapPin, Settings2, UserRound, Users } from 'lucide-react';
 import { api, readSnapshot } from '../api';
 import { sectionURL } from '../routing';
 import { prepareSection } from '../section-loading';
@@ -104,7 +104,7 @@ export default function Dashboard({ user, setUser, initialPortal, initialTab, fo
     {portal === 'volunteer' && <>
       {tab === 'overview' && <VolunteerHome user={user} navigate={navigate}/>}
       {tab === 'onboarding' && <VolunteerOnboarding onComplete={updated => { setUser(updated); navigate('overview'); }}/>}
-      {tab === 'profile' && <Profile setUser={setUser}/>}
+      {tab === 'profile' && <Profile user={user} setUser={setUser}/>}
       {tab === 'qualifications' && <Qualifications/>}
       {tab === 'availability' && <Availability/>}
       {tab === 'location' && <LocationSettings/>}
@@ -119,7 +119,7 @@ export default function Dashboard({ user, setUser, initialPortal, initialTab, fo
   </section></div>;
 }
 
-function Profile({ setUser }) {
+export function Profile({ user, setUser }) {
   const [profile, setProfile] = useState(() => readSnapshot('profile/'));
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
@@ -140,18 +140,34 @@ function Profile({ setUser }) {
     finally { setBusy(false); }
   }
 
-  return <section className="panel profile-panel">
-    <h2>Tu información</h2><p>Mantén tus datos actualizados para facilitar la coordinación.</p>
+  const person = profile || user;
+  const name = `${person.first_name || ''} ${person.last_name || ''}`.trim();
+  const initials = `${person.first_name?.[0] || ''}${person.last_name?.[0] || ''}`.toUpperCase() || 'AC';
+  return <div className="staff-account">
+    <section className="panel staff-account-hero" aria-label="Resumen de tu perfil">
+      <span className="staff-account-avatar" aria-hidden="true">{initials}</span>
+      <div className="staff-account-identity"><span className="eyebrow">Tu espacio en la fundación</span><h2>{name || 'Mi perfil'}</h2><p><Mail size={16}/>{person.email}</p><div className="staff-account-roles"><span className="pill"><ShieldCheck size={14}/>Voluntario</span></div></div>
+      <span className="staff-account-private"><LockKeyhole size={16}/>Información privada</span>
+    </section>
     {error && <NotificationModal variant="error" message={error} onClose={() => setError('')}/>}
-    {message && (<NotificationModal message={message} onClose={() => setMessage('')}/>)}
-    {!profile && !error && <p role="status">Cargando tu perfil…</p>}
-    {profile && <form onSubmit={save}><fieldset disabled={busy} className="form-fieldset">
-      <div className="form-row"><label className="field">Nombre<input name="first_name" required autoComplete="given-name" defaultValue={profile.first_name} maxLength={80}/></label><label className="field">Apellido<input name="last_name" required autoComplete="family-name" defaultValue={profile.last_name} maxLength={80}/></label></div>
-      <WhatsAppPhoneField defaultValue={profile.phone}/>
-      <CommuneField initialValue={profile.commune}/>
-      <button className="button primary" disabled={busy}>{busy ? 'Guardando…' : 'Guardar cambios'}<Check size={17}/></button>
-    </fieldset></form>}
-  </section>;
+    {message && <NotificationModal message={message} onClose={() => setMessage('')}/>}
+    {!profile && !error && <section className="panel"><p role="status">Cargando tu perfil…</p></section>}
+    {profile && <div className="staff-account-grid"><section className="panel staff-account-editor">
+      <div className="staff-account-section"><UserRound size={22}/><div><h2>Información personal</h2><p>Mantén tu ficha actualizada para facilitar la coordinación.</p></div></div>
+      <form onSubmit={save}><fieldset disabled={busy} className="form-fieldset">
+        <div className="form-row"><label className="field">Nombre<input name="first_name" required autoComplete="given-name" defaultValue={profile.first_name} maxLength={80}/></label><label className="field">Apellido<input name="last_name" required autoComplete="family-name" defaultValue={profile.last_name} maxLength={80}/></label></div>
+        <label className="field">Correo electrónico<input type="email" value={profile.email || ''} readOnly autoComplete="email"/><small>Tu correo también es tu acceso a la plataforma.</small></label>
+        <div className="staff-account-section staff-account-contact-heading"><Phone size={22}/><div><h3>Contacto y ubicación</h3><p>Indica cómo puede ubicarte el equipo.</p></div></div>
+        <WhatsAppPhoneField defaultValue={profile.phone}/>
+        <div className="form-row"><CommuneField initialValue={profile.commune} withRegions/></div>
+        <div className="staff-account-save"><span><LockKeyhole size={15}/>Solo tú puedes editar estos datos desde tu perfil.</span><button className="button primary" disabled={busy}><Save size={17}/>{busy ? 'Guardando…' : 'Guardar cambios'}</button></div>
+      </fieldset></form>
+    </section><aside className="staff-account-aside"><section className="panel staff-account-summary"><h2>Tu ficha de contacto</h2><p>Información guardada en tu perfil.</p><dl>
+      <div><dt><Mail size={18}/>Correo electrónico</dt><dd><a href={`mailto:${profile.email}`}>{profile.email}</a></dd></div>
+      <div><dt><Phone size={18}/>Celular</dt><dd>{profile.phone ? <a href={`tel:${profile.phone}`}>{profile.phone.replace(/^(\+56)(9)(\d{4})(\d{4})$/, '$1 $2 $3 $4')}</a> : 'Sin registrar'}</dd></div>
+      <div><dt><MapPin size={18}/>Comuna</dt><dd>{profile.commune || 'Comuna pendiente'}</dd></div>
+    </dl></section></aside></div>}
+  </div>;
 }
 
 function ShieldIcon() { return <Check size={13}/>; }

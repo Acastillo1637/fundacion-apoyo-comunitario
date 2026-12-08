@@ -20,6 +20,8 @@ def commune_key(value):
 
 
 COMMUNES = tuple(json.loads(Path(__file__).with_name('communes.json').read_text(encoding='utf-8')))
+# Región-comuna: MINVU DPA, capa Comunas (CUT_REG), contrastada con COMMUNES.
+REGIONS = json.loads(Path(__file__).with_name('commune_regions.json').read_text(encoding='utf-8'))
 COMMUNE_NAMES = {commune_key(name): name for name in COMMUNES}
 
 
@@ -34,4 +36,4 @@ def validate_commune(value):
 @authentication_classes([])
 @permission_classes([AllowAny])
 def catalogue(request):
-    return Response({'communes': COMMUNES})
+    return Response({'communes': COMMUNES, **({'regions': REGIONS} if request.query_params.get('regions') == '1' else {})})

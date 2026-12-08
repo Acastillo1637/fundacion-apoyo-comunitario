@@ -21,7 +21,7 @@ export default function WhatsAppPhoneField({ name = 'phone', value, defaultValue
     <span className="chilean-phone-control"><span className="chilean-phone-prefix" aria-hidden="true">+56</span>
       <input name={name} aria-label="Celular" type="tel" required autoComplete="tel-national" inputMode="numeric" maxLength={9}
         pattern="9[0-9]{8}" placeholder="912345678"
-        value={national(value)} defaultValue={national(defaultValue)} onInput={updateDigits} onPaste={pasteDigits} onChange={digitsOnly}/>
+        value={national(value)} defaultValue={national(defaultValue)} onInput={updateDigits} onPaste={pasteDigits} onChange={updateDigits}/>
     </span>
   </label>;
 }

@@ -82,7 +82,7 @@ test('el registro de voluntarios exige teléfono y comuna y carga la misma lista
   await act(() => root.unmount());
   (await vite.ssrLoadModule('/src/api.js')).clearPrivateData();
   const requested = [];
-  globalThis.fetch = async url => { requested.push(url); return Response.json({communes:['Renca','Maipú']}); };
+  globalThis.fetch = async url => { requested.push(url); return Response.json({communes:['Renca','Maipú'],regions:[{code:'13',name:'Metropolitana de Santiago',communes:['Renca','Maipú']}]}); };
   root = createRoot(document.querySelector('#root'));
   await act(async () => root.render(React.createElement(Auth,{mode:'register',brand:'Fundación',navigate:()=>{},onLogin:()=>{}})));
   const phone = document.querySelector('input[name="phone"]');
@@ -91,12 +91,14 @@ test('el registro de voluntarios exige teléfono y comuna y carga la misma lista
   assert.equal(phone.closest('label').querySelector('.chilean-phone-prefix').textContent, '+56');
   assert.equal(document.querySelector('input[name="whatsapp"]').required, true);
   assert.equal(commune.required, true);
-  assert.equal(phone.checkValidity(), false); assert.equal(commune.checkValidity(), false);
+  assert.equal(phone.checkValidity(), false); assert.equal(document.querySelector('select[aria-label="Región"]').checkValidity(), false);
   phone.value = '912345678'; assert.equal(phone.checkValidity(), true);
   phone.value = '+12125550199'; assert.equal(phone.checkValidity(), false);
   assert.equal(document.querySelectorAll('input[name="phone"]').length, 1);
+  const region = document.querySelector('select[aria-label="Región"]');
+  await act(() => { region.value='13'; region.dispatchEvent(new dom.window.Event('change',{bubbles:true})); });
   assert.deepEqual([...document.querySelectorAll('datalist option')].map(el => el.value), ['Renca','Maipú']);
-  assert.ok(requested.includes('/api/communes/'));
+  assert.ok(requested.includes('/api/communes/?regions=1'));
 });
 
 test('comunicación muestra el celular chileno sin prefijo y exige autorización', async () => {
