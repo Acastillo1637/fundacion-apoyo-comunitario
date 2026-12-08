@@ -146,3 +146,21 @@ test('celular mantiene el estado controlado limpio al escribir y pegar', async()
   await act(()=>input.dispatchEvent(paste));
   assert.equal(input.value,'912345678');
 });
+
+
+test('todos los tipos de solicitante comparten +56 fijo y exactamente nueve dígitos',async()=>{
+  await act(()=>root.unmount());root=createRoot(document.querySelector('#root'));
+  await act(()=>root.render(React.createElement(Auth,{mode:'register',brand:'Fundación',navigate:()=>{},onLogin:()=>{}})));
+  await act(()=>document.querySelector('input[value="requester"]').click());
+  const type=document.querySelector('select[name="requester_type"]');
+  for(const kind of ['person','company','institution']){
+    await act(()=>{type.value=kind;type.dispatchEvent(new dom.window.Event('change',{bubbles:true}));});
+    const phone=document.querySelector('[name="phone"]');assert.equal(phone.maxLength,9);
+    assert.equal(phone.closest('label').querySelector('.chilean-phone-prefix').textContent,'+56');
+    assert.equal(document.querySelectorAll('[name="phone"]').length,1);
+    phone.select();const paste=new dom.window.Event('paste',{bubbles:true,cancelable:true});
+    Object.defineProperty(paste,'clipboardData',{value:{getData:()=>'2a212345678999'}});
+    await act(()=>phone.dispatchEvent(paste));assert.equal(phone.value,'221234567');assert.equal(phone.checkValidity(),true);
+    phone.value='91234567';assert.equal(phone.checkValidity(),false);
+  }
+});

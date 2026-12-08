@@ -41,3 +41,20 @@ class RegionCatalogueTests(SimpleTestCase):
         self.assertIn('Chillán', next(r['communes'] for r in REGIONS if r['code'] == '16'))
         response = catalogue(APIRequestFactory().get('/api/communes/?regions=1'))
         self.assertEqual(response.data['regions'], REGIONS)
+
+
+class RequesterPhoneTests(SimpleTestCase):
+    def test_requester_national_phone_and_storage_format(self):
+        from accounts.serializers import RegistrationSerializer
+        for kind in ['person', 'company', 'institution']:
+            for phone, valid in [('912345678', True), ('221234567', True), ('+56912345678', True), ('91234567', False), ('9123456789', False), ('9abc12345', False), ('9 12345678', False), ('', False)]:
+                with self.subTest(kind=kind, phone=phone):
+                    serializer = RegistrationSerializer(data={'account_type':'requester', 'requester_type':kind,
+                        'organization':'Entidad', 'authorized_representative':True, 'phone':phone,
+                        'first_name':'Ana', 'last_name':'Pérez', 'email':'registro@example.org',
+                        'password':'Long-example-password-998!', 'adult':True, 'privacy':True})
+                    self.assertEqual(serializer.is_valid(), valid, serializer.errors)
+                    if valid:
+                        self.assertEqual(serializer.validated_data['phone'], '+56' + phone[-9:])
+                    else:
+                        self.assertIn('phone', serializer.errors)

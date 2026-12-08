@@ -38,6 +38,39 @@ def pdf_file(active=False, encrypted=False):
 
 @override_settings(DEBUG=True, DOCUMENT_SCAN_REQUIRED=False, CLAMAV_HOST='')
 class DocumentTests(TestCase):
+    def test_owner_withdrawal_preserves_history_is_idempotent_and_blocks_download(self):
+        first = self.upload().json()
+        document = VolunteerDocument.objects.get(pk=first['id'])
+        document.status = 'validated'
+        document.observation = 'Revisión histórica.'
+        document.reviewed_at = timezone.now()
+        document.save()
+        url = f"/api/documents/{document.pk}/"
+        self.client.force_login(self.other.user)
+        self.assertEqual(self.client.delete(url).status_code, 404)
+        document.refresh_from_db()
+        self.assertIsNone(document.original_unavailable_at)
+        self.client.force_login(self.profile.user)
+        for _ in range(2):
+            response = self.client.delete(url)
+            self.assertEqual(response.status_code, 200)
+            self.assertFalse(response.json()['original_available'])
+        document.refresh_from_db()
+        self.assertEqual(document.status, 'validated')
+        self.assertEqual(document.observation, 'Revisión histórica.')
+        self.assertIsNotNone(document.reviewed_at)
+        self.assertEqual(document.original_unavailable_by, self.profile.user)
+        self.assertEqual(document.effective_status, 'unavailable')
+        self.assertEqual(self.client.get(first['download_url']).status_code, 410)
+        self.assertEqual(AuditEvent.objects.filter(action='document.withdrawn', resource=f'document:{document.pk}').count(), 1)
+        self.assertEqual(self.client.get('/api/documents/').json()['documents'][0]['historical_status'], 'validated')
+        self.assertEqual(self.upload().json()['version'], 2)
+
+    def test_anonymous_cannot_withdraw(self):
+        document = self.upload().json()
+        self.client.logout()
+        self.assertIn(self.client.delete(f"/api/documents/{document['id']}/").status_code, [401, 403])
+
     @classmethod
     def setUpTestData(cls):
         cls.profile = make_profile('documentos@example.org')

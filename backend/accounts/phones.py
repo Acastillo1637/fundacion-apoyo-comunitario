@@ -18,11 +18,13 @@ def chilean_mobile(value):
 
 
 class ChileanMobileField(serializers.CharField):
-    def __init__(self, **kwargs):
+    def __init__(self, mobile_only=True, **kwargs):
+        self.mobile_only = mobile_only
         super().__init__(max_length=12, **kwargs)
 
     def to_internal_value(self, value):
         raw = super().to_internal_value(value)
-        if not re.fullmatch(r'(?:9[0-9]{8}|\+?569[0-9]{8})', raw):
-            raise serializers.ValidationError('Ingresa exactamente 9 dígitos, comenzando con 9. El código +56 se agrega automáticamente.')
-        return chilean_mobile(raw)
+        national = r'9[0-9]{8}' if self.mobile_only else r'[0-9]{9}'
+        if not re.fullmatch(r'(?:' + national + r'|\+?56' + national + r')', raw):
+            raise serializers.ValidationError('Ingresa exactamente 9 dígitos' + (', comenzando con 9.' if self.mobile_only else '.') + ' El código +56 se agrega automáticamente.')
+        return chilean_mobile(raw) if self.mobile_only else '+56' + raw[-9:]

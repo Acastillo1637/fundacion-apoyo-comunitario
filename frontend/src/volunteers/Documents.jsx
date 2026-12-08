@@ -3,12 +3,14 @@ import { useEffect, useState } from 'react';
 import { Download, FileCheck2, RefreshCw, Upload } from 'lucide-react';
 import { api, readSnapshot } from '../api';
 import { Avatar } from '../design/Overview';
+import ConfirmationModal from '../components/ConfirmationModal';
 import NotificationModal, { showValidation } from '../components/NotificationModal';
 
 const statuses = { pending: 'Pendiente', validated: 'Validado', rejected: 'Rechazado', expired: 'Vencido', unavailable: 'Original no disponible' };
 const formatDate = value => value ? new Intl.DateTimeFormat('es-CL', { timeZone: 'America/Santiago', dateStyle: 'medium' }).format(new Date(value)) : '—';
 
 export default function Documents() {
+  const [pendingRemoval, setPendingRemoval] = useState(null);
   const [data, setData] = useState(() => readSnapshot('documents/'));
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -42,6 +44,16 @@ export default function Documents() {
     finally { setBusy(false); }
   }
 
+  async function removeDocument(document) {
+    setBusy(true); setError(''); setMessage('');
+    try {
+      await api(`documents/${document.id}/`, {method:'DELETE'});
+      setData(await api('documents/'));
+      setMessage('Versión eliminada de los documentos disponibles. El historial y la revisión se conservan.');
+    } catch (err) { setError(err.message); }
+    finally { setBusy(false); }
+  }
+
   const latest = new Map();
   data?.documents.forEach(document => {
     if (!latest.has(document.document_type) || latest.get(document.document_type).version < document.version) {
@@ -50,6 +62,7 @@ export default function Documents() {
   });
 
   return <section className="document-space" aria-busy={busy}>
+    {pendingRemoval && <ConfirmationModal title="¿Eliminar esta versión?" message="Dejará de estar disponible para descargar o acreditar requisitos. Se conservarán su registro, revisión y archivo privado conforme a la política de conservación. Esta acción no confirma ni cancela participaciones." onClose={() => setPendingRemoval(null)} onConfirm={() => {const item=pendingRemoval;setPendingRemoval(null);removeDocument(item);}}/>}
     <div className="panel">
       <div className="panel-heading"><h2>Mis documentos</h2><button type="button" className="text-button" disabled={busy} onClick={load}><RefreshCw size={15}/> Recargar</button></div>
       <p className="section-description">Tus archivos son privados. Solo tú y el personal con autorización documental pueden acceder a ellos.</p>
@@ -84,7 +97,7 @@ export default function Documents() {
         {document.observation && <p className="review-observation">Observación: {document.observation}</p>}
         {document.expires_on && <p className="help">Válido hasta: {document.expires_on.split('-').reverse().join('/')}</p>}
         {document.reviewed_at && <p className="help">Revisado: {formatDate(document.reviewed_at)}</p>}
-        {document.original_available === false ? <div className="notice"><strong>Original no disponible</strong><p>{document.original_unavailable_reason} · Registrado: {formatDate(document.original_unavailable_at)}</p><p>Estado histórico: {statuses[document.historical_status] || document.historical_status}. El historial se conserva. {document.original_unavailable_responsible} Carga una nueva versión desde el formulario superior.</p></div> : <a className="button secondary small" href={document.download_url}><Download size={15}/> Descargar versión {document.version}</a>}
+        {document.original_available === false ? <div className="notice"><strong>Original no disponible</strong><p>{document.original_unavailable_reason} · Registrado: {formatDate(document.original_unavailable_at)}</p><p>Estado histórico: {statuses[document.historical_status] || document.historical_status}. El historial se conserva. {document.original_unavailable_responsible} Carga una nueva versión desde el formulario superior.</p></div> : <a className="button secondary small" href={document.download_url}><Download size={15}/> Descargar versión {document.version}</a>}{document.original_available !== false && <button type="button" className="button secondary small" disabled={busy} onClick={() => {setError('');setMessage('');setPendingRemoval(document);}}>Eliminar versión</button>}
       </article>)}</div>}
     </div>}
   </section>;

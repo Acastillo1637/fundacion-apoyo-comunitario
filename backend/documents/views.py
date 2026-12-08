@@ -4,6 +4,7 @@ from django.db.models import Max, Q, Sum
 from django.http import FileResponse, Http404
 from django.shortcuts import get_object_or_404
 from django.views.decorators.cache import never_cache
+from django.utils import timezone
 from rest_framework.decorators import api_view, parser_classes
 from rest_framework.exceptions import PermissionDenied, ValidationError
 from rest_framework.parsers import FormParser, MultiPartParser
@@ -137,3 +138,24 @@ def review(request, document_id):
     serializer = ReviewSerializer(data=request.data)
     serializer.is_valid(raise_exception=True)
     return Response(document_data(review_document(request, document_id, serializer.validated_data)))
+
+
+@never_cache
+@api_view(['DELETE'])
+def withdraw(request, document_id):
+    """Withdraw the owner's version without destroying its review/audit history."""
+    if not is_volunteer(request.user):
+        raise PermissionDenied('La gestión de documentos pertenece al espacio de voluntario.')
+    with transaction.atomic():
+        profile = get_object_or_404(VolunteerProfile.objects.select_for_update(), user=request.user)
+        document = get_object_or_404(VolunteerDocument.objects.select_for_update().select_related('document_type'),
+                                     pk=document_id, profile=profile)
+        if not document.original_unavailable_at:
+            document.original_unavailable_at = timezone.now()
+            document.original_unavailable_reason = 'Versión eliminada por su titular. Se conserva el historial documental.'
+            document.original_unavailable_responsible = request.user.get_full_name()
+            document.original_unavailable_by = request.user
+            document.save(update_fields=['original_unavailable_at', 'original_unavailable_reason',
+                                         'original_unavailable_responsible', 'original_unavailable_by'])
+            AuditEvent.objects.create(actor=request.user, action='document.withdrawn', resource=f'document:{document.pk}')
+    return Response(document_data(document))

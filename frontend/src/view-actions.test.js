@@ -33,6 +33,7 @@ async function mount(Component,props={},writes=[],reads=[]){
     reads.push(url);
     if(url==='/api/session/')return Response.json({csrf_token:'test'});
     if(url==='/api/documents/' && !options.body && documentState)return Response.json(documentState);
+    if(options.method==='DELETE'){writes.push({url,method:options.method});documentState={...documentState,documents:documentState.documents.map(d=>({...d,original_available:false,status:'unavailable',historical_status:d.status,download_url:null}))};return Response.json(documentState.documents[0]);}
     if(options.body){writes.push({url,method:options.method,body:JSON.parse(options.body)});return Response.json(event);}
     if(url.includes('/options/'))return Response.json({skills:[],documents:[],professions:[{id:31,name:'Enfermería'}]});
     if(url.includes('/contacts/'))return Response.json({results:[],total:0});
@@ -180,4 +181,18 @@ test('original no disponible muestra incidencia e historial sin ofrecer descarga
     assert.match(host.textContent,/Carga una nueva versión/);
     assert.equal(host.querySelector('a[href*="download"]'),null);
   }finally{documentState=null;}
+});
+
+
+test('eliminar una versión confirma antes de llamar a DELETE y conserva el historial visible',async()=>{
+ documentState={upload_available:true,required_type_ids:[],types:[{id:1,name:'Certificado',is_active:true}],used_bytes:10,quota_bytes:1024,max_file_bytes:1024,antimalware_required:true,
+ documents:[{id:'version',document_type:1,type_name:'Certificado',version:1,status:'validated',original_available:true,scan_status:'clean',observation:'Revisión anterior',download_url:'/api/documents/version/download/'}]};
+ const writes=[];
+ try{
+  await mount(Documents,{},writes);await click('Eliminar versión');assert.equal(writes.length,0);await click('Cancelar');assert.equal(writes.length,0);
+  await click('Eliminar versión');await click('Confirmar');assert.deepEqual(writes,[{url:'/api/documents/version/',method:'DELETE'}]);
+  assert.match(host.textContent,/Revisión anterior/);assert.match(host.textContent,/Historial de versiones/);
+  assert.equal(host.querySelector('a[href="/api/documents/version/download/"]'),null);
+  assert.equal([...host.querySelectorAll('button')].some(b=>b.textContent==='Eliminar versión'),false);
+ }finally{documentState=null;}
 });

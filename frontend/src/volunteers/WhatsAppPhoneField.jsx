@@ -1,5 +1,5 @@
-export default function WhatsAppPhoneField({ name = 'phone', value, defaultValue, onChange }) {
-  const national = phone => typeof phone === 'string' && /^[+]?569[0-9]{8}$/.test(phone) ? phone.slice(-9) : phone;
+export default function WhatsAppPhoneField({ name = 'phone', value, defaultValue, onChange, required = true, mobileOnly = true }) {
+  const national = phone => typeof phone === 'string' && /^[+]?56[0-9]{9}$/.test(phone) ? phone.slice(-9) : phone;
   function digitsOnly(event) {
     event.currentTarget.value = event.currentTarget.value.replace(/[^0-9]/g, '').slice(0, 9);
   }
@@ -19,8 +19,8 @@ export default function WhatsAppPhoneField({ name = 'phone', value, defaultValue
   }
   return <label className="field whatsapp-phone-field"><span>Celular</span>
     <span className="chilean-phone-control"><span className="chilean-phone-prefix" aria-hidden="true">+56</span>
-      <input name={name} aria-label="Celular" type="tel" required autoComplete="tel-national" inputMode="numeric" maxLength={9}
-        pattern="9[0-9]{8}" placeholder="912345678"
+      <input name={name} aria-label="Celular" type="tel" required={required} autoComplete="tel-national" inputMode="numeric" maxLength={9}
+        pattern={mobileOnly ? "9[0-9]{8}" : "[0-9]{9}"} placeholder="912345678"
         value={national(value)} defaultValue={national(defaultValue)} onInput={updateDigits} onPaste={pasteDigits} onChange={updateDigits}/>
     </span>
   </label>;

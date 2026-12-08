@@ -10,7 +10,7 @@ class RegistrationSerializer(serializers.Serializer):
     account_type = serializers.ChoiceField(choices=['volunteer', 'requester'], default='volunteer')
     requester_type = serializers.ChoiceField(choices=['person', 'company', 'institution'], required=False)
     organization = serializers.CharField(max_length=150, allow_blank=True, default='')
-    phone = serializers.RegexField(r'^\+?[0-9 ()-]{7,20}$', required=False, allow_blank=True)
+    phone = serializers.CharField(max_length=12, required=False, allow_blank=True)
     commune = serializers.CharField(max_length=80, allow_blank=True, default='')
     authorized_representative = serializers.BooleanField(default=False)
     email = serializers.EmailField(max_length=254)
@@ -32,6 +32,10 @@ class RegistrationSerializer(serializers.Serializer):
             profile.is_valid(raise_exception=True)
             attrs.update(profile.validated_data)
         if attrs['account_type'] == 'requester':
+            try:
+                attrs['phone'] = ChileanMobileField(mobile_only=False).run_validation(attrs.get('phone', ''))
+            except serializers.ValidationError as exc:
+                raise serializers.ValidationError({'phone': exc.detail}) from exc
             if not attrs.get('requester_type') or not attrs.get('phone'):
                 raise serializers.ValidationError('Indica el tipo de solicitante y un teléfono de contacto.')
             if attrs['requester_type'] != 'person' and (not attrs['organization'] or not attrs['authorized_representative']):
