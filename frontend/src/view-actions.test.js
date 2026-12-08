@@ -102,6 +102,7 @@ test('editar condiciones conserva funciones y envía profesiones obligatorias co
     await act(async()=>profession.click());
     form.elements.reason.value='Nueva necesidad profesional de la actividad';
     await act(async()=>form.dispatchEvent(new dom.window.Event('submit',{bubbles:true,cancelable:true})));
+    assert.equal(writes.length,0);await click('Confirmar');
     assert.equal(writes.length,1);assert.match(writes[0].url,/events\/event-qa\/logistics\/$/);
     assert.equal(writes[0].method,'PUT');assert.equal(writes[0].body.revision,0);
     assert.equal(writes[0].body.positions[0].id,101);
@@ -116,7 +117,7 @@ test('cancelar la confirmación de cambios logísticos no modifica la convocator
     await mount(Operations,{},writes);await click('Eventos');await click('Ver detalle');await click('Editar condiciones y solicitar reconfirmación');
     const form=host.querySelector('form.planning-form');form.elements.reason.value='Cambio que se cancela';
     await act(async()=>form.dispatchEvent(new dom.window.Event('submit',{bubbles:true,cancelable:true})));
-    assert.equal(writes.length,0);assert.ok(host.querySelector('form.planning-form'));
+    await click('Cancelar');assert.equal(writes.length,0);assert.ok(host.querySelector('form.planning-form'));
   }finally{window.confirm=previous;}
 });
 test('el editor de borrador conserva la ubicación remota al guardar',async()=>{
@@ -126,13 +127,14 @@ test('el editor de borrador conserva la ubicación remota al guardar',async()=>{
     const form=host.querySelector('form.planning-form');assert.ok(form);
     assert.equal(form.querySelector('input[type="checkbox"]').checked,true);
     await act(async()=>form.dispatchEvent(new dom.window.Event('submit',{bubbles:true,cancelable:true})));
+    assert.equal(writes.length,0);await click('Confirmar');
     assert.equal(writes[0].method,'PUT');assert.equal(writes[0].body.is_remote,true);
     assert.equal(writes[0].body.latitude,null);assert.equal(writes[0].body.commune,'En línea');
     assert.equal(writes[0].body.positions.length,2);
   }finally{event.status='open';event.can_edit_information=true;}
 });
 test('reinvitación de respaldo conserva su función aunque otra sea la primera del evento',async()=>{
-  const writes=[];await mount(Participants,{initialEventId:event.id},writes);await click('Volver a invitar como respaldo');
+  const writes=[];await mount(Participants,{initialEventId:event.id},writes);await click('Volver a invitar como respaldo');assert.equal(writes.length,0);await click('Confirmar');
   assert.deepEqual(writes[0].body,{profile_id:22,position_id:202,assignment:'backup'});
 });
 test('seleccionar y cambiar convocatoria notifica al router para conservar el destino al recargar',async()=>{
@@ -164,7 +166,7 @@ test('el modal de confirmación no ejecuta la acción al abrir, cancelar o pulsa
   const cancel=new dom.window.Event('cancel',{bubbles:false,cancelable:true});
   await act(()=>host.querySelector('dialog').dispatchEvent(cancel));
   assert.equal(cancel.defaultPrevented,true);assert.equal(cancelled,2);assert.equal(confirmed,0);
-  await click('Aceptar');assert.equal(confirmed,1);
+  await click('Confirmar');assert.equal(confirmed,1);
 });
 
 
